@@ -11,6 +11,7 @@
 %%   encadrants, organisme, jury, annee, pied, espace
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{tnpfe-garde}[2026/12/19 v2.0]
+\RequirePackage{xfp}
 
 %% ------------------------------------------------------------------ clés de la page de garde
 \pfe@defkey{garde-blocs}{entete,type,diplome,specialite,titre,auteurs,encadrants,organisme,jury,annee}
@@ -163,12 +164,14 @@
   \pfeifempty{naissance}{}{{\small\pfeval{naissance}}\par}}
 \newcommand\pfe@bloc@naissance{}
 \def\pfe@encone#1#2{{\bfseries #1}\par\ifstrempty{#2}{}{{\footnotesize\itshape #2}\par}\smallskip}
-\def\pfe@encinline#1#2{\textbf{#1}\ifstrempty{#2}{}{ {\small(#2)}}\\}
+\def\pfe@encadd#1{\pfe@encaddii#1}
+\def\pfe@encaddii#1#2{\gappto\pfe@encrows{\textbf{#1}\ifstrempty{#2}{}{ {\small(#2)}}\\}}
 \newcommand\pfe@bloc@encadrants{%
   \edef\@tmpst{\pfeval{garde-encadrants}}%
   \ifdefstring\@tmpst{liste}{%
     {\small\itshape\pfeval{label-encadres}\nobreakspace:}\par\smallskip
-    {\renewcommand*\do[1]{\pfe@encinline##1}\begin{tabular}{@{}c@{}}\dolistloop\pfe@encacad\dolistloop\pfe@encpro\end{tabular}}\par
+    \gdef\pfe@encrows{}\forlistloop\pfe@encadd\pfe@encacad\forlistloop\pfe@encadd\pfe@encpro
+    {\begin{tabular}{@{}c@{}}\pfe@encrows\end{tabular}}\par
   }{\ifdefstring\@tmpst{ligne}{%
     \noindent\ifdefempty\pfe@encacad{}{{\small\pfeval{label-enc-acad}\nobreakspace:}~%
       {\renewcommand*\do[1]{\pfe@encshort##1}\dolistloop\pfe@encacad}}\hfill
@@ -191,15 +194,16 @@
     \pfe@logo{logo-organisme}{1.4cm}{Logo\\organisme}\par\smallskip
     {\bfseries\pfeval{organisme}}\par
     \pfeifempty{periode}{}{{\small\pfeval{periode}}\par}}}
-\def\pfe@juryline#1#2{#2 & \textit{#1}\\}
+%% Les lignes sont construites AVANT le tableau (chaque cellule d'un tabular est un groupe TeX)
+\def\pfe@juryadd#1{\pfe@juryaddii#1}
+\def\pfe@juryaddii#1#2{\gappto\pfe@juryrows{#2 & \textit{#1}\\}}
 \newcommand\pfe@bloc@jury{%
   \ifdefempty\pfe@jury{}{%
     \edef\@tmpj{\pfeval{jury-sur-garde}}\ifdefstring\@tmpj{oui}{%
     {\small\pfeval{label-soutenu}~\pfeifempty{date-soutenance}{\makebox[2.8cm]{\dotfill}}{\pfeval{date-soutenance}}~%
       \pfeval{label-jury}\nobreakspace:}\par\smallskip
-    {\small\begin{tabular}{@{}r@{\quad:\quad}l@{}}%
-      \renewcommand*\do[1]{\pfe@juryline##1}\dolistloop\pfe@jury
-    \end{tabular}}\par}{}}}
+    \gdef\pfe@juryrows{}\forlistloop\pfe@juryadd\pfe@jury
+    {\small\begin{tabular}{@{}r@{\quad:\quad}l@{}}\pfe@juryrows\end{tabular}}\par}{}}}
 \newcommand\pfe@bloc@annee{%
   {\color{pfeaccent}\rule{0.35\linewidth}{0.6pt}}\par\smallskip
   {\bfseries\pfeval{label-annee}\nobreakspace: \pfeval{annee}}\par
@@ -244,9 +248,8 @@
   \setstretch{1}\centering
   \edef\@tmpap{\pfeval{garde-annee-position}}%
   \ifdefstring\@tmpap{haut}{\noindent{\small\bfseries\pfeval{label-annee}\nobreakspace: \pfeval{annee}}\hfill\par}{}%
-  \renewcommand*\do[1]{\pfe@unbloc{##1}}%
   \edef\@tmpblocs{\pfeval{garde-blocs}}%
-  \expandafter\docsvlist\expandafter{\@tmpblocs}%
+  \expandafter\forcsvlist\expandafter\pfe@unbloc\expandafter{\@tmpblocs}%
   \edef\@tmpcp{\pfeval{garde-code-position}}\ifdefstring\@tmpcp{bas}{\pfe@codeligne\par}{}%
   \restoregeometry
   \end{titlepage}}}%
@@ -340,9 +343,8 @@
   \edef\@tmpd{\pfeval{dos-pdf}}%
   \ifx\@tmpd\@empty
     \edef\@tmpde{\pfeval{dos-entete}}\ifdefstring\@tmpde{oui}{{\centering\pfe@bloc@entete}\vspace{4pt}}{}%
-    \renewcommand*\do[1]{\pfe@dosresume{##1}}%
     \edef\@tmpdo{\pfeval{dos-ordre}}%
-    \expandafter\docsvlist\expandafter{\@tmpdo}%
+    \expandafter\forcsvlist\expandafter\pfe@dosresume\expandafter{\@tmpdo}%
     \vfill
     \pfeifempty{organisme}{}{\noindent{\footnotesize\textbf{\pfeval{label-organisme}\nobreakspace:} \pfeval{organisme}%
       \pfeifempty{organisme-adresse}{}{ -- \pfeval{organisme-adresse}}}\par}%

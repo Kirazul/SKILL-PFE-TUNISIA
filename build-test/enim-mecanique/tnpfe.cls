@@ -75,7 +75,7 @@
   ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Ligatures=TeX]
 \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
   ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Ligatures=TeX]
-\setmonofont{lmmono10-regular}[Extension=.otf,Scale=0.95]
+\setmonofont{DejaVuSansMono}[Extension=.ttf,BoldFont=*-Bold,ItalicFont=*-Oblique,BoldItalicFont=*-BoldOblique,Scale=0.85]
 \setmathfont{texgyretermes-math.otf}
 \if@pfe@arabe
   \babelfont[arabic]{rm}[Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,
@@ -138,7 +138,7 @@
 \pfe@defkey{interligne}{1.5}
 \pfe@defkey{espace-paragraphe}{6pt}
 \pfe@defkey{alinea}{0pt}
-\pfe@defkey{numero-page}{centre}          % centre | droite | xsurn | aucun
+\pfe@defkey{numero-page}{centre}          % centre | droite | gauche | xsurn | aucun
 \pfe@defkey{entete}{chapitre}             % chapitre | titre | aucun | titre-auteurs
 \pfe@defkey{pied-gauche}{}
 \pfe@defkey{pied-droite}{}
@@ -214,7 +214,10 @@
   \edef\@tmppos{\pfeval{legende-tableau}}%
   \ifdefstring\@tmppos{dessous}{\captionsetup[table]{position=below}}{\captionsetup[table]{position=above}}%
   \captionsetup[figure]{position=below}%
-  \addto\captionsfrench{\renewcommand\tablename{Tableau}\renewcommand\figurename{Figure}}%
+  \addto\captionsfrench{\renewcommand\tablename{Tableau}\renewcommand\figurename{Figure}%
+    \renewcommand\listfigurename{Liste des figures}\renewcommand\listtablename{Liste des tableaux}}%
+  \renewcommand\listfigurename{\if@pfe@en List of figures\else Liste des figures\fi}%
+  \renewcommand\listtablename{\if@pfe@en List of tables\else Liste des tableaux\fi}%
 }
 
 %% ------------------------------------------------------------------ numérotation
@@ -246,10 +249,10 @@
   }{% moderne (défaut)
     \titleformat{\chapter}[display]{\normalfont\bfseries\color{pfeaccent}}
       {\fontsize{16}{19}\selectfont\scshape\pfe@chapname~\thechapter}{0.4em}
-      {\fontsize{24}{29}\selectfont}[\vspace{4pt}\titlerule[1.2pt]]%
+      {\fontsize{24}{29}\selectfont\raggedright\hyphenpenalty=10000}[{\vspace{4pt}\titlerule[1.2pt]}]%
   }}}%
   \titlespacing*{\chapter}{0pt}{0pt}{30pt}%
-  \titleformat{\section}{\normalfont\bfseries\fontsize{16}{19}\selectfont\color{pfeaccent}}{\thesection}{0.8em}{}%
+  \titleformat{\section}{\normalfont\bfseries\fontsize{16}{19}\selectfont\color{pfeaccent}\raggedright\hyphenpenalty=10000}{\thesection}{0.8em}{}%
   \titlespacing*{\section}{0pt}{12pt}{12pt}%
   \titleformat{\subsection}{\normalfont\bfseries\fontsize{14}{17}\selectfont}{\thesubsection}{0.8em}{}%
   \titlespacing*{\subsection}{0pt}{9pt}{6pt}%
@@ -295,12 +298,14 @@
     \fancyfoot[L]{\small\pfeval{pied-gauche}}%
     \edef\@tmpnp{\pfeval{numero-page}}%
     \ifdefstring\@tmpnp{droite}{\fancyfoot[R]{\pfe@numero}\fancyfoot[C]{}}{%
-      \ifdefstring\@tmpnp{aucun}{}{\fancyfoot[C]{\pfe@numero}\fancyfoot[R]{\small\pfeval{pied-droite}}}}%
+      \ifdefstring\@tmpnp{gauche}{\fancyfoot[L]{\pfe@numero}\fancyfoot[R]{\small\pfeval{pied-droite}}}{%
+      \ifdefstring\@tmpnp{aucun}{}{\fancyfoot[C]{\pfe@numero}\fancyfoot[R]{\small\pfeval{pied-droite}}}}}%
   }%
   \fancypagestyle{plain}{\fancyhf{}\renewcommand\headrulewidth{0pt}%
     \edef\@tmpnp{\pfeval{numero-page}}%
     \ifdefstring\@tmpnp{droite}{\fancyfoot[R]{\pfe@numero}}{%
-      \ifdefstring\@tmpnp{aucun}{}{\fancyfoot[C]{\pfe@numero}}}}%
+      \ifdefstring\@tmpnp{gauche}{\fancyfoot[L]{\pfe@numero}}{%
+      \ifdefstring\@tmpnp{aucun}{}{\fancyfoot[C]{\pfe@numero}}}}}%
   \pagestyle{pfe}%
   \renewcommand\chaptermark[1]{\markboth{\ifnum\c@secnumdepth>\m@ne\pfe@chapname~\thechapter.\ \fi##1}{}}%
 }
@@ -313,12 +318,14 @@
 \newif\if@pfe@corps
 \newcommand\debutcorps{\if@pfe@corps\else\clearpage\pagenumbering{arabic}\setcounter{page}{1}%
   \pagestyle{pfe}\global\@pfe@corpstrue\fi}
+\newcommand\pfetocannexes{\renewcommand\pfe@chapname{\if@pfe@en Appendix\else Annexe\fi}}
 \newcommand\debutannexes{%
   \clearpage\appendix
   \renewcommand\thechapter{\Alph{chapter}}%
   \pfe@chapitrenonnumerote{\if@pfe@en Appendices\else Annexes\fi}%
+  \pfetocannexes\addtocontents{toc}{\protect\pfetocannexes}%
   \titleformat{\chapter}[hang]{\normalfont\bfseries\fontsize{18}{22}\selectfont\color{pfeaccent}}
-    {\if@pfe@en Appendix\else Annexe\fi~\thechapter\space:}{0.5em}{}%
+    {\pfe@chapname~\thechapter\space:}{0.5em}{}%
   \titlespacing*{\chapter}{0pt}{0pt}{18pt}}
 
 %% ------------------------------------------------------------------ pages préliminaires
@@ -345,7 +352,7 @@
       \end{otherlanguage}}\par\bigskip}{}}
 \newcommand\pageresumes[1][fr,en,ar]{%
   \chapter*{\if@pfe@en Abstract\else Résumé\fi}\addcontentsline{toc}{chapter}{\if@pfe@en Abstract\else Résumé\fi}%
-  \renewcommand*\do[1]{\pfe@unresume{##1}}\docsvlist{#1}\clearpage}
+  \forcsvlist\pfe@unresume{#1}\clearpage}
 
 %% Tables & listes
 \newcommand\tables{%
@@ -432,8 +439,8 @@
 %%   alphabetique  : [1] trié par auteur (ISET Zaghouan, FST, EPI)
 %%   auteur-annee  : (Auteur, 2020) — ESSTS, ESSAI, Harvard (ISG)
 %%   apa           : APA 7 (ISEAHZ, Université de Tunis gestion) — nécessite biber
-\newcommand\pfebiblio[2][biber]{%
-  \ifstrequal{#2}{apa}{\RequirePackage[backend=#1,style=apa]{biblatex}}{%
+\newcommand\pfebiblio[2][bibtex]{%
+  \ifstrequal{#2}{apa}{\RequirePackage[backend=biber,style=apa]{biblatex}}{%
   \ifstrequal{#2}{auteur-annee}{\RequirePackage[backend=#1,style=authoryear,maxcitenames=2,
       uniquelist=false,dashed=false]{biblatex}}{%
   \ifstrequal{#2}{alphabetique}{\RequirePackage[backend=#1,style=numeric-comp,sorting=nyt,
@@ -441,7 +448,7 @@
     \RequirePackage[backend=#1,style=numeric-comp,sorting=none,maxbibnames=6]{biblatex}}}}%
   \DefineBibliographyStrings{french}{urlseen={consulté le},bibliography={Bibliographie}}%
   \DefineBibliographyStrings{english}{urlseen={accessed on}}%
-  \urlstyle{same}}
+  \urlstyle{same}\BiblatexSplitbibDefernumbersWarningOff}
 \newcommand\bibliographieetnetographie[1][\if@pfe@en Webography\else Netographie\fi]{%
   \printbibliography[nottype=online,heading=bibintoc,title={\if@pfe@en Bibliography\else Bibliographie\fi}]%
   \printbibliography[type=online,heading=bibintoc,title={#1}]}
@@ -460,7 +467,7 @@
 %% \sigle{API}{Automate Programmable Industriel}  /  \symbole{fc28}{$f_{c28}$}{Résistance ...}{MPa}
 \newcommand\sigle[2]{\newacronym{#1}{#1}{#2}}
 \newcommand\symbole[4]{\newglossaryentry{sym-#1}{type=symboles,name={#2},description={#3},symbol={#4},sort={#1}}}
-\newcommand\listeabreviations{\printnoidxglossary[type=\acronymtype,style=long]\clearpage}
+\newcommand\listeabreviations{\printnoidxglossary[type=\acronymtype,style=long,title={\if@pfe@en List of abbreviations\else Liste des abréviations\fi}]\clearpage}
 \newglossarystyle{pfesymboles}{%
   \setglossarystyle{long3col}%
   \renewenvironment{theglossary}{\begin{longtable}{@{}p{0.16\linewidth}p{0.62\linewidth}p{0.16\linewidth}@{}}
