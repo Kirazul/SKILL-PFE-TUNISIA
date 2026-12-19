@@ -16,3 +16,4 @@ Chaque règle est accompagnée de son URL. Étiquettes : [P] document de l'étab
 | 08-anti-ia.md | Marqueurs d'écriture IA (FR/EN, études mesurées), détecteurs, règles de lint |
 | 09-guides-communautaires.md | Guides d'enseignants et de blogs, grilles d'évaluation pondérées, questions du jury |
 | 10-ecoles-complement.md | Pages de garde complémentaires (ENSI, ISET Sfax, ISSAT Gabès, FSEG Sousse, MedTech…) et noms anglais sourcés |
+| 11-liste-complete-etablissements.md | Liste officielle complète : 213 publics + 90 privés (MESRS 2025-2026, sites des universités) |

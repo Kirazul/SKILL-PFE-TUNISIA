@@ -7,7 +7,7 @@ les rapports de PFE, stage et mémoire **au format exact de chaque établissemen
 **in the exact format of each Tunisian school**, in LaTeX.
 
 ## Contenu · What's inside
-- **97 établissements** : page de garde, mise en page, règles, sources. · **97 schools**: cover, layout, rules, sources.
+- **299 établissements** : page de garde, mise en page, règles, sources. · **299 schools**: cover, layout, rules, sources.
 - **20 plans par spécialité** (informatique, IA, mécanique, civil, électrique, télécom, gestion…). · **20 chapter plans** by field.
 - **Classe LaTeX `tnpfe`** + tableaux et diagrammes prêts (backlog, AMDEC, GRAFCET, Gantt…). · LaTeX class + ready-made tables and diagrams.
 - **Règles d'écriture** des rapports tunisiens, vérifiées par `pfe.py lint`. · Writing rules, checked automatically.

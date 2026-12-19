@@ -602,6 +602,64 @@ for e in ECOLES:
     else:
         e["nom_en"] = NOMS_EN.get(e["id"], "")
 
+# ---------------------------------------------------------------- liste officielle complète (303 établissements, recherche 11)
+# Tout établissement absent du registre détaillé reçoit le profil de sa catégorie (statut « deduit »).
+import unicodedata, re as _re
+def _n(s):
+    s = unicodedata.normalize("NFD", (s or "").lower())
+    return _re.sub(r"[^a-z0-9]", "", "".join(c for c in s if unicodedata.category(c) != "Mn"))
+TUTELLE = {"Université de Tunis El Manar": "utm", "Université de Carthage": "ucar", "Université de Tunis": "ut",
+           "Université de la Manouba": "uma", "Université de Sousse": "uso", "Université de Monastir": "um",
+           "Université de Sfax": "us", "Université de Kairouan": "uk", "Université de Gabès": "ug",
+           "Université de Gafsa": "ugf", "Université de Jendouba": "uj", "Université Ez-Zitouna": "uz",
+           "Université Virtuelle de Tunis": "uvt"}
+def _categorie(x):
+    t, d = x["type"].lower(), (x["domaines"] or "").lower()
+    prive = "priv" in t or "Privé" in x["tutelle"]
+    if "iset" in t:
+        return "iset"
+    if "ingénieur" in t:
+        return "prive-ingenieur" if prive else "ingenieur-public"
+    if "santé" in t or any(k in d for k in ("médecine", "infirm", "santé", "pharmac", "dentaire", "paramédical")):
+        return "sante"
+    if any(k in d for k in ("gestion", "économ", "commerce", "financ", "comptab", "droit", "management", "marketing")):
+        return "gestion"
+    if any(k in d for k in ("lettres", "humaines", "langues", "arts", "éducation", "sport", "musique", "théolog",
+                            "patrimoine", "journalisme", "information et communication", "théâtre", "design")):
+        return "humanites"
+    return "institut-universitaire"
+_officiels = json.loads(pathlib.Path(__file__).with_name("etablissements-officiels.json").read_text(encoding="utf-8"))
+_connus = {}
+for e in ECOLES:
+    for k in (e["sigle"], e["nom"], e["id"]):
+        _connus[_n(k)] = e
+_ids = {e["id"] for e in ECOLES}
+for x in _officiels:
+    if "préparatoire" in x["type"]:
+        continue   # instituts préparatoires : pas de PFE
+    ALIAS = {"issatm": "issat-mateur", "esipgafsa": "esip", "esip": "esip"}   # même établissement, graphie différente
+    cible = _connus.get(_n(x["nom"])) or _connus.get(_n(x["sigle"])) or \
+        next((e for e in ECOLES if e["id"] == ALIAS.get(_n(x["sigle"]))), None)
+    if not cible and x["type"] == "ISET":
+        cible = next((e for e in ECOLES if e["id"].startswith("iset-") and _n(e["ville"]) in _n(x["nom"])), None)
+    if cible:
+        cible.setdefault("site", "") or cible.update(site=x["site"] or "")
+        if not cible.get("nom_ar") and x["nom_ar"]:
+            cible["nom_ar"] = x["nom_ar"]
+            cible["regles"] = {**cible["regles"], "nom_ar": "nom arabe issu de la liste ministérielle, à vérifier avant impression"}
+        continue
+    cat = _categorie(x)
+    ident = _n(x["sigle"])[:24] or _n(x["nom"])[:24]
+    while ident in _ids:
+        ident += "-" + _n(x["ville"])[:6]
+    _ids.add(ident)
+    niv = ["ingenieur"] if "ingénieur" in x["type"] else ["licence", "mastere"]
+    ECOLES.append(E(ident, x["sigle"], x["nom"], TUTELLE.get(x["tutelle"], "dget" if x["type"] == "ISET" else ""),
+                    cat, x["ville"], "deduit", [x["source"]], nom_ar=x["nom_ar"], prive="Privé" in x["tutelle"],
+                    site=x["site"] or "", niveaux=niv,
+                    regles={"domaines": x["domaines"], "tutelle": x["tutelle"],
+                            "note": "Aucune page de garde publique : profil de la catégorie « " + cat + " ». Demander le modèle Word du département ou un rapport validé récent ; le nom arabe vient de la liste ministérielle, à vérifier."}))
+
 # ---------------------------------------------------------------- formulation du diplôme par niveau
 NIVEAUX = {
     "ingenieur": {"libelle": "Cycle d'ingénieur (PFE, 3e année)", "diplome": "Diplôme National d'Ingénieur",

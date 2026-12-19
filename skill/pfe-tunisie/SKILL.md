@@ -1,6 +1,6 @@
 ---
 name: pfe-tunisie
-description: Rédige, reprend, corrige et vérifie des rapports de PFE / PFA / stage / mémoire pour TOUS les établissements tunisiens (97 écoles, ISET, facultés, écoles privées), en LaTeX (XeLaTeX), en français ou en anglais, avec la page de garde, la mise en page et le plan exigés par l'école, le niveau (ingénieur, licence, mastère) et la spécialité (informatique, IA, mécanique, civil, électrique, télécom, industriel, gestion…). À utiliser dès qu'un étudiant parle de rapport de PFE, de stage, de mémoire, de page de garde, de soutenance ou d'un établissement tunisien (ENIT, INSAT, ESPRIT, ISET, ISI, ENSI, SUP'COM, ENIS…).
+description: Rédige, reprend, corrige et vérifie des rapports de PFE / PFA / stage / mémoire pour TOUS les établissements tunisiens (299 établissements, ISET, facultés, écoles privées), en LaTeX (XeLaTeX), en français ou en anglais, avec la page de garde, la mise en page et le plan exigés par l'école, le niveau (ingénieur, licence, mastère) et la spécialité (informatique, IA, mécanique, civil, électrique, télécom, industriel, gestion…). À utiliser dès qu'un étudiant parle de rapport de PFE, de stage, de mémoire, de page de garde, de soutenance ou d'un établissement tunisien (ENIT, INSAT, ESPRIT, ISET, ISI, ENSI, SUP'COM, ENIS…).
 ---
 
 # PFE Tunisie — le rapport parfait, de A à Z
@@ -123,7 +123,7 @@ plagiat/IA, chiffres incohérents, renvois cassés), (2) critiques classiques du
 ordre, recompiler, regarder les pages modifiées.
 
 ## Fichiers de référence (à lire au besoin, pas tous d'un coup)
-- `data/ecoles.json` — 97 établissements : noms officiels FR/AR, université, catégorie, page de garde
+- `data/ecoles.json` — 299 établissements : noms officiels FR/AR, université, catégorie, page de garde
   (blocs, libellés, codes, décor), mise en page, liminaires, bibliographie, règles, sources, statut.
 - `reference/regles-communes.md` — dénominateur commun des guides + points de divergence + plagiat + dépôt.
 - `reference/pages-de-garde.md` — comment chaque école construit sa page de garde et comment la régler.

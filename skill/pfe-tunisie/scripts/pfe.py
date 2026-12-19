@@ -2,7 +2,7 @@
 """pfe.py — l'outil en ligne de commande du skill « PFE Tunisie ».
 
 Commandes (toutes en français, pensées pour un débutant) :
-  ecoles [mot]                 liste / recherche des 97 établissements (statut de vérification inclus)
+  ecoles [mot]                 liste / recherche des 299 établissements (statut de vérification inclus)
   plans                        liste des plans de chapitres par spécialité
   init  projet.json  dossier   crée le rapport complet (profil de l'école, page de garde, chapitres)
   build [dossier]              compile le PDF (Tectonic, sinon latexmk/xelatex)
