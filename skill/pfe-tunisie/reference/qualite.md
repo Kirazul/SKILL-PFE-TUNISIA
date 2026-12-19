@@ -40,6 +40,6 @@
 - [ ] Anglicismes en italique avec équivalent français à la première occurrence ; sigles développés
 
 ## F. Dépôt
-- [ ] Rapport de similitude sous le seuil de l'école ; déclaration d'usage de l'IA si exigée
+- [ ] Rapport de similitude sous le seuil de l'école
 - [ ] Nombre d'exemplaires, format PDF (non protégé si ePFE), CD/plateforme selon l'école
 - [ ] Version corrigée après soutenance (≈ 15 jours) intégrant les remarques du jury

@@ -23,6 +23,26 @@ LaTeX, au format exact de chaque école.
   automatiquement.
 - **`pfe.py`** : `ecoles`, `plans`, `init`, `build`, `apercu`, `lint`, `manquants`, `verifier`, `importer`, `logos`.
 
+## Les 4 modes
+1. **Créer** un rapport de zéro (questions simples, puis tout est généré).
+2. **Reprendre** un ancien rapport Word/PDF/LaTeX et le porter au format de l'école.
+3. **Corriger** fond et forme (cohérence, règles des jurys, style).
+4. **Vérifier** avant dépôt (compilation, lint, éléments manquants, volume).
+Et, sur demande, la **soutenance** : diapositives Beamer, script, questions probables, jury simulé.
+
+## Structure
+```
+skill/pfe-tunisie/
+  SKILL.md                 instructions de l'agent (point d'entrée)
+  data/ecoles.json         97 établissements (généré par data/build_ecoles.py)
+  scripts/pfe.py           outil en ligne de commande ; scripts/plans.py : plans par spécialité
+  template/                classe tnpfe (.cls + 3 .sty) et rapport type
+  reference/               règles communes, pages de garde, rédaction, qualité, LaTeX, soutenance,
+                           specialites/*.md, sources/*.md (recherche brute avec URLs)
+exemples/*.json            7 projets types (INSAT, ISET Radès, ESPRIT, ENIS en anglais, ENIM, ISITCom, ISEAH Zaghouan)
+install.py                 installe le skill pour Claude Code, Codex, Gemini CLI, Cursor, opencode…
+```
+
 ## Démarrage
 ```
 python install.py                       # installe le skill pour vos agents
@@ -35,8 +55,11 @@ python skill/pfe-tunisie/scripts/pfe.py ecoles insat
 python skill/pfe-tunisie/scripts/pfe.py init exemples/insat-ingenieur.json mon-rapport
 python skill/pfe-tunisie/scripts/pfe.py build mon-rapport
 ```
-Compilation : [Tectonic](https://tectonic-typesetting.github.io) (recommandé, un seul fichier), MiKTeX/TeX Live
-(XeLaTeX), ou Overleaf (Menu → Compilateur → XeLaTeX).
+Compilation : [Tectonic](https://tectonic-typesetting.github.io) (recommandé : un seul exécutable, il télécharge
+uniquement les paquets nécessaires), MiKTeX/TeX Live (XeLaTeX), ou Overleaf (Menu → Compilateur → XeLaTeX).
+Le style APA (gestion, humanités) a besoin de **biber** (inclus dans Overleaf, MiKTeX et TeX Live).
+Les logos des établissements et des entreprises ne sont pas fournis (marques de leurs propriétaires) : les déposer
+dans `images/logos/` ; un cadre en pointillés en tient la place d'ici là.
 
 ## Recherche
 `skill/pfe-tunisie/reference/sources/` contient la recherche brute avec toutes les URLs : guides officiels,

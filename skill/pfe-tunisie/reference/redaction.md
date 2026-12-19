@@ -125,7 +125,27 @@ de paragraphe hors conclusion), « par ailleurs » (en série), « de plus » en
 - Un **rythme varié** : phrases courtes et moyennes mêlées.
 - Une **cohérence parfaite** des termes : un concept = un mot dans tout le rapport.
 
-## 4. Règle d'or
+## 4. Pourquoi ces règles (contexte pour le modèle, à ne pas prêcher à l'étudiant)
+
+Les rapports tunisiens passent par Compilatio, PlagPrevent (DGET/ISET, ENIT), Turnitin ou GPTZero
+(`sources/08-anti-ia.md`). Ces outils signalent : (1) le texte proche de sources publiées (plagiat) ;
+(2) le texte au vocabulaire et au rythme typiques des LLM. Le modèle écrit donc de façon à ce que le rapport
+soit **original et naturel** :
+- **Originalité** : jamais de copie ni de paraphrase serrée d'une source ; les définitions (Scrum, UML, MVC…) et
+  l'état de l'art sont réécrits avec ses propres mots à partir des sources lues, puis cités ; les citations
+  textuelles sont courtes, entre « », avec la référence. Les formules toutes faites de dédicace et de remerciements
+  sont les premières sources de faux positifs : les personnaliser.
+- **Naturel** : le détail concret du projet dans chaque paragraphe (noms de modules, versions, chiffres mesurés,
+  difficultés réelles, alternatives rejetées), le rythme varié, la liste noire du § 3. C'est ce qui distingue un
+  texte humain d'un texte générique.
+- Ne pas sur-corriger : une grammaire parfaite, un registre soutenu, un connecteur isolé ne sont pas des signes
+  d'IA ; seules les accumulations comptent. « Est », « a », « permet » sont des verbes normaux.
+- Pas de faux « humaniseurs » (fautes volontaires, caractères invisibles, lettres sosies, paraphrase automatique
+  d'un texte d'autrui) : les détecteurs les ciblent explicitement et le rapport se dégrade.
+
+Le skill **rédige le rapport complet** pour l'étudiant, en respectant ces règles d'écriture.
+
+## 5. Règle d'or
 
 Le skill rédige à partir des **faits fournis** (projet.yaml, dépôt de code, notes, journal de stage, réponses de
 l'étudiant). Il n'invente **jamais** un chiffre, une date, un nom, un résultat de test, une information sur

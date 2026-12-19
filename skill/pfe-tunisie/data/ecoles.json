@@ -382,6 +382,7 @@
     "mastere"
    ],
    "garde": {
+    "garde-logos-inverses": "oui",
     "type-document": "Projet de Fin d'Études",
     "domaine": "en Sciences Appliquées et Technologie",
     "garde-blocs": "entete,type,diplome,specialite,titre,auteurs,organisme,jury,annee",
@@ -1005,8 +1006,9 @@
     "mastere"
    ],
    "garde": {
-    "garde-entete": "embleme",
+    "garde-entete": "etablissement",
     "garde-republique": "non",
+    "garde-ministere": "non",
     "garde-titre": "ombre",
     "couleur": "1F4E79",
     "type-document": "Rapport de stage de fin d'études",

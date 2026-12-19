@@ -154,7 +154,6 @@ LIMINAIRES_TEX = {
     "nonplagiat": r"\chartenonplagiat",
     "fichesynthese": r"\input{pages/fiche-synthese}",
     "pagetitre": r"\clearpage\pagedegarde",
-    "declarationia": r"\input{pages/declaration-ia}",
 }
 
 def ecrire_profil(dossier: pathlib.Path, ecole: dict, mep: dict, garde: dict, biblio: str):
@@ -203,8 +202,16 @@ def ecrire_projet(dossier: pathlib.Path, reg: dict, ecole: dict, projet: dict, g
         L.append(rf"\pfeencadrant[academique]{{{tex(e['nom'])}}}{{{tex(e.get('qualite', ''))}}}")
     for e in projet.get("encadrants_professionnels", []):
         L.append(rf"\pfeencadrant[professionnel]{{{tex(e['nom'])}}}{{{tex(e.get('qualite', ''))}}}")
+    roles_en = {"président": "President", "présidente": "President", "rapporteur": "Reviewer",
+                "rapporteure": "Reviewer", "examinateur": "Examiner", "examinatrice": "Examiner", "membre": "Member",
+                "encadrant académique": "Academic supervisor", "encadrante académique": "Academic supervisor",
+                "encadrant professionnel": "Company supervisor", "encadrante professionnelle": "Company supervisor",
+                "encadrant": "Supervisor", "invité": "Guest"}
     for j in projet.get("jury", []):
-        L.append(rf"\pfejury{{{tex(j['role'])}}}{{{tex(j.get('nom', ''))}}}")
+        role = j["role"]
+        if projet.get("langue") == "en":
+            role = roles_en.get(role.strip().lower(), role)
+        L.append(rf"\pfejury{{{tex(role)}}}{{{tex(j.get('nom', ''))}}}")
     L.append(r"\input{pages/resumes}")
     (dossier / "config" / "projet.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
 
@@ -377,6 +384,19 @@ ANTI_IA = [
     (r"\*\*[^*]+\*\*|(?<!\\)`[^`]+`|^#{1,4}\s", "reste de Markdown", "syntaxe LaTeX (\\textit, \\texttt, \\section)"),
     (r"\b(XX/XX/XXXX|Votre Nom|Université X|\[insérer|TODO\b|lorem ipsum)", "espace non rempli", r"\afaire{…} explicite"),
     (r"\b(une solution (complète|innovante|robuste)|simple, rapide et efficace|haute disponibilité)\b", "formule publicitaire", "décrire ce que fait la solution, chiffre à l'appui"),
+    (r"(as an ai( language)? model|as a large language model|en tant qu(e|')\s*(mod[eè]le de langage|intelligence artificielle))", "artefact de chatbot (R-A1)", "supprimer"),
+    (r"(i hope this helps|let me know if|feel free to|voulez-vous que je|je suis l[àa] pour (vous )?aider)", "reste de conversation (R-A4)", "supprimer"),
+    (r"(contentReference\[|oaicite|utm_source=(chatgpt|openai|claude|perplexity))", "trace de copier-coller depuis un chatbot (R-A5)", "supprimer, citer la vraie source"),
+    (r"[\u2192\u2190\u21D2\u26A0\u2705\u274C\u2713\u2714]|[\U0001F300-\U0001FAFF]", "flèche, coche ou émoji dans la prose (R-P3/P4)", "mots, ou \\oui/\\non dans un tableau"),
+    (r"[\u201C\u201D]", "guillemets anglais courbes (R-P7)", "« … »"),
+    (r"\bil (est|demeure|reste) (crucial|essentiel|primordial|important|fondamental|indispensable) de (noter|souligner|comprendre|rappeler|garder [àa] l'esprit)\b", "formule IA de rang 1 (R-L4)", "affirmer directement"),
+    (r"\b(en constante [ée]volution|monde de plus en plus (connect[ée]|num[ée]rique)|comme nous l'avons vu|pierre angulaire|cadre robuste|disruptif|fascinant|captivant)\b", "vocabulaire IA (R-L5/L6)", "fait précis"),
+    (r"\b(les experts (estiment|s'accordent)|il est (largement|commun[ée]ment) (reconnu|admis)|selon (de nombreuses|plusieurs) sources)\b", "attribution vague (R-L7)", r"citer \\cite{…} ou couper"),
+    (r"\b(en fin de compte|au final|pour r[ée]sumer|l'avenir s'annonce prometteur)\b", "résumé de fin de paragraphe (R-L8)", "couper ou donner un résultat"),
+    (r"\b(delv(e|es|ed|ing)|underscor(e|es|ed|ing)|showcas(e|es|ed|ing)|meticulous(ly)?|intricat(e|ely|acies)|commendable|tapestry|pivotal|testament|multifaceted|seamless(ly)?|groundbreaking|ever-evolving)\b", "vocabulaire IA anglais mesuré (Kobak/Liang, R-L1/L2)", "mot simple et précis"),
+    (r"\b(not only\b[^.]{0,80}\bbut also|it(?:'|’)s not\b[^.]{0,40}\bit(?:'|’)s)\b", "parallélisme négatif anglais (R-S1)", "une seule affirmation"),
+    (r",\s+(mettant en (lumi[èe]re|[ée]vidence|valeur)|assurant|highlighting|underscoring|emphasizing|ensuring|reflecting|fostering|showcasing)\b", "queue participiale (R-S2, ×2 à ×5 chez les LLM)", "phrase séparée avec un fait"),
+    (r"url\s*=\s*\{[^}]*(google\.[a-z.]+/search|bing\.com/search|chatgpt\.com|chat\.openai\.com/share)", "référence vers une recherche ou un chat (R-C2)", "citer la source réelle"),
 ]
 REGLES_JURY = [
     (r"(?<![\w'])je (suis|ai|vais|pense|me|peux|dois)\b|\bj'ai\b", "« je » dans le corps du rapport", "utiliser « nous »"),

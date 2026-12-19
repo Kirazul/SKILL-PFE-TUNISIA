@@ -71,7 +71,7 @@ Class options: `english` (English report), `sansarabe` (no Arabic), `brouillon` 
 ```
 
 ## Pages
-- `\pagedegarde` · `\pagevalidation` · `\chartenonplagiat` · `\begin{declarationIA}…\end{declarationIA}`
+- `\pagedegarde` · `\pagevalidation` · `\chartenonplagiat`
 - `\begin{dedicaces}` containing `\begin{dedicace}[À …]…\end{dedicace}`, then `\end{dedicaces}` · `\begin{remerciements}`
 - `\pageresumes[fr,en,ar]` · `\tables` (table of contents, list of figures, list of tables, each only if not empty) · `\listeabreviations` · `\listesymboles`
 - `\debutpreliminaires` (roman numbering) · `\introductiongenerale` (switches to arabic numbering, page 1) · `\conclusiongenerale`

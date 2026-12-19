@@ -22,6 +22,7 @@
 \pfe@defkey{garde-encadrants}{colonnes} % colonnes | liste | ligne
 \pfe@defkey{garde-police-titre}{20}
 \pfe@defkey{garde-majuscules-entete}{non}
+\pfe@defkey{garde-logos-inverses}{non} % oui = logo établissement à gauche, université à droite (INSAT)
 \pfe@defkey{garde-republique}{oui}   % afficher « République Tunisienne »
 \pfe@defkey{garde-ministere}{oui}
 \pfe@defkey{garde-dget}{non}         % ISET : « Direction Générale des Études Technologiques »
@@ -109,11 +110,19 @@
         \pfeifempty{option}{}{Option\nobreakspace: \pfeval{option}\\}}{\pfeval{entete-droite}\\}%
       \edef\@tmpcp{\pfeval{garde-code-position}}\ifdefstring\@tmpcp{entete}{\pfe@codeligne}{}%
     \end{minipage}\par
+  }{\ifdefstring\@tmpe{etablissement}{% nom de l'école en capitales, logo, nom arabe (ISITCom)
+    \pfe@si{garde-ministere}{{\scriptsize\bfseries\MakeUppercase{\pfeval{ministere}}}\par}%
+    \pfeifempty{universite}{}{\pfe@si{garde-ministere}{{\scriptsize\bfseries\MakeUppercase{\pfeval{universite}}}\par}}\smallskip
+    {\bfseries\MakeUppercase{\pfeval{etablissement}}}\par\smallskip
+    \pfe@logo{logo-etablissement}{2cm}{Logo\\établissement}\par\smallskip
+    \if@pfe@arabe\pfeifempty{etablissement-ar}{}{{\large\bfseries\foreignlanguage{arabic}{\pfeval{etablissement-ar}}}\par}\fi
   }{% logos (défaut)
-    \noindent\begin{minipage}[c]{0.2\linewidth}\centering\pfe@logo{logo-universite}{2.1cm}{Logo\\université}\end{minipage}%
+    \edef\@tmpinv{\pfeval{garde-logos-inverses}}%
+    \ifdefstring\@tmpinv{oui}{\def\@lg{logo-etablissement}\def\@ld{logo-universite}}{\def\@lg{logo-universite}\def\@ld{logo-etablissement}}%
+    \noindent\begin{minipage}[c]{0.2\linewidth}\centering\pfe@logo{\@lg}{2.1cm}{Logo}\end{minipage}%
     \hfill\begin{minipage}[c]{0.56\linewidth}\centering\footnotesize\setstretch{1.05}\pfe@officielFR\end{minipage}\hfill
-    \begin{minipage}[c]{0.2\linewidth}\centering\pfe@logo{logo-etablissement}{2.1cm}{Logo\\établissement}\end{minipage}\par
-  }}}}%
+    \begin{minipage}[c]{0.2\linewidth}\centering\pfe@logo{\@ld}{2.1cm}{Logo}\end{minipage}\par
+  }}}}}%
   \pfeifempty{agrement}{}{\smallskip{\scriptsize\itshape\pfeval{agrement}}\par}%
   \vspace{3pt}{\color{pfeaccent}\rule{\linewidth}{0.8pt}}\par}}
 \newcommand\pfe@bloc@departement{\pfeifempty{departement}{}{{\normalsize\bfseries\pfeval{departement}}\par}%
@@ -316,9 +325,6 @@
   relatif au plagiat et des sanctions prévues en cas de fraude.\par}\vspace{1.5cm}
   \noindent\hfill\begin{tabular}{l}Fait à \makebox[3.5cm]{\dotfill}, le \makebox[3cm]{\dotfill}\\[10pt]
   Signature\nobreakspace:\\[2.5cm]\end{tabular}\clearpage}
-%% Déclaration d'usage de l'IA générative (exigée par de plus en plus d'établissements)
-\newenvironment{declarationIA}{\clearpage\chapter*{\if@pfe@en Statement on the use of generative AI\else Déclaration d'utilisation de l'intelligence artificielle générative\fi}%
-  \addcontentsline{toc}{chapter}{\if@pfe@en Statement on the use of generative AI\else Déclaration d'utilisation de l'IA générative\fi}}{\clearpage}
 
 %% ------------------------------------------------------------------ quatrième de couverture (résumés trilingues)
 \newcommand\pfe@dosresume[1]{%

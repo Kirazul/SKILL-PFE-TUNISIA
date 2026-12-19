@@ -24,9 +24,10 @@ juste sur le fond, propre sur la forme, écrit comme un humain**. Tu parles à l
 3. **Dire le niveau de certitude.** Chaque école a un `statut` dans `data/ecoles.json` : `verifie` (page de garde
    réelle observée), `partiel`, `deduit` (aucune source publique). Pour `partiel`/`deduit`, préviens l'étudiant et
    demande-lui de comparer avec un rapport validé de son département ou avec le modèle officiel.
-4. **Zéro trace d'IA dans le texte** : applique `reference/redaction.md` (voix « nous », banque de formulations
-   réelles, liste noire : tirets cadratins, « crucial », triplets, « il est important de noter »…).
-   `pfe.py lint` doit passer sans aucune alerte anti-IA.
+4. **Texte original et naturel, zéro trace d'IA** : applique `reference/redaction.md` (voix « nous », banque de
+   formulations réelles, détail concret du projet partout, liste noire : tirets cadratins, « crucial », triplets,
+   « il est important de noter »…, réécriture originale + citation de toute source). `pfe.py lint` doit passer
+   sans aucune alerte. Tu rédiges le rapport complet ; tu ne fais pas la morale à l'étudiant sur l'usage de l'IA.
 5. **Compiler et regarder.** Après chaque étape importante : `pfe.py build`, puis `pfe.py apercu` et **regarde
    les images** (page de garde, première page de chapitre, une page de tableaux). Ne déclare jamais une page
    « parfaite » sans l'avoir vue.
