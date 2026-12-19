@@ -1,0 +1,194 @@
+%% tnpfe-diagrammes.sty — diagrammes TikZ prêts à l'emploi pour les PFE tunisiens
+%% Analyse fonctionnelle (bête à cornes, pieuvre, SADT A-0, FAST), qualité (Ishikawa),
+%% méthodologies (Scrum, CRISP-DM, cycle en V, 2TUP), automatisme (styles GRAFCET),
+%% schémas blocs, Gantt (pgfgantt). Chaque macro produit un tikzpicture à mettre dans une figure.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tnpfe-diagrammes}[2026/12/19 v1.0]
+\RequirePackage{tikz}
+\RequirePackage{pgfgantt}
+\RequirePackage{forest}
+\usetikzlibrary{positioning,shapes.geometric,shapes.misc,arrows.meta,calc,fit,backgrounds}
+
+\tikzset{
+  pfe/bloc/.style={draw=pfeaccent,thick,fill=pfeaccent!6,rounded corners=2pt,align=center,
+    minimum height=1cm,minimum width=2.6cm,font=\small},
+  pfe/fleche/.style={-{Stealth[length=2.6mm]},thick,draw=black!75},
+  pfe/note/.style={font=\footnotesize\itshape,align=center,text=black!70},
+}
+
+%% ================================================================ Bête à cornes
+%% \betecornes{À qui rend-il service ?}{Sur quoi agit-il ?}{Produit}{Dans quel but ?}
+\newcommand\betecornes[4]{%
+\begin{tikzpicture}[font=\small]
+  \node[draw,thick,ellipse,minimum width=3.6cm,minimum height=1.2cm,fill=pfeaccent!6,align=center] (u) at (-3.4,1.6) {#1};
+  \node[draw,thick,ellipse,minimum width=3.6cm,minimum height=1.2cm,fill=pfeaccent!6,align=center] (m) at (3.4,1.6) {#2};
+  \node[draw=pfeaccent,very thick,rectangle,rounded corners=3pt,minimum width=4cm,minimum height=1cm,fill=pfeaccent!15,font=\small\bfseries,align=center] (p) at (0,-0.4) {#3};
+  \node[draw,thick,rectangle,minimum width=9cm,minimum height=1cm,align=center] (b) at (0,-2.4) {#4};
+  \draw[thick] (u.south) to[out=-80,in=180] (p.west);
+  \draw[thick] (m.south) to[out=-100,in=0] (p.east);
+  \draw[pfe/fleche] (p.south) -- (b.north);
+  \node[pfe/note,above=2pt of u] {À qui rend-il service ?};
+  \node[pfe/note,above=2pt of m] {Sur quoi agit-il ?};
+  \node[pfe/note,anchor=west] at ($(p.south)!0.5!(b.north)+(0.15,0)$) {Dans quel but ?};
+\end{tikzpicture}}
+
+%% ================================================================ Diagramme pieuvre (APTE)
+%% \pieuvre{Produit}{E1,E2,E3,...}{FP1/1/2, FC1/3, FC2/4}
+%%  - éléments du milieu extérieur placés en cercle (numérotés dans l'ordre 1..n)
+%%  - FPi/a/b : fonction principale reliant les éléments a et b en passant par le produit
+%%  - FCi/a   : fonction contrainte reliant l'élément a au produit
+\newcommand\pieuvre[3]{%
+\begin{tikzpicture}[font=\small]
+  \node[draw=pfeaccent,very thick,ellipse,minimum width=3.8cm,minimum height=1.6cm,fill=pfeaccent!15,font=\small\bfseries,align=center] (P) at (0,0) {#1};
+  \def\pfe@n{0}\foreach \e in {#2}{\pgfmathparse{int(\pfe@n+1)}\xdef\pfe@n{\pgfmathresult}}%
+  \foreach \e [count=\i] in {#2}{%
+    \pgfmathsetmacro\ang{90-(\i-1)*360/\pfe@n}%
+    \node[draw,thick,ellipse,fill=white,minimum width=2.6cm,minimum height=0.9cm,align=center,font=\footnotesize]
+      (E\i) at (\ang:4.4cm and 3.1cm) {\e};}
+  \foreach \spec in {#3}{\pfe@pieuvrelien\spec//\relax}
+\end{tikzpicture}}
+\def\pfe@pieuvrelien#1/#2/#3/#4\relax{%
+  \ifx\relax#3\relax
+    \draw[thick,dashed,pfeaccent!70!black] (E#2) -- (P) node[pos=0.45,fill=white,inner sep=1pt,font=\scriptsize\bfseries]{#1};
+  \else
+    \draw[thick,pfeaccent] (E#2) .. controls (P.center) .. (E#3) node[pos=0.25,fill=white,inner sep=1pt,font=\scriptsize\bfseries]{#1};
+  \fi}
+
+%% ================================================================ SADT — actigramme A-0
+%% \sadt{Fonction globale}{Entrées (matière d'œuvre)}{Sorties (valeur ajoutée)}{Contrôles W,C,R,E}{Support}{A-0}
+\newcommand\sadt[6]{%
+\begin{tikzpicture}[font=\small]
+  \node[draw=pfeaccent,very thick,minimum width=5.6cm,minimum height=2.2cm,align=center,fill=pfeaccent!6,font=\small\bfseries] (F) {#1};
+  \node[anchor=south east,font=\scriptsize] at (F.south east) {#6};
+  \draw[pfe/fleche] ($(F.west)+(-3,0)$) node[left,align=right,text width=2.6cm,font=\footnotesize]{#2} -- (F.west);
+  \draw[pfe/fleche] (F.east) -- ($(F.east)+(3,0)$) node[right,align=left,text width=2.8cm,font=\footnotesize]{#3};
+  \draw[pfe/fleche] ($(F.north)+(0,1.4)$) node[above,align=center,font=\footnotesize]{#4} -- (F.north);
+  \draw[pfe/fleche] ($(F.south)+(0,-1.4)$) node[below,align=center,font=\footnotesize]{#5} -- (F.south);
+\end{tikzpicture}}
+
+%% ================================================================ FAST (arbre horizontal)
+%% \begin{fast} [FS1 : ..., fonction [FT1 : ... [FT11 [Solution, solution]]]] \end{fast}
+%% Les nœuds terminaux marqués « solution » sont grisés.
+\forestset{
+  fast/.style={for tree={grow'=east,parent anchor=east,child anchor=west,anchor=west,
+    draw=pfeaccent,thick,fill=pfeaccent!6,rounded corners=1pt,align=left,font=\footnotesize,
+    text width=3.1cm,inner sep=3pt,l sep=8mm,s sep=2mm,
+    edge path={\noexpand\path[draw,thick,\forestoption{edge}] (!u.parent anchor) -- +(3.5mm,0) |- (.child anchor)\forestoption{edge label};}}},
+  solution/.style={fill=black!8,draw=black!60,font=\footnotesize\itshape},
+}
+\newenvironment{fast}{\begin{forest}fast}{\end{forest}}
+
+%% ================================================================ Ishikawa (5M / 6M)
+%% \ishikawa{Effet}{Matière/{c1,c2}, Milieu/{c1}, Méthode/{c1,c2}, Matériel/{c1}, Main-d'œuvre/{c1,c2}, Mesure/{c1}}
+\newcommand\ishikawa[2]{%
+\begin{tikzpicture}[font=\footnotesize]
+  \def\pfe@nb{0}\foreach \b in {#2}{\pgfmathparse{int(\pfe@nb+1)}\xdef\pfe@nb{\pgfmathresult}}%
+  \pgfmathsetmacro\pfe@cols{ceil(\pfe@nb/2)}%
+  \pgfmathsetmacro\pfe@L{3.2*\pfe@cols+1}%
+  \draw[-{Stealth[length=4mm]},line width=1.6pt,pfeaccent] (0,0) -- (\pfe@L,0);
+  \node[draw=pfeaccent,very thick,fill=pfeaccent!12,font=\small\bfseries,align=center,text width=2.6cm,anchor=west] at (\pfe@L+0.1,0) {#1};
+  \foreach \br [count=\i] in {#2}{\pfe@arete\i\br\relax}
+\end{tikzpicture}}
+\def\pfe@arete#1#2/#3\relax{%
+  \pgfmathsetmacro\pfe@col{int((#1-1)/2)}%
+  \pgfmathsetmacro\pfe@sgn{ifthenelse(mod(#1,2)==1,1,-1)}%
+  \pgfmathsetmacro\pfe@x{3.2*\pfe@col+3.3}%
+  \draw[thick] (\pfe@x-1.6,2.4*\pfe@sgn) -- (\pfe@x,0);
+  \node[fill=pfeaccent,text=white,font=\footnotesize\bfseries,inner sep=3pt,rounded corners=1pt]
+    at (\pfe@x-1.6,2.75*\pfe@sgn) {#2};
+  \foreach \c [count=\k] in {#3}{%
+    \pgfmathsetmacro\pfe@t{\k/(4)}%
+    \draw[thin,-{Stealth[length=1.6mm]}] ($(\pfe@x-1.6,2.4*\pfe@sgn)!\pfe@t!(\pfe@x,0)+(-1.3,0)$) -- ($(\pfe@x-1.6,2.4*\pfe@sgn)!\pfe@t!(\pfe@x,0)$)
+      node[pos=0,anchor=east,font=\scriptsize,inner sep=1pt] {\c};}}
+
+%% ================================================================ Méthodologies
+%% Cycle Scrum
+\newcommand\cyclescrum{%
+\begin{tikzpicture}[font=\footnotesize,node distance=6mm]
+  \node[pfe/bloc,minimum width=2.4cm] (pb) {Backlog\\produit};
+  \node[pfe/bloc,right=of pb,minimum width=2.4cm] (sp) {Sprint\\planning};
+  \node[pfe/bloc,right=of sp,minimum width=2.4cm] (sb) {Backlog\\du sprint};
+  \node[draw=pfeaccent,very thick,circle,minimum size=2.6cm,right=12mm of sb,align=center,fill=pfeaccent!10] (s) {Sprint\\2 à 4 semaines};
+  \node[draw,circle,minimum size=1.2cm,above=2mm of s.north east,anchor=south west,align=center,font=\scriptsize] {Daily\\24 h};
+  \node[pfe/bloc,right=12mm of s,minimum width=2.4cm] (inc) {Incrément\\livrable};
+  \node[pfe/bloc,below=10mm of s,minimum width=5.2cm] (rev) {Sprint review \& rétrospective};
+  \draw[pfe/fleche] (pb)--(sp); \draw[pfe/fleche] (sp)--(sb); \draw[pfe/fleche] (sb)--(s);
+  \draw[pfe/fleche] (s)--(inc); \draw[pfe/fleche] (s)--(rev);
+  \draw[pfe/fleche] (rev.west) -| (sp.south);
+\end{tikzpicture}}
+%% CRISP-DM (6 phases autour des données)
+\newcommand\crispdm{%
+\begin{tikzpicture}[font=\footnotesize]
+  \node[draw=pfeaccent,very thick,cylinder,shape border rotate=90,aspect=0.25,minimum width=2cm,minimum height=1.6cm,fill=pfeaccent!15,font=\small\bfseries] (D) at (0,0) {Données};
+  \foreach \t [count=\i] in {Compréhension\\du métier,Compréhension\\des données,Préparation\\des données,Modélisation,Évaluation,Déploiement}{
+    \pgfmathsetmacro\a{120-(\i-1)*60}
+    \node[pfe/bloc,minimum width=2.7cm] (c\i) at (\a:3.4cm) {\t};}
+  \draw[pfe/fleche,bend left=12] (c1) to (c2); \draw[pfe/fleche,bend left=12] (c2) to (c1);
+  \draw[pfe/fleche] (c2) to[bend left=12] (c3); \draw[pfe/fleche] (c3) to[bend left=12] (c4);
+  \draw[pfe/fleche] (c4) to[bend left=12] (c3); \draw[pfe/fleche] (c4) to[bend left=12] (c5);
+  \draw[pfe/fleche] (c5) to[bend left=12] (c6); \draw[pfe/fleche] (c5) to (c1);
+\end{tikzpicture}}
+%% Cycle en V
+\newcommand\cycleenV{%
+\begin{tikzpicture}[font=\footnotesize,every node/.style={pfe/bloc,minimum width=3.1cm,minimum height=0.8cm}]
+  \node (a) at (0,0) {Analyse des besoins};
+  \node (b) at (1,-1.3) {Spécifications};
+  \node (c) at (2,-2.6) {Conception générale};
+  \node (d) at (3,-3.9) {Conception détaillée};
+  \node (e) at (5,-5.2) {Codage};
+  \node (f) at (7,-3.9) {Tests unitaires};
+  \node (g) at (8,-2.6) {Tests d'intégration};
+  \node (h) at (9,-1.3) {Validation};
+  \node (i) at (10,0) {Recette};
+  \draw[pfe/fleche] (a)--(b); \draw[pfe/fleche] (b)--(c); \draw[pfe/fleche] (c)--(d); \draw[pfe/fleche] (d)--(e);
+  \draw[pfe/fleche] (e)--(f); \draw[pfe/fleche] (f)--(g); \draw[pfe/fleche] (g)--(h); \draw[pfe/fleche] (h)--(i);
+  \foreach \x/\y in {a/i,b/h,c/g,d/f}{\draw[dashed,black!40,{Stealth}-{Stealth}] (\x) -- (\y);}
+\end{tikzpicture}}
+%% 2TUP (Y)
+\newcommand\deuxtup{%
+\begin{tikzpicture}[font=\footnotesize,every node/.style={pfe/bloc,minimum width=3.2cm,minimum height=0.8cm}]
+  \node (cf) at (-3,0) {Capture des besoins\\fonctionnels};
+  \node (af) at (-3,-1.4) {Analyse};
+  \node (ct) at (3,0) {Capture des besoins\\techniques};
+  \node (cg) at (3,-1.4) {Conception générique};
+  \node (cp) at (0,-2.9) {Conception préliminaire};
+  \node (cd) at (0,-4.1) {Conception détaillée};
+  \node (co) at (0,-5.3) {Codage et tests};
+  \node (re) at (0,-6.5) {Recette};
+  \draw[pfe/fleche] (cf)--(af); \draw[pfe/fleche] (ct)--(cg); \draw[pfe/fleche] (af)--(cp); \draw[pfe/fleche] (cg)--(cp);
+  \draw[pfe/fleche] (cp)--(cd); \draw[pfe/fleche] (cd)--(co); \draw[pfe/fleche] (co)--(re);
+  \node[draw=none,fill=none,font=\scriptsize\itshape] at (-3,0.9) {Branche fonctionnelle};
+  \node[draw=none,fill=none,font=\scriptsize\itshape] at (3,0.9) {Branche technique};
+\end{tikzpicture}}
+%% DMAIC
+\newcommand\dmaic{%
+\begin{tikzpicture}[font=\footnotesize]
+  \foreach \l/\t [count=\i] in {D/Définir,M/Mesurer,A/Analyser,I/Innover,C/Contrôler}{
+    \node[draw=pfeaccent,very thick,circle,minimum size=1.5cm,fill=pfeaccent!12,font=\Large\bfseries] (d\i) at (\i*2.4,0) {\l};
+    \node[below=1mm of d\i,font=\footnotesize] {\t};}
+  \foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,4}{\draw[pfe/fleche] (d\i)--(d\j);}
+\end{tikzpicture}}
+
+%% ================================================================ GRAFCET (styles, IEC 60848)
+%% \node[etapeinit] (X0) {0}; \node[etape,below=of X0] (X1) {1};
+%% \draw (X0) -- (X1) node[transition]{} node[receptivite]{dcy . a0};
+%% \node[action,right=0pt of X1] {Avancer vérin};
+\tikzset{
+  etape/.style={draw,thick,minimum size=8mm,inner sep=0pt,font=\small},
+  etapeinit/.style={etape,double,double distance=1.4pt},
+  transition/.style={draw,fill=black,minimum width=6mm,minimum height=0.6mm,inner sep=0pt,sloped=false,pos=0.5},
+  receptivite/.style={pos=0.5,anchor=west,xshift=4mm,font=\footnotesize},
+  action/.style={draw,thick,minimum height=8mm,inner sep=4pt,font=\footnotesize,anchor=west},
+  grafcet/.style={node distance=11mm},
+}
+
+%% ================================================================ Gantt (style par défaut)
+\newcommand\pfeganttstyle{%
+  \ganttset{hgrid,vgrid,x unit=4.5mm,y unit chart=7mm,y unit title=7mm,
+    title/.style={draw=none,fill=pfeaccent!15},title label font=\footnotesize\bfseries,
+    bar/.style={draw=pfeaccent,fill=pfeaccent!55},bar label font=\footnotesize,
+    group/.style={draw=black,fill=black!70},group label font=\footnotesize\bfseries,
+    milestone/.style={fill=red!70!black,draw=red!70!black},milestone label font=\footnotesize\itshape,
+    link/.style={-{Stealth[length=2mm]},black!60}}}
+
+\endinput

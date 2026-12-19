@@ -1,0 +1,84 @@
+%% Chapitre 1 — titre PERSONNALISÉ (jamais « Contexte » tout court)
+\chapter{Cadre général du projet de plateforme de maintenance}\label{chap:cadre}
+
+\introchapitre
+Dans ce chapitre, nous présentons d'abord l'organisme d'accueil et le contexte du projet. Nous étudions
+ensuite l'existant afin d'en dégager les limites, avant de présenter la solution proposée et de justifier
+la méthodologie de travail adoptée.
+
+\section{Présentation de l'organisme d'accueil}
+La \pfeval{organisme} est [secteur, date de création, effectif, clients]. Son organisation est illustrée
+par la \cref{fig:organigramme}.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[node distance=6mm and 4mm]
+    \node[pfe/bloc] (dg) {Direction générale};
+    \node[pfe/bloc,below left=of dg] (dt) {Direction technique};
+    \node[pfe/bloc,below right=of dg] (da) {Direction administrative};
+    \node[pfe/bloc,below=of dt] (m) {Service maintenance};
+    \draw[pfe/fleche] (dg) -- (dt); \draw[pfe/fleche] (dg) -- (da); \draw[pfe/fleche] (dt) -- (m);
+  \end{tikzpicture}
+  \caption{Organigramme de la \pfeval{organisme}}\label{fig:organigramme}
+\end{figure}
+
+\section{Étude et critique de l'existant}
+\subsection{Étude de l'existant}
+Le \cref{tab:existant} compare les solutions existantes selon les critères retenus.
+
+\begin{comparatif}{L{.34}C{.18}C{.18}C{.18}}{Comparaison des solutions existantes}{tab:existant}%
+  {\entete{Critère}&\entete{Solution A}&\entete{Solution B}&\entete{Notre solution}}
+  Gestion des interventions & \oui & \oui & \choix\oui\\
+  Maintenance prédictive    & \non & \partiel & \choix\oui\\
+  Coût de licence           & \non & \oui & \choix\oui\\
+\end{comparatif}
+
+\subsection{Critique de l'existant}
+L'analyse du \cref{tab:existant} montre que [limites précises, chiffrées si possible].
+
+\section{Solution proposée}
+Pour pallier ces limites, nous proposons [solution en trois phrases].
+
+\section{Méthodologie de travail}
+Le cycle de vie Scrum, illustré par la \cref{fig:scrum}, a été retenu pour [justification liée au projet].
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{\cyclescrum}
+  \caption{Cycle de vie de la méthodologie Scrum}\label{fig:scrum}
+\end{figure}
+
+\section{Planification prévisionnelle}
+La \cref{fig:gantt} présente le planning prévisionnel du projet.
+\begin{figure}[H]
+  \centering\pfeganttstyle
+  \resizebox{\linewidth}{!}{%
+  \begin{ganttchart}{1}{24}
+    \gantttitle{Février}{4}\gantttitle{Mars}{4}\gantttitle{Avril}{4}\gantttitle{Mai}{4}\gantttitle{Juin}{4}\gantttitle{Juillet}{4}\\
+    \ganttbar{Étude de l'existant}{1}{3}\\
+    \ganttbar{Spécification des besoins}{3}{5}\\
+    \ganttgroup{Réalisation}{6}{20}\\
+    \ganttbar{Sprint 1}{6}{9}\\ \ganttbar{Sprint 2}{10}{13}\\ \ganttbar{Sprint 3}{14}{17}\\ \ganttbar{Sprint 4}{18}{20}\\
+    \ganttbar{Rédaction du rapport}{15}{23}\\
+    \ganttmilestone{Soutenance}{24}
+  \end{ganttchart}}
+  \caption{Planning prévisionnel du projet}\label{fig:gantt}
+\end{figure}
+
+Le temps moyen de bon fonctionnement \gls{sym-mtbf} est défini par l'\cref{eq:mtbf}, selon la norme
+NF~EN~13306~\cite{nfen13306}\,:
+\begin{equation}\label{eq:mtbf}
+  \mathrm{MTBF} = \frac{\sum T_{bf}}{N_{p}}
+\end{equation}
+\begin{avec}
+  \symb{T_{bf}}{temps de bon fonctionnement}{h}
+  \symb{N_{p}}{nombre de pannes}{}
+\end{avec}
+\AN{\mathrm{MTBF} = \frac{\num{1240}}{8} = \SI{155}{\hour}}
+\verif{\mathrm{MTBF} = \SI{155}{\hour} > \SI{120}{\hour}}{objectif atteint}
+
+La documentation de Scrum~\cite{scrumguide} et celle de l'\gls{API} REST de Spring~\cite{springdoc} ont été consultées. Un extrait du code du contrôleur REST figure en \cref{annexe:code}.
+
+\conclusionchapitre
+Dans ce chapitre, nous avons présenté l'organisme d'accueil, analysé l'existant et justifié le choix de Scrum.
+Le chapitre suivant est consacré à l'analyse et à la spécification des besoins.

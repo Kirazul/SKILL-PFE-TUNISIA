@@ -1,0 +1,49 @@
+{
+ "langue": "fr",
+ "arabe": true,
+ "titre_en": "Design and development of a maintenance platform",
+ "titre_ar": "تصميم وتطوير منصة لإدارة الصيانة",
+ "auteurs": [
+  {
+   "nom": "Prénom NOM"
+  }
+ ],
+ "encadrants_academiques": [
+  {
+   "nom": "M. Prénom NOM",
+   "qualite": "Maître assistant"
+  }
+ ],
+ "encadrants_professionnels": [
+  {
+   "nom": "Mme Prénom NOM",
+   "qualite": "Ingénieure, Société Exemple"
+  }
+ ],
+ "jury": [
+  {
+   "role": "Président",
+   "nom": "M. Prénom NOM"
+  },
+  {
+   "role": "Rapporteur",
+   "nom": "Mme Prénom NOM"
+  },
+  {
+   "role": "Encadrant académique",
+   "nom": "M. Prénom NOM"
+  }
+ ],
+ "organisme": {
+  "nom": "Société Exemple SARL",
+  "adresse": "Tunis"
+ },
+ "annee": "2025-2026",
+ "ecole": "enim",
+ "niveau": "ingenieur",
+ "plan": "mecanique-conception",
+ "specialite": "Génie Mécanique",
+ "titre": "Conception d'une machine de formage automatique de cartons",
+ "nom_projet": "la machine de formage",
+ "naissance": "Né le 01/01/2002 à Monastir"
+}

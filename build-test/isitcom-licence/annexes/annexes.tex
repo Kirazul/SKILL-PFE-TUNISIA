@@ -1,0 +1,11 @@
+%% Annexes A, B, C… — référencées dans le texte (\cref{annexe:x}). Pas de remplissage : ≤ 1/3 du rapport.
+\chapter{Extrait du code source}\label{annexe:code}
+\begin{lstlisting}[language=Java,caption={Contrôleur REST des interventions}]
+@RestController
+@RequestMapping("/api/interventions")
+public class InterventionController {
+    // Exemple : récupération des interventions en cours
+    @GetMapping
+    public List<Intervention> enCours() { return service.enCours(); }
+}
+\end{lstlisting}

@@ -1,0 +1,3171 @@
+{
+ "version": "2026-12-19",
+ "universites": {
+  "utm": {
+   "nom": "Université de Tunis El Manar",
+   "nom_ar": "جامعة تونس المنار"
+  },
+  "ucar": {
+   "nom": "Université de Carthage",
+   "nom_ar": "جامعة قرطاج"
+  },
+  "ut": {
+   "nom": "Université de Tunis",
+   "nom_ar": "جامعة تونس"
+  },
+  "uma": {
+   "nom": "Université de la Manouba",
+   "nom_ar": "جامعة منوبة"
+  },
+  "uso": {
+   "nom": "Université de Sousse",
+   "nom_ar": "جامعة سوسة"
+  },
+  "um": {
+   "nom": "Université de Monastir",
+   "nom_ar": "جامعة المنستير"
+  },
+  "us": {
+   "nom": "Université de Sfax",
+   "nom_ar": "جامعة صفاقس"
+  },
+  "uk": {
+   "nom": "Université de Kairouan",
+   "nom_ar": "جامعة القيروان"
+  },
+  "ug": {
+   "nom": "Université de Gabès",
+   "nom_ar": "جامعة قابس"
+  },
+  "ugf": {
+   "nom": "Université de Gafsa",
+   "nom_ar": "جامعة قفصة"
+  },
+  "uj": {
+   "nom": "Université de Jendouba",
+   "nom_ar": "جامعة جندوبة"
+  },
+  "uz": {
+   "nom": "Université Zitouna",
+   "nom_ar": "جامعة الزيتونة"
+  },
+  "uvt": {
+   "nom": "Université Virtuelle de Tunis",
+   "nom_ar": "الجامعة الافتراضية بتونس"
+  },
+  "dget": {
+   "nom": "",
+   "nom_ar": ""
+  }
+ },
+ "mise_en_page_commune": {
+  "marge-haut": "2.5cm",
+  "marge-bas": "2.5cm",
+  "marge-gauche": "2.5cm",
+  "marge-droite": "2.5cm",
+  "reliure": "0cm",
+  "interligne": "1.5",
+  "espace-paragraphe": "6pt",
+  "alinea": "0pt",
+  "numero-page": "centre",
+  "entete": "chapitre",
+  "chapitre-style": "moderne",
+  "chapitre-numeros": "arabe",
+  "intro-conclusion-toc": "non",
+  "legende-tableau": "dessus",
+  "legende-style": "gras-italique",
+  "legende-sep": "deuxpoints",
+  "numerotation-objets": "chapitre",
+  "couleur": "1F3864"
+ },
+ "liminaires_communs": [
+  "pagevalidation",
+  "dedicaces",
+  "remerciements",
+  "resumes",
+  "tables",
+  "abreviations"
+ ],
+ "categories": {
+  "ingenieur-public": {
+   "garde": {
+    "garde-entete": "logos",
+    "garde-titre": "filets",
+    "garde-cadre": "non",
+    "garde-blocs": "entete,departement,type,diplome,specialite,titre,auteurs,encadrants,organisme,jury,annee",
+    "jury-sur-garde": "oui",
+    "label-auteurs": "Réalisé par",
+    "type-document": "Mémoire de Projet de Fin d'Études"
+   },
+   "biblio": "numerique",
+   "dos-ordre": "fr,en,ar",
+   "regles": {
+    "pages_corps": "≈ 70 (≤ 70 hors annexes, modèle ENIT)"
+   }
+  },
+  "prive-ingenieur": {
+   "garde": {
+    "garde-entete": "logos",
+    "garde-titre": "filets",
+    "garde-republique": "oui",
+    "garde-blocs": "entete,type,diplome,specialite,titre,auteurs,encadrants,organisme,jury,annee",
+    "jury-sur-garde": "oui",
+    "type-document": "Rapport de Projet de Fin d'Études"
+   },
+   "biblio": "numerique",
+   "dos-ordre": "fr,en",
+   "regles": {
+    "agrement": "Afficher le numéro d'agrément de l'établissement privé s'il figure sur le modèle (ex. ESIP « agréé sous le n° 05-2013 »)."
+   }
+  },
+  "iset": {
+   "garde": {
+    "garde-entete": "logos",
+    "garde-republique": "non",
+    "garde-dget": "oui",
+    "garde-titre": "filets",
+    "label-auteurs": "Élaboré par",
+    "label-enc-acad": "Encadreur ISET",
+    "label-enc-pro": "Encadreur entreprise",
+    "garde-blocs": "entete,departement,type,diplome,specialite,titre,auteurs,encadrants,organisme,jury,annee",
+    "jury-sur-garde": "oui",
+    "type-document": "Rapport de Projet de Fin d'Études"
+   },
+   "mise_en_page": {
+    "marge-haut": "2cm",
+    "marge-bas": "2cm",
+    "marge-gauche": "2cm",
+    "marge-droite": "2cm",
+    "reliure": "0.5cm",
+    "numero-page": "droite"
+   },
+   "biblio": "numerique",
+   "dos-ordre": "fr,en,ar",
+   "liminaires": [
+    "dedicaces",
+    "remerciements",
+    "abreviations",
+    "resumes",
+    "tables"
+   ],
+   "regles": {
+    "pages_corps": "30 à 50 selon l'ISET (Nabeul ≤ 30, Kairouan 30–50, Béja 30–50)",
+    "plagiat_max": "< 15 % hors bibliographie (plateforme DGET PlagPrevent)",
+    "note": "Aucun modèle DGET commun : la page de garde est « fournie par le département ». Demander le modèle à l'étudiant ; à défaut, profil ci-dessous."
+   }
+  },
+  "institut-universitaire": {
+   "garde": {
+    "garde-entete": "logos",
+    "garde-titre": "filets",
+    "garde-blocs": "entete,departement,type,diplome,specialite,titre,auteurs,encadrants,organisme,jury,annee",
+    "jury-sur-garde": "non",
+    "type-document": "Rapport de Projet de Fin d'Études"
+   },
+   "biblio": "numerique",
+   "dos-ordre": "fr,en,ar"
+  },
+  "gestion": {
+   "garde": {
+    "garde-entete": "logos",
+    "garde-titre": "simple",
+    "label-auteurs": "Élaboré par",
+    "garde-blocs": "entete,type,diplome,specialite,titre,auteurs,encadrants,organisme,annee",
+    "jury-sur-garde": "non",
+    "type-document": "Projet de Fin d'Études"
+   },
+   "biblio": "apa",
+   "dos-ordre": "fr,en,ar",
+   "liminaires": [
+    "dedicaces",
+    "remerciements",
+    "resumes",
+    "tables",
+    "abreviations"
+   ]
+  },
+  "humanites": {
+   "garde": {
+    "garde-entete": "texte",
+    "garde-titre": "simple",
+    "label-auteurs": "Présenté par",
+    "label-encadres": "Sous la direction de",
+    "garde-encadrants": "liste",
+    "garde-blocs": "entete,diplome,titre,type,auteurs,encadrants,annee",
+    "jury-sur-garde": "non",
+    "type-document": "Mémoire de fin d'études"
+   },
+   "biblio": "apa",
+   "dos-ordre": "ar,fr,en",
+   "liminaires": [
+    "dedicaces",
+    "remerciements",
+    "tables"
+   ]
+  },
+  "sante": {
+   "garde": {
+    "garde-entete": "logos",
+    "garde-titre": "simple",
+    "garde-blocs": "entete,type,diplome,specialite,titre,auteurs,encadrants,annee",
+    "jury-sur-garde": "non",
+    "type-document": "Mémoire de Projet de Fin d'Études"
+   },
+   "biblio": "auteur-annee",
+   "dos-ordre": "fr,en,ar"
+  }
+ },
+ "niveaux": {
+  "ingenieur": {
+   "libelle": "Cycle d'ingénieur (PFE, 3e année)",
+   "diplome": "Diplôme National d'Ingénieur",
+   "domaine_prefixe": "en",
+   "type": "Rapport de Projet de Fin d'Études",
+   "pages": "70 à 100 pages (≤ 70 hors annexes à l'ENIT)",
+   "jury": true
+  },
+  "licence-appliquee": {
+   "libelle": "Licence appliquée",
+   "diplome": "Diplôme National de Licence Appliquée",
+   "domaine_prefixe": "en",
+   "type": "Rapport de Projet de Fin d'Études",
+   "pages": "30 à 60 pages",
+   "jury": false
+  },
+  "licence": {
+   "libelle": "Licence nationale (LMD, mention + spécialité)",
+   "diplome": "Diplôme National de Licence",
+   "domaine_prefixe": "en",
+   "type": "Rapport de Projet de Fin d'Études",
+   "pages": "30 à 60 pages",
+   "jury": false
+  },
+  "licence-fondamentale": {
+   "libelle": "Licence fondamentale",
+   "diplome": "Diplôme de Licence Fondamentale",
+   "domaine_prefixe": "en",
+   "type": "Rapport de Projet de Fin d'Études",
+   "pages": "30 à 60 pages",
+   "jury": false
+  },
+  "mastere-professionnel": {
+   "libelle": "Mastère professionnel",
+   "diplome": "Diplôme de Mastère Professionnel",
+   "domaine_prefixe": "en",
+   "type": "Mémoire de Mastère",
+   "pages": "60 à 90 pages",
+   "jury": true
+  },
+  "mastere-recherche": {
+   "libelle": "Mastère de recherche",
+   "diplome": "Diplôme de Mastère de Recherche",
+   "domaine_prefixe": "en",
+   "type": "Mémoire de Mastère de Recherche",
+   "pages": "60 à 100 pages",
+   "jury": true
+  },
+  "pfa": {
+   "libelle": "Projet de fin d'année (PFA)",
+   "diplome": "",
+   "domaine_prefixe": "",
+   "type": "Rapport de Projet de Fin d'Année",
+   "pages": "30 (PFA1) à 50 (PFA2)",
+   "jury": false
+  },
+  "stage": {
+   "libelle": "Rapport de stage (initiation / perfectionnement / ouvrier / technicien)",
+   "diplome": "",
+   "domaine_prefixe": "",
+   "type": "Rapport de Stage",
+   "pages": "15 à 30 pages",
+   "jury": false
+  }
+ },
+ "ecoles": [
+  {
+   "id": "enit",
+   "sigle": "ENIT",
+   "nom": "École Nationale d'Ingénieurs de Tunis",
+   "nom_ar": "المدرسة الوطنية للمهندسين بتونس",
+   "universite_id": "utm",
+   "categorie": "ingenieur-public",
+   "ville": "Tunis",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "https://www.overleaf.com/latex/templates/enit-tic-report-template/zttxvtcrmytf (dépt TIC, 2025)"
+   ],
+   "site": "enit.rnu.tn",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {
+    "garde-cadre": "simple",
+    "garde-republique": "non",
+    "garde-ministere": "non",
+    "garde-blocs": "entete,departement,type,auteurs,diplome,specialite,titre,organisme,jury,annee",
+    "label-auteurs": "Présenté par",
+    "label-organisme": "Entreprise d'accueil",
+    "type-document": "Rapport de Projet de Fin d'Études"
+   },
+   "mise_en_page": {
+    "numero-page": "centre"
+   },
+   "liminaires": [
+    "pagevalidation",
+    "dedicaces",
+    "remerciements",
+    "resumes",
+    "tables",
+    "abreviations"
+   ],
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "pages_corps": "≤ 70 hors annexes (PFA1 30, PFA2 50)",
+    "plagiat": "Compilatio ou PlagPrevent (seuil non publié)",
+    "note": "Modèle vérifié = département TIC (anglais). Autres départements : demander le modèle Word du département."
+   },
+   "logos": {}
+  },
+  {
+   "id": "ensi",
+   "sigle": "ENSI",
+   "nom": "École Nationale des Sciences de l'Informatique",
+   "nom_ar": "المدرسة الوطنية لعلوم الإعلامية",
+   "universite_id": "uma",
+   "categorie": "ingenieur-public",
+   "ville": "Manouba",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [
+    "pdfcoffee modelerapportensi (2020, second-hand)"
+   ],
+   "site": "ensi-uma.tn",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {
+    "label-code": "Code",
+    "garde-code-position": "haut-droite",
+    "type-document": "Rapport de Projet de Fin d'Études",
+    "label-enc-acad": "Encadrant ENSI",
+    "label-enc-pro": "Encadrant entreprise"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "note": "Code du rapport « AAAA/II3/NN » (année/option-niveau/numéro). Signatures + cachets des deux encadrants (page de validation)."
+   },
+   "logos": {}
+  },
+  {
+   "id": "insat",
+   "sigle": "INSAT",
+   "nom": "Institut National des Sciences Appliquées et de Technologie",
+   "nom_ar": "المعهد الوطني للعلوم التطبيقية والتكنولوجيا",
+   "universite_id": "ucar",
+   "categorie": "ingenieur-public",
+   "ville": "Tunis",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "https://github.com/ahmedsilinii/INSAT-PFE-Report-Template (PageDeGarde + LastPage, 2025-2026)",
+    "INSAT Report Notes (Sfaxi & Yousfi, 2015)"
+   ],
+   "site": "insat.rnu.tn",
+   "niveaux": [
+    "ingenieur",
+    "licence",
+    "mastere"
+   ],
+   "garde": {
+    "type-document": "Projet de Fin d'Études",
+    "domaine": "en Sciences Appliquées et Technologie",
+    "garde-blocs": "entete,type,diplome,specialite,titre,auteurs,organisme,jury,annee",
+    "label-auteurs": "Présenté par",
+    "label-organisme": "Accueilli par",
+    "label-enc-acad": "Encadrant à l'INSAT",
+    "label-enc-pro": "Encadrant à l'entreprise"
+   },
+   "mise_en_page": {},
+   "liminaires": [
+    "pagevalidation",
+    "remerciements",
+    "dedicaces",
+    "resumes",
+    "tables",
+    "abreviations"
+   ],
+   "biblio": null,
+   "dos-ordre": "ar,fr,en",
+   "regles": {
+    "note": "Le résumé intérieur doit être plus long et détaillé que celui du dos. 4e de couverture : titre + ملخص, Résumé, Abstract + encadré « Informations sur l'entreprise ». 2 à 3 diagrammes de séquence, pas l'authentification. « nous », jamais « je » ni « on ». Max 2 couleurs.",
+    "dos_pied": "organisme"
+   },
+   "logos": {
+    "etablissement": "https://raw.githubusercontent.com/ahmedsilinii/INSAT-PFE-Report-Template/main/assets/Logos/insat.png"
+   }
+  },
+  {
+   "id": "supcom",
+   "sigle": "SUP'COM",
+   "nom": "École Supérieure des Communications de Tunis",
+   "nom_ar": "المدرسة العليا للمواصلات بتونس",
+   "universite_id": "ucar",
+   "categorie": "ingenieur-public",
+   "ville": "Ariana",
+   "prive": false,
+   "statut": "partiel",
+   "sources": [
+    "memoireonline Dammak 2013",
+    "https://supcom.tn (procédure plagiat ID.103, page Ingénieurs)"
+   ],
+   "site": "supcom.tn",
+   "niveaux": [
+    "ingenieur",
+    "mastere"
+   ],
+   "garde": {
+    "garde-entete": "bilingue",
+    "type-document": "Rapport de Projet de Fin d'Études",
+    "mention-diplome": "Cycle de formation des ingénieurs en",
+    "diplome": "Télécommunications",
+    "label-titre": "Thème :",
+    "label-encadres": "Encadrant(s)",
+    "garde-encadrants": "liste",
+    "label-organisme": "Travail proposé et réalisé en collaboration avec",
+    "garde-blocs": "entete,type,diplome,specialite,titre,auteurs,encadrants,organisme,annee",
+    "jury-sur-garde": "non"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "plagiat_max": "10 % (Compilatio + Turnitin) ; rapport de similitude favorable relié dans chaque exemplaire",
+    "depot": "5 copies papier + PDF + résumé au format Word",
+    "note": "Option sur la page de garde (ex. « Option : Ingénierie des Réseaux »). SUP'COM relève de deux ministères (Enseignement supérieur + Technologies de la communication)."
+   },
+   "logos": {}
+  },
+  {
+   "id": "ept",
+   "sigle": "EPT",
+   "nom": "École Polytechnique de Tunisie",
+   "nom_ar": "المدرسة التونسية للتقنيات",
+   "universite_id": "ucar",
+   "categorie": "ingenieur-public",
+   "ville": "La Marsa",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "ept.rnu.tn",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {
+    "type-document": "Mémoire de Projet de Fin d'Études"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "note": "Aucun modèle public trouvé : demander le modèle à la scolarité."
+   },
+   "logos": {}
+  },
+  {
+   "id": "enicarthage",
+   "sigle": "ENICarthage",
+   "nom": "École Nationale d'Ingénieurs de Carthage",
+   "nom_ar": "المدرسة الوطنية للمهندسين بقرطاج",
+   "universite_id": "ucar",
+   "categorie": "ingenieur-public",
+   "ville": "Tunis",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "freelances.tn PFA 2022-2023 (en-tête trilingue)"
+   ],
+   "site": "enicarthage.rnu.tn",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {
+    "garde-entete": "bilingue",
+    "garde-republique": "non",
+    "label-auteurs": "Présenté par",
+    "label-specialite": "Filière"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "enib",
+   "sigle": "ENIB",
+   "nom": "École Nationale d'Ingénieurs de Bizerte",
+   "nom_ar": "المدرسة الوطنية للمهندسين ببنزرت",
+   "universite_id": "ucar",
+   "categorie": "ingenieur-public",
+   "ville": "Bizerte",
+   "prive": false,
+   "statut": "partiel",
+   "sources": [
+    "pdfcoffee rapport-pfe-dhia-gi2019 (2019)"
+   ],
+   "site": "enib.rnu.tn",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {
+    "label-code": "N°",
+    "garde-code-position": "haut-droite",
+    "presente-a": "Présenté à l'École Nationale d'Ingénieurs de Bizerte",
+    "mention-diplome": "pour obtenir le",
+    "garde-blocs": "entete,type,presentea,diplome,specialite,auteurs,titre,jury,annee",
+    "label-soutenu": "Présenté et soutenu le",
+    "label-jury": "devant le jury d'examen"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "code_format": "I<AA>-<NN> (ex. I19-15)"
+   },
+   "logos": {}
+  },
+  {
+   "id": "ensit",
+   "sigle": "ENSIT",
+   "nom": "École Nationale Supérieure d'Ingénieurs de Tunis",
+   "nom_ar": "",
+   "universite_id": "ut",
+   "categorie": "ingenieur-public",
+   "ville": "Tunis",
+   "prive": false,
+   "statut": "partiel",
+   "sources": [
+    "pdfcoffee oumayma-pfe (2016)"
+   ],
+   "site": "ensit.rnu.tn",
+   "niveaux": [
+    "ingenieur",
+    "mastere"
+   ],
+   "garde": {
+    "label-code": "Réf",
+    "garde-code-position": "haut-droite",
+    "type-document": "Rapport de Projet de Fin d'Études",
+    "mention-diplome": "pour l'obtention du",
+    "label-auteurs": "par",
+    "label-soutenu": "Présenté et soutenu publiquement le",
+    "label-enc-acad": "Encadrant ENSIT",
+    "garde-blocs": "entete,type,diplome,specialite,auteurs,titre,jury,annee"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "code_format": "Ing-<DEPT>-<AAAA>-<NN> (ex. Ing-GI-2016-13)"
+   },
+   "logos": {}
+  },
+  {
+   "id": "enis",
+   "sigle": "ENIS",
+   "nom": "École Nationale d'Ingénieurs de Sfax",
+   "nom_ar": "المدرسة الوطنية للمهندسين بصفاقس",
+   "universite_id": "us",
+   "categorie": "ingenieur-public",
+   "ville": "Sfax",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "https://www.overleaf.com/latex/templates/national-school-of-engineers-of-sfax-enis-report/xjrnfvzfxqrn"
+   ],
+   "site": "enis.rnu.tn",
+   "niveaux": [
+    "ingenieur",
+    "mastere"
+   ],
+   "garde": {
+    "garde-entete": "troiscolonnes",
+    "garde-code-position": "entete",
+    "label-code": "N° d'ordre",
+    "presente-a": "présenté à l'École Nationale d'Ingénieurs de Sfax",
+    "mention-diplome": "en vue de l'obtention du",
+    "label-auteurs": "par",
+    "garde-titre": "doublefilet",
+    "couleur": "5B2C83",
+    "garde-blocs": "entete,type,presentea,diplome,auteurs,titre,jury,annee"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "code_format": "AAAA/<DEPT>-NNN (ex. 2015/DIMA-033) ; code formulaire ST-EN07/00",
+    "note": "Guide interne DSE-03-09, page de garde DSE-03-10 (non publics) : demander le modèle au département. Copie finale signée par le président du jury."
+   },
+   "logos": {}
+  },
+  {
+   "id": "enetcom",
+   "sigle": "ENET'Com",
+   "nom": "École Nationale d'Électronique et des Télécommunications de Sfax",
+   "nom_ar": "",
+   "universite_id": "us",
+   "categorie": "ingenieur-public",
+   "ville": "Sfax",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "https://www.overleaf.com/latex/templates/enetcom-template/kmgfwggdmvgy (2019)",
+    "https://www.overleaf.com/latex/templates/enetcom-report-template-en/bxdbxhvcwxsk (2023)"
+   ],
+   "site": "enetcom.rnu.tn",
+   "niveaux": [
+    "ingenieur",
+    "mastere",
+    "licence"
+   ],
+   "garde": {
+    "garde-entete": "troiscolonnes",
+    "garde-code-position": "entete",
+    "label-code": "N° d'ordre",
+    "type-document": "Mémoire",
+    "presente-a": "présenté à l'École Nationale d'Électronique et des Télécommunications de Sfax",
+    "mention-diplome": "en vue de l'obtention du",
+    "label-auteurs": "par",
+    "garde-titre": "doublefilet",
+    "label-soutenu": "Soutenu le",
+    "label-jury": "devant la commission d'examen",
+    "garde-blocs": "entete,type,presentea,diplome,specialite,auteurs,titre,jury"
+   },
+   "mise_en_page": {
+    "interligne": "2"
+   },
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "code_format": "GEC-aaa-0-00-00",
+    "note": "Pas de ligne « Année universitaire » sur le modèle. Dos : Résumé, Abstract, تلخيص."
+   },
+   "logos": {}
+  },
+  {
+   "id": "eniso",
+   "sigle": "ENISo",
+   "nom": "École Nationale d'Ingénieurs de Sousse",
+   "nom_ar": "المدرسة الوطنية للمهندسين بسوسة",
+   "universite_id": "uso",
+   "categorie": "ingenieur-public",
+   "ville": "Sousse",
+   "prive": false,
+   "statut": "partiel",
+   "sources": [
+    "pdfcoffee rapport-pfe-14 (2010)",
+    "http://www.eniso.rnu.tn/fr/content_detail.php?cid=47 (modèle 2025 non accessible)"
+   ],
+   "site": "eniso.rnu.tn",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {
+    "label-code": "Réf",
+    "garde-code-position": "haut-droite",
+    "garde-annee-position": "haut",
+    "label-annee": "AU",
+    "type-document": "Mémoire de Projet de Fin d'Études",
+    "label-titre": "Titre du projet",
+    "garde-blocs": "entete,type,diplome,specialite,titre,auteurs,jury"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "note": "Un « Modèle du rapport PFE exigé par l'ENISo 2025 » existe sur le site : à récupérer en priorité."
+   },
+   "logos": {}
+  },
+  {
+   "id": "enim",
+   "sigle": "ENIM",
+   "nom": "École Nationale d'Ingénieurs de Monastir",
+   "nom_ar": "المدرسة الوطنية للمهندسين بالمنستير",
+   "universite_id": "um",
+   "categorie": "ingenieur-public",
+   "ville": "Monastir",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "https://github.com/SKCH-GE/ENIM-PFE-Template-LaTex (2025-2026)"
+   ],
+   "site": "enim.rnu.tn",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {
+    "garde-bandes": "oui",
+    "couleur": "1B2A6B",
+    "garde-republique": "non",
+    "label-code": "N°",
+    "garde-code-position": "bas",
+    "label-auteurs": "Présenté par",
+    "garde-blocs": "entete,type,diplome,specialite,espace,auteurs,titre,jury"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "note": "Date et lieu de naissance de l'étudiant sous son nom (clé naissance). L'année figure dans la bande bleue du bas.",
+    "naissance": "Né(e) le JJ/MM/AAAA à <ville>"
+   },
+   "logos": {}
+  },
+  {
+   "id": "enig",
+   "sigle": "ENIG",
+   "nom": "École Nationale d'Ingénieurs de Gabès",
+   "nom_ar": "المدرسة الوطنية للمهندسين بقابس",
+   "universite_id": "ug",
+   "categorie": "ingenieur-public",
+   "ville": "Gabès",
+   "prive": false,
+   "statut": "partiel",
+   "sources": [
+    "pdfcoffee LTE Tunisie Télécom (2013)"
+   ],
+   "site": "enig.rnu.tn",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {
+    "label-code": "N° d'ordre",
+    "garde-code-position": "haut-droite",
+    "presente-a": "Présenté à l'École Nationale d'Ingénieurs de Gabès",
+    "label-jury": "devant la commission d'examen",
+    "garde-blocs": "entete,departement,type,titre,presentea,diplome,auteurs,encadrants,jury"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "eniga",
+   "sigle": "ENIGA",
+   "nom": "École Nationale d'Ingénieurs de Gafsa",
+   "nom_ar": "",
+   "universite_id": "ugf",
+   "categorie": "ingenieur-public",
+   "ville": "Gafsa",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [
+    "eniga.rnu.tn (listes de sujets uniquement)"
+   ],
+   "site": "eniga.rnu.tn",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {
+    "label-code": "N° d'ordre",
+    "garde-code-position": "haut-droite"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "essai",
+   "sigle": "ESSAI",
+   "nom": "École Supérieure de la Statistique et de l'Analyse de l'Information",
+   "nom_ar": "",
+   "universite_id": "ucar",
+   "categorie": "ingenieur-public",
+   "ville": "Tunis",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "https://github.com/inestej/TemplatesLatexESSAI (2018)"
+   ],
+   "site": "essai.rnu.tn",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {
+    "garde-entete": "embleme",
+    "type-document": "Rapport de Projet de Fin d'Études",
+    "mention-diplome": "soumis afin d'obtenir le",
+    "diplome": "Diplôme National d'Ingénieur en Statistique et Analyse de l'Information",
+    "label-organisme": "Projet de Fin d'Études fait à",
+    "garde-blocs": "entete,type,diplome,auteurs,titre,jury,organisme"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": "auteur-annee",
+   "dos-ordre": null,
+   "regles": {
+    "note": "Rapport de mi-parcours en semaine 8 ; avis de l'encadrant entreprise requis ; pré-soutenance. Pas de ligne année (date de soutenance à la place)."
+   },
+   "logos": {
+    "republique": "https://raw.githubusercontent.com/inestej/TemplatesLatexESSAI/master/embleme.jpg",
+    "universite": "https://raw.githubusercontent.com/inestej/TemplatesLatexESSAI/master/universite-carthage.jpg",
+    "etablissement": "https://raw.githubusercontent.com/inestej/TemplatesLatexESSAI/master/logo-essai.jpg"
+   }
+  },
+  {
+   "id": "isi",
+   "sigle": "ISI",
+   "nom": "Institut Supérieur d'Informatique",
+   "nom_ar": "المعهد العالي للإعلامية",
+   "universite_id": "utm",
+   "categorie": "institut-universitaire",
+   "ville": "Ariana",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "slideshare projet-fin-dtude-iwan (2018)",
+    "https://github.com/TuniLame/Page-de-garde-PFE-ISI-Sty-Paquage"
+   ],
+   "site": "isi.rnu.tn",
+   "niveaux": [
+    "licence",
+    "mastere",
+    "ingenieur"
+   ],
+   "garde": {
+    "garde-republique": "non",
+    "type-document": "Rapport de Stage de Fin d'Études",
+    "diplome": "Diplôme National de Licence Appliquée en Sciences et Technologies",
+    "label-auteurs": "Par",
+    "label-organisme": "Réalisé au sein de",
+    "garde-blocs": "entete,type,diplome,specialite,titre,auteurs,encadrants,organisme,annee"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "note": "Mention : Informatique ; Spécialité : … (LMD). Dos : تلخيص + Résumé + Abstract."
+   },
+   "logos": {}
+  },
+  {
+   "id": "fst",
+   "sigle": "FST",
+   "nom": "Faculté des Sciences de Tunis",
+   "nom_ar": "كلية العلوم بتونس",
+   "universite_id": "utm",
+   "categorie": "institut-universitaire",
+   "ville": "Tunis",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "slideshare rapport-76316191 (2016)",
+    "pdfcoffee template-rapport-pfe-fst (2015-2016)"
+   ],
+   "site": "fst.rnu.tn",
+   "niveaux": [
+    "licence",
+    "mastere",
+    "ingenieur"
+   ],
+   "garde": {
+    "type-document": "Rapport de Projet de Fin d'Études",
+    "label-auteurs": "par",
+    "jury-sur-garde": "oui",
+    "garde-blocs": "entete,departement,type,diplome,auteurs,titre,jury,encadrants,annee"
+   },
+   "mise_en_page": {},
+   "liminaires": [
+    "fichesynthese",
+    "nonplagiat",
+    "remerciements",
+    "tables"
+   ],
+   "biblio": null,
+   "dos-ordre": "fr,en,ar",
+   "regles": {
+    "note": "Fiche de synthèse + charte de non-plagiat signée ; synthèse en français (≥ 4 p.) si le rapport est en anglais ; résumés FR, EN puis AR en dernières pages (l'arabe en tout dernier). IF5 : rapport en LaTeX obligatoire (2015-16)."
+   },
+   "logos": {}
+  },
+  {
+   "id": "isamm",
+   "sigle": "ISAMM",
+   "nom": "Institut Supérieur des Arts Multimédias de la Manouba",
+   "nom_ar": "",
+   "universite_id": "uma",
+   "categorie": "institut-universitaire",
+   "ville": "Manouba",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "slideshare rapportpfelicenceisamm (2020)",
+    "pdfcoffee rapport-pfe-crm (2017)"
+   ],
+   "site": "isa2m.rnu.tn",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {
+    "garde-republique": "non",
+    "type-document": "Mémoire de Projet de Fin d'Études",
+    "label-code": "Code",
+    "garde-code-position": "haut-droite",
+    "garde-encadrants": "liste",
+    "garde-blocs": "entete,type,titre,auteurs,encadrants,annee"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "code_format": "IM<NN> (ex. IM47)",
+    "note": "Pas de ligne diplôme ni de jury ; affiliation de l'encadrant après un tiret."
+   },
+   "logos": {}
+  },
+  {
+   "id": "esen",
+   "sigle": "ESEN",
+   "nom": "École Supérieure de l'Économie Numérique",
+   "nom_ar": "",
+   "universite_id": "uma",
+   "categorie": "institut-universitaire",
+   "ville": "Manouba",
+   "prive": false,
+   "statut": "partiel",
+   "sources": [
+    "https://esen.rnu.tn/portail/avis-esen/pfes-licences-procedure-et-date-limite-du-depot-1401.html",
+    "fichier-pdf.fr mise-en-forme-rapport-pfe (modèle ESCE, 2011)"
+   ],
+   "site": "esen.rnu.tn",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {
+    "garde-republique": "non",
+    "garde-ministere": "non",
+    "label-code": "Réf",
+    "garde-code-position": "haut-droite",
+    "label-auteurs": "Par",
+    "label-titre": "Sujet :",
+    "garde-encadrants": "liste",
+    "garde-blocs": "entete,type,diplome,auteurs,titre,organisme,encadrants,annee"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "note": "Page de garde à télécharger depuis l'espace ePFE (générée par l'école) ; PDF non protégé ; 4 exemplaires + page du taux de plagiat. Couverture identique à la page de titre, fond blanc."
+   },
+   "logos": {}
+  },
+  {
+   "id": "isitcom",
+   "sigle": "ISITCom",
+   "nom": "Institut Supérieur d'Informatique et des Technologies de Communication de Sousse",
+   "nom_ar": "المعهد العالي للإعلامية وتكنولوجيات الاتصال بسوسة",
+   "universite_id": "uso",
+   "categorie": "institut-universitaire",
+   "ville": "Hammam Sousse",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "https://isitcom.rnu.tn/fra/pages/331/Stages (Page de Garde Licence 2025, DNI 2024 .docx)"
+   ],
+   "site": "isitcom.rnu.tn",
+   "niveaux": [
+    "licence",
+    "ingenieur",
+    "mastere"
+   ],
+   "garde": {
+    "garde-entete": "embleme",
+    "garde-republique": "non",
+    "garde-titre": "ombre",
+    "couleur": "1F4E79",
+    "type-document": "Rapport de stage de fin d'études",
+    "label-organisme": "Réalisé au sein de",
+    "garde-encadrants": "colonnes",
+    "pied-garde": "Institut Supérieur d'Informatique et des Technologies de Communication de Sousse -- ISITCom -- Tél/Fax : +216 73 37 15 71 / +216 73 36 44 11",
+    "garde-blocs": "entete,type,diplome,specialite,titre,auteurs,encadrants,organisme,annee,pied"
+   },
+   "mise_en_page": {
+    "interligne": "1",
+    "numero-page": "gauche"
+   },
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "note": "Licence : pas de ligne ministère/université, pas de jury, titre dans un encadré ombré lavande. DNI : ajoute ministère + Université de Sousse, titre dans un encadré bordé bleu foncé avec barre (garde-titre=barre). Times 12, interligne simple, marges 2,5 cm, numérotation en bas à gauche à partir de l'introduction ; 1re page du rapport de plagiat signé jointe."
+   },
+   "logos": {}
+  },
+  {
+   "id": "isimm",
+   "sigle": "ISIMM",
+   "nom": "Institut Supérieur d'Informatique et de Mathématiques de Monastir",
+   "nom_ar": "",
+   "universite_id": "um",
+   "categorie": "institut-universitaire",
+   "ville": "Monastir",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [
+    "extrait pdfcoffee non vérifié"
+   ],
+   "site": "isimm.rnu.tn",
+   "niveaux": [
+    "licence",
+    "mastere",
+    "ingenieur"
+   ],
+   "garde": {
+    "type-document": "Mémoire de Projet de Fin d'Études"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "isims",
+   "sigle": "ISIMS",
+   "nom": "Institut Supérieur d'Informatique et de Multimédia de Sfax",
+   "nom_ar": "",
+   "universite_id": "us",
+   "categorie": "institut-universitaire",
+   "ville": "Sfax",
+   "prive": false,
+   "statut": "partiel",
+   "sources": [
+    "memoireonline Guermazi (2010)"
+   ],
+   "site": "isims.usf.tn",
+   "niveaux": [
+    "licence",
+    "mastere",
+    "ingenieur"
+   ],
+   "garde": {
+    "type-document": "Mémoire de fin d'études",
+    "jury-sur-garde": "oui"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "isimg",
+   "sigle": "ISIMG",
+   "nom": "Institut Supérieur d'Informatique et de Multimédia de Gabès",
+   "nom_ar": "",
+   "universite_id": "ug",
+   "categorie": "institut-universitaire",
+   "ville": "Gabès",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [
+    "http://www.isimg.rnu.tn/fra/articles/105/pages-des-gardes-pour-les-rapports-pfe-en-licences"
+   ],
+   "site": "isimg.rnu.tn",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {
+    "jury-sur-garde": "non"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "note": "Modèles par département (DII, DIM, DMW), versions Interne/Externe. AUCUN nom de jury sur l'exemplaire déposé. Dépôt : 1 exemplaire + CD."
+   },
+   "logos": {}
+  },
+  {
+   "id": "isigk",
+   "sigle": "ISIGK",
+   "nom": "Institut Supérieur d'Informatique et de Gestion de Kairouan",
+   "nom_ar": "",
+   "universite_id": "uk",
+   "categorie": "institut-universitaire",
+   "ville": "Kairouan",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "isigk.rnu.tn",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "isikef",
+   "sigle": "ISIKef",
+   "nom": "Institut Supérieur d'Informatique du Kef",
+   "nom_ar": "",
+   "universite_id": "uj",
+   "categorie": "institut-universitaire",
+   "ville": "Le Kef",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "issat-sousse",
+   "sigle": "ISSAT Sousse",
+   "nom": "Institut Supérieur des Sciences Appliquées et de Technologie de Sousse",
+   "nom_ar": "",
+   "universite_id": "uso",
+   "categorie": "institut-universitaire",
+   "ville": "Sousse",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "issatso.rnu.tn",
+   "niveaux": [
+    "licence",
+    "mastere",
+    "ingenieur"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "issat-mateur",
+   "sigle": "ISSAT Mateur",
+   "nom": "Institut Supérieur des Sciences Appliquées et de Technologie de Mateur",
+   "nom_ar": "",
+   "universite_id": "ucar",
+   "categorie": "institut-universitaire",
+   "ville": "Mateur",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "issat-gafsa",
+   "sigle": "ISSAT Gafsa",
+   "nom": "Institut Supérieur des Sciences Appliquées et de Technologie de Gafsa",
+   "nom_ar": "",
+   "universite_id": "ugf",
+   "categorie": "institut-universitaire",
+   "ville": "Gafsa",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "https://issatgf.rnu.tn/fra/pages/891/stages_pfe (PAGE DE GARDE OFFICIELLE 2025 ISSATGF.docx)"
+   ],
+   "site": "issatgf.rnu.tn",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {
+    "garde-entete": "troiscolonnes",
+    "garde-code-position": "entete",
+    "label-code": "N° d'ordre",
+    "type-document": "Projet de fin d'études",
+    "presente-a": "Présenté à l'Institut Supérieur des Sciences Appliquées et de Technologie de Gafsa",
+    "mention-diplome": "En vue de l'obtention du diplôme de",
+    "diplome": "LICENCE NATIONALE",
+    "label-auteurs": "Par",
+    "garde-titre": "doublefilet",
+    "label-annee": "A.U",
+    "jury-sur-garde": "oui",
+    "garde-blocs": "entete,type,presentea,departement,diplome,specialite,auteurs,titre,jury,annee"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "code_format": "AAAA – <DISCIPLINE> (ex. 2025 – TIC)",
+    "note": "Variantes Mastère de Recherche / Professionnel : type « MEMOIRE ». Badge ISO 9001:2015 sous le logo."
+   },
+   "logos": {}
+  },
+  {
+   "id": "issat-gabes",
+   "sigle": "ISSAT Gabès",
+   "nom": "Institut Supérieur des Sciences Appliquées et de Technologie de Gabès",
+   "nom_ar": "",
+   "universite_id": "ug",
+   "categorie": "institut-universitaire",
+   "ville": "Gabès",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [
+    "https://issatgb.rnu.tn/fra/articles/1229/page-de-garde-memoire-pfe---em--"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "esshts",
+   "sigle": "ESSTHS",
+   "nom": "École Supérieure des Sciences et de la Technologie de Hammam Sousse",
+   "nom_ar": "",
+   "universite_id": "uso",
+   "categorie": "institut-universitaire",
+   "ville": "Hammam Sousse",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [
+    "https://essths.rnu.tn/public/actualite/347"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": [
+    "dedicaces",
+    "remerciements",
+    "resumes",
+    "tables",
+    "nonplagiat"
+   ],
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "note": "Déclaration sur l'honneur observée dans un rapport ESSTHS 2016."
+   },
+   "logos": {}
+  },
+  {
+   "id": "fss",
+   "sigle": "FSS",
+   "nom": "Faculté des Sciences de Sfax",
+   "nom_ar": "كلية العلوم بصفاقس",
+   "universite_id": "us",
+   "categorie": "institut-universitaire",
+   "ville": "Sfax",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "https://www.overleaf.com/latex/templates/faculty-of-sciences-of-sfax-report-template/rxfdchjjtnmk"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {
+    "garde-entete": "troiscolonnes",
+    "type-document": "Mémoire de Mastère",
+    "presente-a": "présenté à la Faculté des Sciences de Sfax",
+    "garde-titre": "doublefilet",
+    "label-auteurs": "par",
+    "jury-sur-garde": "oui",
+    "garde-blocs": "entete,type,presentea,diplome,auteurs,titre,jury,annee"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "fsm",
+   "sigle": "FSM",
+   "nom": "Faculté des Sciences de Monastir",
+   "nom_ar": "",
+   "universite_id": "um",
+   "categorie": "institut-universitaire",
+   "ville": "Monastir",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "fsb",
+   "sigle": "FSB",
+   "nom": "Faculté des Sciences de Bizerte",
+   "nom_ar": "",
+   "universite_id": "ucar",
+   "categorie": "institut-universitaire",
+   "ville": "Bizerte",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "fsg",
+   "sigle": "FSG",
+   "nom": "Faculté des Sciences de Gabès",
+   "nom_ar": "",
+   "universite_id": "ug",
+   "categorie": "institut-universitaire",
+   "ville": "Gabès",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "fsgf",
+   "sigle": "FSGF",
+   "nom": "Faculté des Sciences de Gafsa",
+   "nom_ar": "",
+   "universite_id": "ugf",
+   "categorie": "institut-universitaire",
+   "ville": "Gafsa",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [
+    "fsgf.rnu.tn guide (bloqué) : modèle DE-PFE-2023"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "pages_corps": "≤ 60",
+    "note": "Page de garde conforme au modèle DE-PFE-2023 du département."
+   },
+   "logos": {}
+  },
+  {
+   "id": "isbs",
+   "sigle": "ISBS",
+   "nom": "Institut Supérieur de Biotechnologie de Sfax",
+   "nom_ar": "",
+   "universite_id": "us",
+   "categorie": "institut-universitaire",
+   "ville": "Sfax",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "http://www.isbs.rnu.tn/fra/articles/664/page-de-garde-pfe_isbs-2016"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {
+    "type-document": "Projet de Fin d'Études",
+    "label-auteurs": "Élaboré par",
+    "label-code": "Numéro d'ordre",
+    "garde-code-position": "bas",
+    "couleur": "A0522D",
+    "jury-sur-garde": "oui",
+    "garde-blocs": "entete,type,diplome,specialite,auteurs,organisme,titre,jury,annee"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "isbm",
+   "sigle": "ISBM",
+   "nom": "Institut Supérieur de Biotechnologie de Monastir",
+   "nom_ar": "",
+   "universite_id": "um",
+   "categorie": "institut-universitaire",
+   "ville": "Monastir",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [
+    "isbm.rnu.tn guide (oct. 2023)"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {
+    "type-document": "Rapport de Stage"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "note": "Couverture cartonnée + plastique transparent ; résumé ou abstract ≤ 250 mots + 4–5 mots-clés au dos."
+   },
+   "logos": {}
+  },
+  {
+   "id": "istmt",
+   "sigle": "ISTMT",
+   "nom": "Institut Supérieur des Technologies Médicales de Tunis",
+   "nom_ar": "",
+   "universite_id": "utm",
+   "categorie": "institut-universitaire",
+   "ville": "Tunis",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere",
+    "ingenieur"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "isams",
+   "sigle": "ISAMS",
+   "nom": "Institut Supérieur des Arts et Métiers de Siliana",
+   "nom_ar": "",
+   "universite_id": "uj",
+   "categorie": "institut-universitaire",
+   "ville": "Siliana",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "https://isamsl.rnu.tn (GUIDE REDACTION stage en design 25-26)"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {
+    "garde-republique": "non",
+    "garde-ministere": "non",
+    "type-document": "Rapport de stage professionnel",
+    "label-enc-acad": "Encadrant universitaire",
+    "garde-blocs": "entete,type,diplome,specialite,organisme,auteurs,encadrants,annee"
+   },
+   "mise_en_page": {
+    "marge-gauche": "3.5cm",
+    "marge-droite": "2cm"
+   },
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "note": "Couverture cartonnée blanche ; « Période du stage : du … au … » ; secteur d'activité de l'organisme. Arabe : Simplified Arabic 16."
+   },
+   "logos": {}
+  },
+  {
+   "id": "isg-tunis",
+   "sigle": "ISG Tunis",
+   "nom": "Institut Supérieur de Gestion de Tunis",
+   "nom_ar": "",
+   "universite_id": "ut",
+   "categorie": "gestion",
+   "ville": "Tunis",
+   "prive": false,
+   "statut": "partiel",
+   "sources": [
+    "https://fr.scribd.com/document/842646307/Guide-PFE-2024-2025-1"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": "auteur-annee",
+   "dos-ordre": null,
+   "regles": {
+    "pages_corps": "≈ 30 (≤ 50 de l'introduction à la conclusion)",
+    "biblio": "Harvard / APA"
+   },
+   "logos": {}
+  },
+  {
+   "id": "ihec-carthage",
+   "sigle": "IHEC Carthage",
+   "nom": "Institut des Hautes Études Commerciales de Carthage",
+   "nom_ar": "",
+   "universite_id": "ucar",
+   "categorie": "gestion",
+   "ville": "Carthage",
+   "prive": false,
+   "statut": "partiel",
+   "sources": [
+    "memoireonline 2009",
+    "ihec.rnu.tn guide de l'étudiant 2024-25"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "note": "Charte d'intégrité académique / IA ; dépôt sur la plateforme + convention et cahier de stage."
+   },
+   "logos": {}
+  },
+  {
+   "id": "essect",
+   "sigle": "ESSECT",
+   "nom": "École Supérieure des Sciences Économiques et Commerciales de Tunis",
+   "nom_ar": "",
+   "universite_id": "ut",
+   "categorie": "gestion",
+   "ville": "Tunis",
+   "prive": false,
+   "statut": "partiel",
+   "sources": [
+    "memoireonline 2010",
+    "essect.rnu.tn Guide PFE Consolidé 2024"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "fsegt",
+   "sigle": "FSEGT",
+   "nom": "Faculté des Sciences Économiques et de Gestion de Tunis",
+   "nom_ar": "",
+   "universite_id": "utm",
+   "categorie": "gestion",
+   "ville": "Tunis",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "esct",
+   "sigle": "ESCT",
+   "nom": "École Supérieure de Commerce de Tunis",
+   "nom_ar": "",
+   "universite_id": "uma",
+   "categorie": "gestion",
+   "ville": "Manouba",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [
+    "https://esct.rnu.tn/fr/vie-estudiantine/informations-etudiants/memoires-pfe/guide-d-elaboration-de-pfe"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "note": "Modèle de couverture obligatoire, conformité notée."
+   },
+   "logos": {}
+  },
+  {
+   "id": "iscae",
+   "sigle": "ISCAE",
+   "nom": "Institut Supérieur de Comptabilité et d'Administration des Entreprises",
+   "nom_ar": "",
+   "universite_id": "uma",
+   "categorie": "gestion",
+   "ville": "Manouba",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "isgis",
+   "sigle": "ISGIS",
+   "nom": "Institut Supérieur de Gestion Industrielle de Sfax",
+   "nom_ar": "",
+   "universite_id": "us",
+   "categorie": "gestion",
+   "ville": "Sfax",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "https://isgis.rnu.tn/userfiles/files/FORMULAIRES/Guide%20de%20r%C3%A9daction%20du%20rapport%20PFE.pdf"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {
+    "marge-haut": "2.5cm",
+    "marge-bas": "2.5cm",
+    "marge-gauche": "2cm",
+    "marge-droite": "2cm",
+    "reliure": "0.5cm"
+   },
+   "liminaires": [
+    "dedicaces",
+    "remerciements",
+    "abreviations",
+    "resumes",
+    "tables"
+   ],
+   "biblio": "numerique",
+   "dos-ordre": null,
+   "regles": {
+    "pages_corps": "≈ 60",
+    "plagiat_max": "30 % licence / 20 % master",
+    "note": "La page de garde complète est générée depuis le compte étudiant : utiliser page-de-garde=pdf. Titres Times 16/14/12 gras."
+   },
+   "logos": {}
+  },
+  {
+   "id": "ihec-sfax",
+   "sigle": "IHEC Sfax",
+   "nom": "Institut des Hautes Études Commerciales de Sfax",
+   "nom_ar": "",
+   "universite_id": "us",
+   "categorie": "gestion",
+   "ville": "Sfax",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [
+    "https://ihecsf.rnu.tn/fra/articles/3287 (Page de garde 3e LA, 2021)"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "ihec-sousse",
+   "sigle": "IHEC Sousse",
+   "nom": "Institut des Hautes Études Commerciales de Sousse",
+   "nom_ar": "",
+   "universite_id": "uso",
+   "categorie": "gestion",
+   "ville": "Sousse",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "isg-sousse",
+   "sigle": "ISG Sousse",
+   "nom": "Institut Supérieur de Gestion de Sousse",
+   "nom_ar": "",
+   "universite_id": "uso",
+   "categorie": "gestion",
+   "ville": "Sousse",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [
+    "http://www.isgs.rnu.tn"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "note": "Dépôt en ligne PDF + Word en un fichier."
+   },
+   "logos": {}
+  },
+  {
+   "id": "fseg-sfax",
+   "sigle": "FSEG Sfax",
+   "nom": "Faculté des Sciences Économiques et de Gestion de Sfax",
+   "nom_ar": "",
+   "universite_id": "us",
+   "categorie": "gestion",
+   "ville": "Sfax",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "fseg-sousse",
+   "sigle": "FSEG Sousse",
+   "nom": "Faculté des Sciences Économiques et de Gestion de Sousse",
+   "nom_ar": "",
+   "universite_id": "uso",
+   "categorie": "gestion",
+   "ville": "Sousse",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "fseg-nabeul",
+   "sigle": "FSEG Nabeul",
+   "nom": "Faculté des Sciences Économiques et de Gestion de Nabeul",
+   "nom_ar": "",
+   "universite_id": "ucar",
+   "categorie": "gestion",
+   "ville": "Nabeul",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "esc-sfax",
+   "sigle": "ESC Sfax",
+   "nom": "École Supérieure de Commerce de Sfax",
+   "nom_ar": "",
+   "universite_id": "us",
+   "categorie": "gestion",
+   "ville": "Sfax",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [
+    "https://escs.rnu.tn/fr/article/545/lutte-contre-le-plagiat"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "plagiat_max": "≤ 20 % (Turnitin)"
+   },
+   "logos": {}
+  },
+  {
+   "id": "iseahz",
+   "sigle": "ISEAH Zaghouan",
+   "nom": "Institut Supérieur des Études Appliquées en Humanités de Zaghouan",
+   "nom_ar": "",
+   "universite_id": "ut",
+   "categorie": "humanites",
+   "ville": "Zaghouan",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "https://iseahz.rnu.tn (Guide de rédaction ID.171 v3, 2025-2026)"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "pages_corps": "50–60",
+    "plagiat_max": "≤ 20 % (Turnitin)",
+    "arabe": "Sakkal Majalla 14",
+    "depot": "3 exemplaires + copie numérique",
+    "note": "Annexes non paginées ; légende des tableaux au-dessus à gauche ; couverture blanche 250–300 g."
+   },
+   "logos": {}
+  },
+  {
+   "id": "iseahm",
+   "sigle": "ISEAH Mahdia",
+   "nom": "Institut Supérieur des Études Appliquées en Humanités de Mahdia",
+   "nom_ar": "",
+   "universite_id": "um",
+   "categorie": "humanites",
+   "ville": "Mahdia",
+   "prive": false,
+   "statut": "partiel",
+   "sources": [
+    "https://iseahm.rnu.tn/userfiles/files/GIDE%20PFE%20ISEAHM%202025-2026.pdf"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {
+    "marge-haut": "2cm",
+    "marge-bas": "2cm",
+    "marge-gauche": "2cm",
+    "marge-droite": "2cm",
+    "reliure": "0.5cm"
+   },
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "pages_corps": "35–45",
+    "depot": "4 exemplaires + PDF sur CD + autorisation + rapport de plagiat",
+    "note": "Modèles de page de garde en arabe, français et anglais (annexes E, F, G) + modèle de 4e de couverture (H)."
+   },
+   "logos": {}
+  },
+  {
+   "id": "essts-sfax",
+   "sigle": "ESSTS",
+   "nom": "École Supérieure des Sciences et Techniques de la Santé de Sfax",
+   "nom_ar": "",
+   "universite_id": "us",
+   "categorie": "sante",
+   "ville": "Sfax",
+   "prive": false,
+   "statut": "partiel",
+   "sources": [
+    "https://www.esstssfax.org/useruploads/files/redaction.pdf"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {
+    "entete": "titre-auteurs"
+   },
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "pages_corps": "≤ 20",
+    "note": "En-tête : titre (≤ 40 caractères) + auteurs ; titres niveaux 1–2 : 24 pt avant / 12 pt après ; notes 10 pt."
+   },
+   "logos": {}
+  },
+  {
+   "id": "upsat",
+   "sigle": "UPSAT",
+   "nom": "Université Privée des Sciences Appliquées et Technologies",
+   "nom_ar": "",
+   "universite_id": "",
+   "categorie": "sante",
+   "ville": "Tunis",
+   "prive": true,
+   "statut": "partiel",
+   "sources": [
+    "https://upsat.tn/wp-content/uploads/2025/12/Guide-PFE.pdf"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "pages_corps": "25–40 (IMRAD)",
+    "note": "La page de garde est remise par l'établissement. Titre ≤ 15 mots. Infirmiers : page « Serment de Florence Nightingale » après la couverture."
+   },
+   "logos": {}
+  },
+  {
+   "id": "uvt",
+   "sigle": "UVT",
+   "nom": "Université Virtuelle de Tunis",
+   "nom_ar": "",
+   "universite_id": "uvt",
+   "categorie": "gestion",
+   "ville": "Tunis",
+   "prive": false,
+   "statut": "partiel",
+   "sources": [
+    "slideshare MPMP 2015"
+   ],
+   "site": "",
+   "niveaux": [
+    "mastere"
+   ],
+   "garde": {
+    "jury-sur-garde": "oui",
+    "type-document": "Rapport de Stage de Fin d'Études"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "esprit",
+   "sigle": "ESPRIT",
+   "nom": "École Supérieure Privée d'Ingénierie et de Technologies",
+   "nom_ar": "",
+   "universite_id": "",
+   "categorie": "prive-ingenieur",
+   "ville": "Ariana",
+   "prive": true,
+   "statut": "verifie",
+   "sources": [
+    "https://github.com/zied-snoussi/pfe-esprit-template (2026-27)",
+    "https://github.com/AmmamiRiadh/latex_template_pfe_esprit (EN)"
+   ],
+   "site": "esprit.tn",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {
+    "page-de-garde": "esprit",
+    "couleur": "C1272D",
+    "garde-republique": "non",
+    "garde-ministere": "non",
+    "jury-sur-garde": "non",
+    "label-enc-acad": "Encadrant ESPRIT",
+    "label-enc-pro": "Encadrant Entreprise"
+   },
+   "mise_en_page": {
+    "interligne": "1.15",
+    "alinea": "0.5cm",
+    "numero-page": "xsurn",
+    "legende-sep": "point"
+   },
+   "liminaires": [
+    "pagevalidation",
+    "dedicaces",
+    "remerciements",
+    "resumes",
+    "tables",
+    "abreviations"
+   ],
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "pages_corps": "≈ 40 hors annexes ; annexes ≤ 1/3",
+    "note": "Couverture = fond graphique officiel (PNG fourni par l'école) + champs à coordonnées fixes ; formulaire de validation du dépôt signé après la couverture ; 4e de couverture graphique avec adresse. Code uniquement en annexe. « Aucun chiffre inventé ». Résumé = abstract ≈ 10 lignes, abstract qui n'est pas une traduction mot à mot."
+   },
+   "logos": {}
+  },
+  {
+   "id": "esprim",
+   "sigle": "ESPRIM",
+   "nom": "École Supérieure Privée d'Ingénieurs de Monastir",
+   "nom_ar": "",
+   "universite_id": "",
+   "categorie": "prive-ingenieur",
+   "ville": "Monastir",
+   "prive": true,
+   "statut": "partiel",
+   "sources": [
+    "https://github.com/mootezbourguiba/ESPRIM_PFE_Template_EN_Final_Overleaf (2026, modèle étudiant)"
+   ],
+   "site": "",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {
+    "garde-republique": "non",
+    "garde-ministere": "non",
+    "confidentialite": "Confidentialité : Public"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "polytech-sousse",
+   "sigle": "Polytechnique Sousse",
+   "nom": "École Supérieure Polytechnique Privée de Sousse",
+   "nom_ar": "",
+   "universite_id": "",
+   "categorie": "prive-ingenieur",
+   "ville": "Sousse",
+   "prive": true,
+   "statut": "partiel",
+   "sources": [
+    "memoireonline génie civil 2012",
+    "CTI 2024 (diplômes d'ingénieur)"
+   ],
+   "site": "",
+   "niveaux": [
+    "ingenieur",
+    "licence"
+   ],
+   "garde": {
+    "mention-diplome": "du",
+    "diplome": "Cycle d'ingénieur",
+    "label-enc-acad": "École",
+    "label-enc-pro": "Professionnel",
+    "label-organisme": "Travail proposé et réalisé en collaboration avec",
+    "jury-sur-garde": "non"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "note": "Modèle actuel (2024+) non public : demander le modèle Word du département ; profil fondé sur un rapport 2012 + CTI."
+   },
+   "logos": {}
+  },
+  {
+   "id": "epi-sousse",
+   "sigle": "EPI Sousse",
+   "nom": "École Pluridisciplinaire Internationale de Sousse",
+   "nom_ar": "",
+   "universite_id": "",
+   "categorie": "prive-ingenieur",
+   "ville": "Sousse",
+   "prive": true,
+   "statut": "partiel",
+   "sources": [
+    "https://www.episup.com/sites/default/files/2025-02/Guide%20PFE.pdf"
+   ],
+   "site": "",
+   "niveaux": [
+    "ingenieur",
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {
+    "entete": "chapitre",
+    "legende-tableau": "dessus"
+   },
+   "liminaires": null,
+   "biblio": "alphabetique",
+   "dos-ordre": null,
+   "regles": {
+    "note": "Résumé 150–250 mots, 5–7 mots-clés ; chaque chapitre commence par une page de titre ; intro et conclusion ≤ 2 p. ; pas de césure ; netographie séparée."
+   },
+   "logos": {}
+  },
+  {
+   "id": "esip",
+   "sigle": "ESIP",
+   "nom": "École Supérieure d'Ingénieurs Privée de Gafsa",
+   "nom_ar": "",
+   "universite_id": "",
+   "categorie": "prive-ingenieur",
+   "ville": "Gafsa",
+   "prive": true,
+   "statut": "verifie",
+   "sources": [
+    "https://www.esip.tn/accreditation/APPENDIXES/APPENDIX_009/End_Study_Project_Cover_Page-English.pdf"
+   ],
+   "site": "",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {
+    "garde-cadre": "simple",
+    "label-code": "Ref",
+    "garde-code-position": "haut-droite",
+    "agrement": "Établissement privé d'enseignement supérieur agréé sous le n° 05-2013",
+    "couleur": "2E7D32"
+   },
+   "mise_en_page": {
+    "marge-haut": "2cm",
+    "marge-bas": "2cm",
+    "marge-gauche": "2cm",
+    "marge-droite": "2cm",
+    "reliure": "0.5cm",
+    "numero-page": "droite"
+   },
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "pages_corps": "≤ 70",
+    "code_format": "AAAA/N°…"
+   },
+   "logos": {}
+  },
+  {
+   "id": "itbs",
+   "sigle": "ITBS",
+   "nom": "École Supérieure Privée des Technologies de l'Information et de Management de Nabeul",
+   "nom_ar": "",
+   "universite_id": "",
+   "categorie": "prive-ingenieur",
+   "ville": "Nabeul",
+   "prive": true,
+   "statut": "verifie",
+   "sources": [
+    "https://www.overleaf.com/latex/templates/latex-pfe-memoire-template-it-business-school-2024/ytpwzyhsnbbr"
+   ],
+   "site": "",
+   "niveaux": [
+    "ingenieur",
+    "licence"
+   ],
+   "garde": {
+    "garde-entete": "embleme",
+    "mention-diplome": "soumis afin d'obtenir le",
+    "garde-encadrants": "ligne",
+    "label-organisme": "Projet de Fin d'Études fait à",
+    "jury-sur-garde": "non",
+    "garde-blocs": "entete,type,diplome,auteurs,titre,encadrants,organisme,annee"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": "auteur-annee",
+   "dos-ordre": "en,fr",
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "epmt",
+   "sigle": "EPMT",
+   "nom": "École Polytechnique Méditerranéenne Privée de Tunis",
+   "nom_ar": "",
+   "universite_id": "",
+   "categorie": "prive-ingenieur",
+   "ville": "Tunis",
+   "prive": true,
+   "statut": "partiel",
+   "sources": [
+    "https://fr.slideshare.net/slideshow/rapport-du-projet-fin-detudes-112787020/112787020 (2018)"
+   ],
+   "site": "",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {
+    "label-auteurs": "Par",
+    "label-organisme": "Réalisé au sein de",
+    "label-jury": "devant la commission composée de"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "tekup",
+   "sigle": "TEK-UP",
+   "nom": "Université Privée TEK-UP",
+   "nom_ar": "",
+   "universite_id": "",
+   "categorie": "prive-ingenieur",
+   "ville": "Ariana",
+   "prive": true,
+   "statut": "deduit",
+   "sources": [
+    "https://tek-up.de"
+   ],
+   "site": "",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "sesame",
+   "sigle": "SESAME",
+   "nom": "Université SESAME",
+   "nom_ar": "",
+   "universite_id": "",
+   "categorie": "prive-ingenieur",
+   "ville": "Ariana",
+   "prive": true,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "ingenieur",
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "polytech-intl",
+   "sigle": "Polytech Intl",
+   "nom": "École Polytechnique Internationale Privée de Tunis",
+   "nom_ar": "",
+   "universite_id": "",
+   "categorie": "prive-ingenieur",
+   "ville": "Tunis",
+   "prive": true,
+   "statut": "partiel",
+   "sources": [
+    "slideshare Ben Sghaier 2019"
+   ],
+   "site": "",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "polytech-central",
+   "sigle": "Polytech Central",
+   "nom": "École Polytechnique Centrale Privée de Tunis",
+   "nom_ar": "",
+   "universite_id": "",
+   "categorie": "prive-ingenieur",
+   "ville": "Tunis",
+   "prive": true,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "ult",
+   "sigle": "ULT",
+   "nom": "Université Libre de Tunis",
+   "nom_ar": "",
+   "universite_id": "",
+   "categorie": "prive-ingenieur",
+   "ville": "Tunis",
+   "prive": true,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "ingenieur",
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "medtech",
+   "sigle": "MedTech",
+   "nom": "Mediterranean Institute of Technology (South Mediterranean University)",
+   "nom_ar": "",
+   "universite_id": "",
+   "categorie": "prive-ingenieur",
+   "ville": "Tunis",
+   "prive": true,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "langue": "en",
+    "note": "Enseignement en anglais : « Capstone Project Report », sans lignes ministère."
+   },
+   "logos": {}
+  },
+  {
+   "id": "universite-centrale",
+   "sigle": "Université Centrale",
+   "nom": "Université Centrale (Honoris United Universities)",
+   "nom_ar": "",
+   "universite_id": "",
+   "categorie": "prive-ingenieur",
+   "ville": "Tunis",
+   "prive": true,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "ingenieur",
+    "licence",
+    "mastere"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "mit-polytech",
+   "sigle": "MIT",
+   "nom": "Mediterranean Institute of Technology Polytech",
+   "nom_ar": "",
+   "universite_id": "",
+   "categorie": "prive-ingenieur",
+   "ville": "Tunis",
+   "prive": true,
+   "statut": "deduit",
+   "sources": [
+    "https://mit-polytech.tn/lutte-contre-le-plagiat/"
+   ],
+   "site": "",
+   "niveaux": [
+    "ingenieur"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "plagiat_max": "< 25 %"
+   },
+   "logos": {}
+  },
+  {
+   "id": "iset-rades",
+   "sigle": "ISET Radès",
+   "nom": "Institut Supérieur des Études Technologiques de Radès",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية برادس",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Radès",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "slideshare rapport-stage-pfe 78669270 (2016)"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {
+    "label-auteurs": "Réalisé par",
+    "label-organisme": "Entreprise d'accueil",
+    "jury-sur-garde": "non"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-charguia",
+   "sigle": "ISET Charguia",
+   "nom": "Institut Supérieur des Études Technologiques de Charguia",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بالشرقية",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Charguia",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-nabeul",
+   "sigle": "ISET Nabeul",
+   "nom": "Institut Supérieur des Études Technologiques de Nabeul",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بنابل",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Nabeul",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "https://www.isetncommunity.clouds.tn (Guide de rédaction)"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "pages_corps": "≤ 30, 2–3 chapitres",
+    "note": "Marges 2 cm + 0,5 cm de reliure ; numéro en bas à droite ; titres Times 16/14/12 ; légende du tableau au-dessus, numéro à gauche ; références [1] dans l'ordre d'apparition ; annexes A, B, C à pagination locale."
+   },
+   "logos": {}
+  },
+  {
+   "id": "iset-bizerte",
+   "sigle": "ISET Bizerte",
+   "nom": "Institut Supérieur des Études Technologiques de Bizerte",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية ببنزرت",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Bizerte",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "https://github.com/RAYEN311/Rapport-pfe-iset (2024)",
+    "pdfcoffee 2017"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {
+    "label-organisme": "Effectué à",
+    "label-code": "Référence",
+    "garde-code-position": "bas",
+    "label-annee": "A.U",
+    "garde-blocs": "entete,departement,type,diplome,titre,organisme,auteurs,encadrants,jury"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-sousse",
+   "sigle": "ISET Sousse",
+   "nom": "Institut Supérieur des Études Technologiques de Sousse",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بسوسة",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Sousse",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [
+    "Guide des stages ISET Sousse (page de garde à télécharger sur le site)"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-sfax",
+   "sigle": "ISET Sfax",
+   "nom": "Institut Supérieur des Études Technologiques de Sfax",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بصفاقس",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Sfax",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [
+    "scribd page de garde licence 702470603"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-kairouan",
+   "sigle": "ISET Kairouan",
+   "nom": "Institut Supérieur des Études Technologiques de Kairouan",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بالقيروان",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Kairouan",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "Google Docs modèle ISET Kairouan (années 2020)"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {
+    "garde-entete": "bilingue",
+    "type-document": "Mémoire de projet de fin d'études",
+    "label-auteurs": "Réalisé par",
+    "label-encadres": "Encadrant(s)",
+    "garde-encadrants": "liste",
+    "label-organisme": "Travail proposé et réalisé en collaboration avec",
+    "jury-sur-garde": "non",
+    "garde-blocs": "entete,departement,type,diplome,titre,auteurs,encadrants,organisme,annee"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {
+    "pages_corps": "50–80 (charte) ; titre ≤ 10 mots",
+    "note": "Times New Roman 12, 1,5 ; marges 2 cm + 0,5 cm ; en-tête : titre du projet ; pied : ISET | page | entreprise ; légendes centrées en italique, sous les figures."
+   },
+   "logos": {}
+  },
+  {
+   "id": "iset-gabes",
+   "sigle": "ISET Gabès",
+   "nom": "Institut Supérieur des Études Technologiques de Gabès",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بقابس",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Gabès",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-gafsa",
+   "sigle": "ISET Gafsa",
+   "nom": "Institut Supérieur des Études Technologiques de Gafsa",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بقفصة",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Gafsa",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-djerba",
+   "sigle": "ISET Djerba",
+   "nom": "Institut Supérieur des Études Technologiques de Djerba",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بجربة",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Djerba",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "pdfcoffee rapport-de-stagedocx-9 (2018)"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {
+    "garde-majuscules-entete": "oui",
+    "label-code": "Réf",
+    "garde-code-position": "bas"
+   },
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-beja",
+   "sigle": "ISET Béja",
+   "nom": "Institut Supérieur des Études Technologiques de Béja",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بباجة",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Béja",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [
+    "Guide GE 08 V1 (studocu)"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-jendouba",
+   "sigle": "ISET Jendouba",
+   "nom": "Institut Supérieur des Études Technologiques de Jendouba",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بجندوبة",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Jendouba",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-kef",
+   "sigle": "ISET Le Kef",
+   "nom": "Institut Supérieur des Études Technologiques de Le Kef",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بالكاف",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Le Kef",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [
+    "Guide de stage d'initiation 2017/2018"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-siliana",
+   "sigle": "ISET Siliana",
+   "nom": "Institut Supérieur des Études Technologiques de Siliana",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بسليانة",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Siliana",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-zaghouan",
+   "sigle": "ISET Zaghouan",
+   "nom": "Institut Supérieur des Études Technologiques de Zaghouan",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بزغوان",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Zaghouan",
+   "prive": false,
+   "statut": "verifie",
+   "sources": [
+    "https://guideisetzg.tn/documents/stages/pfe/Guide-de-PFE%20SEG.pdf (GD02-02)"
+   ],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {
+    "reliure": "0cm"
+   },
+   "liminaires": [
+    "pagetitre",
+    "dedicaces",
+    "remerciements",
+    "tables"
+   ],
+   "biblio": "alphabetique",
+   "dos-ordre": null,
+   "regles": {
+    "note": "Page de garde → page blanche → page de titre répétée ; 4e de couverture : résumés AR, FR, EN + mots-clés ; chapitres « Chapitre 2 / 2.1 » (jamais en chiffres romains) ; en-tête = titre du chapitre ; bibliographie AFNOR Z 44-005 alphabétique."
+   },
+   "logos": {}
+  },
+  {
+   "id": "iset-mahdia",
+   "sigle": "ISET Mahdia",
+   "nom": "Institut Supérieur des Études Technologiques de Mahdia",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بالمهدية",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Mahdia",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-ksar-hellal",
+   "sigle": "ISET Ksar Hellal",
+   "nom": "Institut Supérieur des Études Technologiques de Ksar Hellal",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بقصر هلال",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Ksar Hellal",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-kasserine",
+   "sigle": "ISET Kasserine",
+   "nom": "Institut Supérieur des Études Technologiques de Kasserine",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بالقصرين",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Kasserine",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-sidi-bouzid",
+   "sigle": "ISET Sidi Bouzid",
+   "nom": "Institut Supérieur des Études Technologiques de Sidi Bouzid",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بسيدي بوزيد",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Sidi Bouzid",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-tozeur",
+   "sigle": "ISET Tozeur",
+   "nom": "Institut Supérieur des Études Technologiques de Tozeur",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بتوزر",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Tozeur",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-kebili",
+   "sigle": "ISET Kébili",
+   "nom": "Institut Supérieur des Études Technologiques de Kébili",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بقبلي",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Kébili",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-medenine",
+   "sigle": "ISET Médenine",
+   "nom": "Institut Supérieur des Études Technologiques de Médenine",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بمدنين",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Médenine",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-tataouine",
+   "sigle": "ISET Tataouine",
+   "nom": "Institut Supérieur des Études Technologiques de Tataouine",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بتطاوين",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Tataouine",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  },
+  {
+   "id": "iset-kelibia",
+   "sigle": "ISET Kélibia",
+   "nom": "Institut Supérieur des Études Technologiques de Kélibia",
+   "nom_ar": "المعهد العالي للدراسات التكنولوجية بقليبية",
+   "universite_id": "dget",
+   "categorie": "iset",
+   "ville": "Kélibia",
+   "prive": false,
+   "statut": "deduit",
+   "sources": [],
+   "site": "",
+   "niveaux": [
+    "licence"
+   ],
+   "garde": {},
+   "mise_en_page": {},
+   "liminaires": null,
+   "biblio": null,
+   "dos-ordre": null,
+   "regles": {},
+   "logos": {}
+  }
+ ]
+}
