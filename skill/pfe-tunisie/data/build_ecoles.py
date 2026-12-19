@@ -522,6 +522,86 @@ for e in ECOLES:
     if e["id"] == "iset-kairouan":
         e["regles"] = {"pages_corps": "50–80 (charte) ; titre ≤ 10 mots", "note": "Times New Roman 12, 1,5 ; marges 2 cm + 0,5 cm ; en-tête : titre du projet ; pied : ISET | page | entreprise ; légendes centrées en italique, sous les figures."}
 
+# ---------------------------------------------------------------- compléments vérifiés (recherche 10, déc. 2026)
+MAJ = {
+ "ensi": dict(statut="verifie", sources=["https://fr.slideshare.net/slideshow/rapport-pfe-talan2018doniahammami/103959267 (2018, image)",
+              "https://pdfcoffee.com/modelerapportensi-pdf-free.html (2020)"],
+   garde={"garde-entete": "etablissement", "garde-ministere": "non", "garde-universite": "oui", "garde-republique": "non", "garde-nom-ar": "non",
+          "type-document": "Rapport de Mémoire de Fin d'Études", "mention-diplome": "Présenté en vue de l'obtention du titre",
+          "diplome": "d'Ingénieur en Informatique", "label-titre": "Sujet :", "label-auteurs": "Réalisé par",
+          "label-enc-pro": "Encadré par", "label-enc-acad": "Supervisé par", "jury-sur-garde": "non",
+          "label-code": "Réf", "garde-code-position": "haut-droite",
+          "garde-blocs": "entete,type,diplome,auteurs,titre,organisme,encadrants,annee"},
+   regles={"code_format": "AAAA/II3/NN", "session": "« Soutenu à la session de Juin/Septembre AAAA » en en-tête",
+           "note": "« Encadré par » = encadrant ENTREPRISE ; « Supervisé par » = encadrant ENSI. Page 2 : appréciations, signature et cachet de l'entreprise et de l'encadrant ENSI (page de validation). Pas de jury ni de ligne ministère sur la couverture."}),
+ "iset-sfax": dict(statut="verifie", sources=["https://isetsf.rnu.tn/fr/vie-universitaire/stages/fin-detudes (modèles Word Licence et Mastère pro, 2026)"],
+   garde={"garde-republique": "oui", "garde-dget": "oui", "garde-cadre": "simple", "label-auteurs": "Élaboré par", "label-organisme": "",
+          "type-document": "Rapport de stage de fin d'études", "mention-diplome": "En vue de l'obtention du Diplôme National de",
+          "diplome": "Licence", "label-titre": "Intitulé", "label-soutenu": "Présenté le", "label-jury": "devant la commission de jury",
+          "jury-sur-garde": "oui", "label-code": "Code", "garde-code-position": "bas",
+          "garde-blocs": "entete,departement,organisme,type,diplome,specialite,titre,auteurs,jury,annee"},
+   regles={"note": "Nom de la structure d'accueil en titre (sans libellé) au-dessus du type de document ; jury : Président, Rapporteur, Encadrant (ISET) ×2, Encadrant (Société) ×2 ; cadre de page 3 pt. Mastère pro : « MEMOIRE DE MASTERE PROFESSIONNEL » et résumé trilingue ملخّص / RESUME / SUMMARY au dos. 4e de couverture : résumé + coordonnées de la structure d'accueil."}),
+ "issat-gabes": dict(statut="verifie", sources=["https://issatgb.rnu.tn/documents/pfe (modèles .docx Licence et Mastère, 2026)"],
+   garde={"garde-republique": "oui", "type-document": "Rapport de stage de fin d'études", "couleur": "C00000",
+          "presente-a": "Présenté à l'Institut Supérieur des Sciences Appliquées et de Technologie de Gabès",
+          "mention-diplome": "En vue de l'obtention de la", "label-auteurs": "Préparé par", "garde-encadrants": "liste",
+          "label-soutenu": "Soutenu le", "label-jury": "devant le jury", "jury-sur-garde": "oui",
+          "garde-blocs": "entete,type,presentea,diplome,specialite,auteurs,titre,encadrants,jury,annee"},
+   regles={"note": "Jury : Président, Examinateur, Invité, Encadreur. Le modèle du département EM se télécharge depuis le compte ISSATG."}),
+ "fseg-sousse": dict(statut="verifie", sources=["https://archive.org/download/MonPfe_201605/page%20de%20garde.pdf (2016)"],
+   garde={"garde-cadre": "simple", "garde-titre": "encadre", "type-document": "Rapport de Stage",
+          "mention-diplome": "Pour l'obtention du diplôme de", "label-auteurs": "Réalisé par", "garde-encadrants": "liste",
+          "garde-blocs": "entete,type,diplome,specialite,auteurs,titre,encadrants,annee"}),
+ "medtech": dict(statut="verifie", sources=["https://www.overleaf.com/latex/templates/medtech-int101-slash-102-internship-report-template/nfthzgycqbxn (2023)"],
+   garde={"garde-entete": "etablissement", "garde-ministere": "non", "garde-universite": "non", "garde-republique": "non",
+          "type-document": "Engineering Program Report", "label-auteurs": "By", "label-enc-acad": "Academic Supervisor",
+          "label-enc-pro": "Institution Supervisor", "label-annee": "Tunis", "jury-sur-garde": "non",
+          "garde-blocs": "entete,type,titre,auteurs,encadrants,annee"},
+   regles={"langue": "en", "note": "Jury et approbations sur une page « APPROVAL » après la couverture (page de validation)."}),
+ "esct": dict(statut="partiel", sources=["https://esct.rnu.tn (règle officielle : modèle de couverture obligatoire)"]),
+ "isg-sousse": dict(statut="partiel", sources=["guide officiel ISG Sousse 2025/26 (éléments obligatoires de la couverture)"]),
+ "esshts": dict(statut="partiel"), "istmt": dict(statut="partiel", sources=["istmt.rnu.tn (modèle officiel existant, fichier non public)"]),
+ "universite-centrale": dict(statut="partiel", sources=["rapport 2014/15, École Supérieure Centrale Privée de Droit et de Gestion"]),
+ "ihec-sfax": dict(statut="partiel", sources=["rapport 2007/08"]),
+ "tekup": dict(statut="partiel", garde={"agrement": "Établissement privé d'enseignement supérieur agréé sous le n° 2014-05"}),
+ "mit-polytech": dict(statut="partiel", garde={"label-auteurs": "Par", "label-organisme": "Réalisé au sein de"},
+   regles={"note": "MIT Polytech = École Polytechnique Méditerranéenne Privée de Tunis (même modèle qu'EPMT)."}),
+}
+for e in ECOLES:
+    m = MAJ.get(e["id"])
+    if not m:
+        continue
+    e["statut"] = m.get("statut", e["statut"])
+    e["sources"] = list(dict.fromkeys(m.get("sources", []) + e["sources"]))
+    e["garde"] = {**e["garde"], **m.get("garde", {})}
+    e["regles"] = {**e["regles"], **m.get("regles", {})}
+
+# ---------------------------------------------------------------- noms anglais (pages de garde en anglais), sources : recherche 10
+UNIV_EN = {"utm": "University of Tunis El Manar", "ucar": "University of Carthage", "ut": "University of Tunis",
+           "uma": "University of Manouba", "uso": "University of Sousse", "um": "University of Monastir",
+           "us": "University of Sfax", "uk": "University of Kairouan", "ug": "University of Gabès",
+           "ugf": "University of Gafsa", "uj": "University of Jendouba", "uz": "Ez-Zitouna University",
+           "uvt": "Virtual University of Tunis", "dget": ""}
+NOMS_EN = {"enit": "National Engineering School of Tunis", "ensi": "National School of Computer Sciences",
+           "insat": "National Institute of Applied Sciences and Technology", "supcom": "Higher School of Communication of Tunis",
+           "ept": "Tunisia Polytechnic School", "enis": "National Engineering School of Sfax",
+           "eniso": "National School of Engineers of Sousse", "enim": "National Engineering School of Monastir",
+           "enig": "National Engineering School of Gabès", "enib": "National Engineering School of Bizerte",
+           "enicarthage": "National Engineering School of Carthage", "ensit": "National Higher School of Engineers of Tunis",
+           "enetcom": "National School of Electronics and Telecommunications of Sfax",
+           "essai": "Higher School of Statistics and Information Analysis", "isi": "Higher Institute of Computer Science",
+           "isitcom": "Higher Institute of Computer Science and Communication Technologies of Sousse",
+           "isimm": "Higher Institute of Computer Science and Mathematics of Monastir",
+           "isims": "Higher Institute of Computer Science and Multimedia of Sfax", "fst": "Faculty of Sciences of Tunis",
+           "fss": "Faculty of Sciences of Sfax", "fsm": "Faculty of Sciences of Monastir",
+           "esip": "Private Higher School of Engineers of Gafsa", "medtech": "Mediterranean Institute of Technology",
+           "mit-polytech": "Mediterranean Private Polytechnic School", "tekup": "TEK-UP University"}
+for e in ECOLES:
+    if e["id"].startswith("iset-"):
+        e["nom_en"] = "Higher Institute of Technological Studies of " + e["ville"]
+    else:
+        e["nom_en"] = NOMS_EN.get(e["id"], "")
+
 # ---------------------------------------------------------------- formulation du diplôme par niveau
 NIVEAUX = {
     "ingenieur": {"libelle": "Cycle d'ingénieur (PFE, 3e année)", "diplome": "Diplôme National d'Ingénieur",
@@ -548,7 +628,7 @@ NIVEAUX = {
 }
 
 def main():
-    out = {"version": "2026-12-19", "universites": {k: {"nom": v[0], "nom_ar": v[1]} for k, v in UNIV.items()},
+    out = {"version": "2026-12-19", "universites": {k: {"nom": v[0], "nom_ar": v[1], "nom_en": UNIV_EN.get(k, "")} for k, v in UNIV.items()},
            "mise_en_page_commune": MISE_EN_PAGE_COMMUNE, "liminaires_communs": LIMINAIRES_COMMUNS,
            "categories": CATEGORIES, "niveaux": NIVEAUX, "ecoles": ECOLES}
     ids = [e["id"] for e in ECOLES]

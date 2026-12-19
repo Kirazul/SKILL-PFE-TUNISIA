@@ -12,5 +12,7 @@ Chaque règle est accompagnée de son URL. Étiquettes : [P] document de l'étab
 | 04-reports-electrique-electronique-telecom.md | 16 rapports réels : automatisme, électrotechnique, PV, embarqué, télécom, FPGA |
 | 05-pages-de-garde.md | Pages de garde de 67 établissements (37 sur source primaire), squelette commun |
 | 06-competitor-skills.md | Lecture complète des 10 skills concurrents, 141 fonctionnalités, grilles de jury |
+| 07-excellent-recent-reports.md | Rapports notés 18/20 et Très Bien (2022–2026), Polytechnique Sousse, règles 2024–2026 |
 | 08-anti-ia.md | Marqueurs d'écriture IA (FR/EN, études mesurées), détecteurs, règles de lint |
 | 09-guides-communautaires.md | Guides d'enseignants et de blogs, grilles d'évaluation pondérées, questions du jury |
+| 10-ecoles-complement.md | Pages de garde complémentaires (ENSI, ISET Sfax, ISSAT Gabès, FSEG Sousse, MedTech…) et noms anglais sourcés |

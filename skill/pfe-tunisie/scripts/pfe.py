@@ -127,7 +127,7 @@ def fusion_profil(reg: dict, ecole: dict, projet: dict) -> tuple[dict, dict, str
 
 # Libellés anglais observés sur les pages de garde réelles (INSAT EN, ENIT TIC, ENIS, ESIP, ENET'Com EN)
 LIBELLES_EN = {
-    "commun": {"republique": "Republic of Tunisia", "ministere": "Ministry of Higher Education\\\\and Scientific Research",
+    "commun": {"republique": "Republic of Tunisia", "ministere": "Ministry of Higher Education\\\\and Scientific Research", "dget": "General Directorate of Technological Studies",
                "mention-diplome": "In partial fulfillment of the requirements for the", "label-auteurs": "Presented by",
                "label-encadres": "Supervised by", "label-enc-acad": "Academic supervisor",
                "label-enc-pro": "Company supervisor", "label-organisme": "Hosted by", "label-soutenu": "Defended on",
@@ -191,6 +191,11 @@ def ecrire_projet(dossier: pathlib.Path, reg: dict, ecole: dict, projet: dict, g
         "date-soutenance": tex(projet.get("date_soutenance", "")), "code": tex(projet.get("code", "")),
         "periode": tex(projet.get("periode", "")), "classe": tex(projet.get("classe", "")),
     }
+    if projet.get("langue") == "en":
+        vals["universite"] = projet.get("universite") or univ.get("nom_en") or vals["universite"]
+        vals["etablissement"] = ecole.get("nom_en") or ecole["nom"]
+        if garde.get("presente-a"):
+            vals["presente-a"] = "presented at the " + vals["etablissement"]
     if ecole["universite_id"] == "dget":
         vals["universite"] = ""
     if projet.get("naissance"):

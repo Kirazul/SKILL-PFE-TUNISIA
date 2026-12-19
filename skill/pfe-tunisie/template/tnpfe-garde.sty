@@ -22,6 +22,8 @@
 \pfe@defkey{garde-encadrants}{colonnes} % colonnes | liste | ligne
 \pfe@defkey{garde-police-titre}{20}
 \pfe@defkey{garde-majuscules-entete}{non}
+\pfe@defkey{garde-universite}{oui}
+\pfe@defkey{garde-nom-ar}{oui}   % nom arabe de l'établissement dans l'en-tête « etablissement »
 \pfe@defkey{garde-logos-inverses}{non} % oui = logo établissement à gauche, université à droite (INSAT)
 \pfe@defkey{garde-republique}{oui}   % afficher « République Tunisienne »
 \pfe@defkey{garde-ministere}{oui}
@@ -74,7 +76,7 @@
   \pfe@si{garde-republique}{{\bfseries\MakeUppercase{\pfeval{republique}}}\\[1pt]}%
   \pfe@si{garde-ministere}{{\pfe@maj{\pfeval{ministere}}}\\[2pt]}%
   \pfe@si{garde-dget}{{\pfe@maj{\pfeval{dget}}}\\[2pt]}%
-  \pfeifempty{universite}{}{{\bfseries\pfe@maj{\pfeval{universite}}}\\[1pt]}%
+  \pfeifempty{universite}{}{\pfe@si{garde-universite}{{\bfseries\pfe@maj{\pfeval{universite}}}\\[1pt]}}%
   \pfeifempty{etablissement}{}{{\bfseries\pfe@maj{\pfeval{etablissement}}}}}
 \newcommand\pfe@officielAR{%
   \begin{otherlanguage}{arabic}\centering
@@ -112,10 +114,10 @@
     \end{minipage}\par
   }{\ifdefstring\@tmpe{etablissement}{% nom de l'école en capitales, logo, nom arabe (ISITCom)
     \pfe@si{garde-ministere}{{\scriptsize\bfseries\MakeUppercase{\pfeval{ministere}}}\par}%
-    \pfeifempty{universite}{}{\pfe@si{garde-ministere}{{\scriptsize\bfseries\MakeUppercase{\pfeval{universite}}}\par}}\smallskip
+    \pfeifempty{universite}{}{\pfe@si{garde-universite}{{\small\bfseries\pfeval{universite}}\par}}\smallskip
     {\bfseries\MakeUppercase{\pfeval{etablissement}}}\par\smallskip
     \pfe@logo{logo-etablissement}{2cm}{Logo\\établissement}\par\smallskip
-    \if@pfe@arabe\pfeifempty{etablissement-ar}{}{{\large\bfseries\foreignlanguage{arabic}{\pfeval{etablissement-ar}}}\par}\fi
+    \if@pfe@arabe\pfe@si{garde-nom-ar}{\pfeifempty{etablissement-ar}{}{{\large\bfseries\foreignlanguage{arabic}{\pfeval{etablissement-ar}}}\par}}\fi
   }{% logos (défaut)
     \edef\@tmpinv{\pfeval{garde-logos-inverses}}%
     \ifdefstring\@tmpinv{oui}{\def\@lg{logo-etablissement}\def\@ld{logo-universite}}{\def\@lg{logo-universite}\def\@ld{logo-etablissement}}%
@@ -199,9 +201,10 @@
 \def\pfe@encshort#1#2{\textbf{#1}\ }
 \newcommand\pfe@bloc@organisme{%
   \pfeifempty{organisme}{}{%
+    \pfeifempty{label-organisme}{{\large\bfseries\MakeUppercase{\pfeval{organisme}}}\par}{%
     {\small\itshape\pfeval{label-organisme}\nobreakspace:}\par\smallskip
     \pfe@logo{logo-organisme}{1.4cm}{Logo\\organisme}\par\smallskip
-    {\bfseries\pfeval{organisme}}\par
+    {\bfseries\pfeval{organisme}}\par}
     \pfeifempty{periode}{}{{\small\pfeval{periode}}\par}}}
 %% Les lignes sont construites AVANT le tableau (chaque cellule d'un tabular est un groupe TeX)
 \def\pfe@juryadd#1{\pfe@juryaddii#1}

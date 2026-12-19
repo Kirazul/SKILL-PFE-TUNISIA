@@ -3,59 +3,73 @@
  "universites": {
   "utm": {
    "nom": "Université de Tunis El Manar",
-   "nom_ar": "جامعة تونس المنار"
+   "nom_ar": "جامعة تونس المنار",
+   "nom_en": "University of Tunis El Manar"
   },
   "ucar": {
    "nom": "Université de Carthage",
-   "nom_ar": "جامعة قرطاج"
+   "nom_ar": "جامعة قرطاج",
+   "nom_en": "University of Carthage"
   },
   "ut": {
    "nom": "Université de Tunis",
-   "nom_ar": "جامعة تونس"
+   "nom_ar": "جامعة تونس",
+   "nom_en": "University of Tunis"
   },
   "uma": {
    "nom": "Université de la Manouba",
-   "nom_ar": "جامعة منوبة"
+   "nom_ar": "جامعة منوبة",
+   "nom_en": "University of Manouba"
   },
   "uso": {
    "nom": "Université de Sousse",
-   "nom_ar": "جامعة سوسة"
+   "nom_ar": "جامعة سوسة",
+   "nom_en": "University of Sousse"
   },
   "um": {
    "nom": "Université de Monastir",
-   "nom_ar": "جامعة المنستير"
+   "nom_ar": "جامعة المنستير",
+   "nom_en": "University of Monastir"
   },
   "us": {
    "nom": "Université de Sfax",
-   "nom_ar": "جامعة صفاقس"
+   "nom_ar": "جامعة صفاقس",
+   "nom_en": "University of Sfax"
   },
   "uk": {
    "nom": "Université de Kairouan",
-   "nom_ar": "جامعة القيروان"
+   "nom_ar": "جامعة القيروان",
+   "nom_en": "University of Kairouan"
   },
   "ug": {
    "nom": "Université de Gabès",
-   "nom_ar": "جامعة قابس"
+   "nom_ar": "جامعة قابس",
+   "nom_en": "University of Gabès"
   },
   "ugf": {
    "nom": "Université de Gafsa",
-   "nom_ar": "جامعة قفصة"
+   "nom_ar": "جامعة قفصة",
+   "nom_en": "University of Gafsa"
   },
   "uj": {
    "nom": "Université de Jendouba",
-   "nom_ar": "جامعة جندوبة"
+   "nom_ar": "جامعة جندوبة",
+   "nom_en": "University of Jendouba"
   },
   "uz": {
    "nom": "Université Zitouna",
-   "nom_ar": "جامعة الزيتونة"
+   "nom_ar": "جامعة الزيتونة",
+   "nom_en": "Ez-Zitouna University"
   },
   "uvt": {
    "nom": "Université Virtuelle de Tunis",
-   "nom_ar": "الجامعة الافتراضية بتونس"
+   "nom_ar": "الجامعة الافتراضية بتونس",
+   "nom_en": "Virtual University of Tunis"
   },
   "dget": {
    "nom": "",
-   "nom_ar": ""
+   "nom_ar": "",
+   "nom_en": ""
   }
  },
  "mise_en_page_commune": {
@@ -326,7 +340,8 @@
     "plagiat": "Compilatio ou PlagPrevent (seuil non publié)",
     "note": "Modèle vérifié = département TIC (anglais). Autres départements : demander le modèle Word du département."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "National Engineering School of Tunis"
   },
   {
    "id": "ensi",
@@ -337,8 +352,10 @@
    "categorie": "ingenieur-public",
    "ville": "Manouba",
    "prive": false,
-   "statut": "deduit",
+   "statut": "verifie",
    "sources": [
+    "https://fr.slideshare.net/slideshow/rapport-pfe-talan2018doniahammami/103959267 (2018, image)",
+    "https://pdfcoffee.com/modelerapportensi-pdf-free.html (2020)",
     "pdfcoffee modelerapportensi (2020, second-hand)"
    ],
    "site": "ensi-uma.tn",
@@ -346,20 +363,34 @@
     "ingenieur"
    ],
    "garde": {
-    "label-code": "Code",
+    "label-code": "Réf",
     "garde-code-position": "haut-droite",
-    "type-document": "Rapport de Projet de Fin d'Études",
-    "label-enc-acad": "Encadrant ENSI",
-    "label-enc-pro": "Encadrant entreprise"
+    "type-document": "Rapport de Mémoire de Fin d'Études",
+    "label-enc-acad": "Supervisé par",
+    "label-enc-pro": "Encadré par",
+    "garde-entete": "etablissement",
+    "garde-ministere": "non",
+    "garde-universite": "oui",
+    "garde-republique": "non",
+    "garde-nom-ar": "non",
+    "mention-diplome": "Présenté en vue de l'obtention du titre",
+    "diplome": "d'Ingénieur en Informatique",
+    "label-titre": "Sujet :",
+    "label-auteurs": "Réalisé par",
+    "jury-sur-garde": "non",
+    "garde-blocs": "entete,type,diplome,auteurs,titre,organisme,encadrants,annee"
    },
    "mise_en_page": {},
    "liminaires": null,
    "biblio": null,
    "dos-ordre": null,
    "regles": {
-    "note": "Code du rapport « AAAA/II3/NN » (année/option-niveau/numéro). Signatures + cachets des deux encadrants (page de validation)."
+    "note": "« Encadré par » = encadrant ENTREPRISE ; « Supervisé par » = encadrant ENSI. Page 2 : appréciations, signature et cachet de l'entreprise et de l'encadrant ENSI (page de validation). Pas de jury ni de ligne ministère sur la couverture.",
+    "code_format": "AAAA/II3/NN",
+    "session": "« Soutenu à la session de Juin/Septembre AAAA » en en-tête"
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "National School of Computer Sciences"
   },
   {
    "id": "insat",
@@ -408,7 +439,8 @@
    },
    "logos": {
     "etablissement": "https://raw.githubusercontent.com/ahmedsilinii/INSAT-PFE-Report-Template/main/assets/Logos/insat.png"
-   }
+   },
+   "nom_en": "National Institute of Applied Sciences and Technology"
   },
   {
    "id": "supcom",
@@ -450,7 +482,8 @@
     "depot": "5 copies papier + PDF + résumé au format Word",
     "note": "Option sur la page de garde (ex. « Option : Ingénierie des Réseaux »). SUP'COM relève de deux ministères (Enseignement supérieur + Technologies de la communication)."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher School of Communication of Tunis"
   },
   {
    "id": "ept",
@@ -477,7 +510,8 @@
    "regles": {
     "note": "Aucun modèle public trouvé : demander le modèle à la scolarité."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "Tunisia Polytechnic School"
   },
   {
    "id": "enicarthage",
@@ -507,7 +541,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "National Engineering School of Carthage"
   },
   {
    "id": "enib",
@@ -542,7 +577,8 @@
    "regles": {
     "code_format": "I<AA>-<NN> (ex. I19-15)"
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "National Engineering School of Bizerte"
   },
   {
    "id": "ensit",
@@ -581,7 +617,8 @@
     "code_format": "Ing-<DEPT>-<AAAA>-<NN> (ex. Ing-GI-2016-13)",
     "analyse": "Tous les rapports (PFA, PFE, stage) sont analysés par des outils anti-plagiat et de détection d'IA (régime des études 2025-26) : texte original, concret, fondé sur le projet."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "National Higher School of Engineers of Tunis"
   },
   {
    "id": "enis",
@@ -620,7 +657,8 @@
     "code_format": "AAAA/<DEPT>-NNN (ex. 2015/DIMA-033) ; code formulaire ST-EN07/00",
     "note": "Guide interne DSE-03-09, page de garde DSE-03-10 (non publics) : demander le modèle au département. Copie finale signée par le président du jury."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "National Engineering School of Sfax"
   },
   {
    "id": "enetcom",
@@ -665,7 +703,8 @@
     "code_format": "GEC-aaa-0-00-00",
     "note": "Pas de ligne « Année universitaire » sur le modèle. Dos : Résumé, Abstract, تلخيص."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "National School of Electronics and Telecommunications of Sfax"
   },
   {
    "id": "eniso",
@@ -701,7 +740,8 @@
    "regles": {
     "note": "Un « Modèle du rapport PFE exigé par l'ENISo 2025 » existe sur le site : à récupérer en priorité."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "National School of Engineers of Sousse"
   },
   {
    "id": "enim",
@@ -737,7 +777,8 @@
     "note": "Date et lieu de naissance de l'étudiant sous son nom (clé naissance). L'année figure dans la bande bleue du bas.",
     "naissance": "Né(e) le JJ/MM/AAAA à <ville>"
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "National Engineering School of Monastir"
   },
   {
    "id": "enig",
@@ -768,7 +809,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "National Engineering School of Gabès"
   },
   {
    "id": "eniga",
@@ -796,7 +838,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "essai",
@@ -834,7 +877,8 @@
     "republique": "https://raw.githubusercontent.com/inestej/TemplatesLatexESSAI/master/embleme.jpg",
     "universite": "https://raw.githubusercontent.com/inestej/TemplatesLatexESSAI/master/universite-carthage.jpg",
     "etablissement": "https://raw.githubusercontent.com/inestej/TemplatesLatexESSAI/master/logo-essai.jpg"
-   }
+   },
+   "nom_en": "Higher School of Statistics and Information Analysis"
   },
   {
    "id": "isi",
@@ -871,7 +915,8 @@
    "regles": {
     "note": "Mention : Informatique ; Spécialité : … (LMD). Dos : تلخيص + Résumé + Abstract."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Computer Science"
   },
   {
    "id": "fst",
@@ -911,7 +956,8 @@
    "regles": {
     "note": "Fiche de synthèse + charte de non-plagiat signée ; synthèse en français (≥ 4 p.) si le rapport est en anglais ; résumés FR, EN puis AR en dernières pages (l'arabe en tout dernier). IF5 : rapport en LaTeX obligatoire (2015-16)."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "Faculty of Sciences of Tunis"
   },
   {
    "id": "isamm",
@@ -948,7 +994,8 @@
     "code_format": "IM<NN> (ex. IM47)",
     "note": "Pas de ligne diplôme ni de jury ; affiliation de l'encadrant après un tiret."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "esen",
@@ -986,7 +1033,8 @@
    "regles": {
     "note": "Page de garde à télécharger depuis l'espace ePFE (générée par l'école) ; PDF non protégé ; 4 exemplaires + page du taux de plagiat. Couverture identique à la page de titre, fond blanc."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "isitcom",
@@ -1029,7 +1077,8 @@
    "regles": {
     "note": "Licence : pas de ligne ministère/université, pas de jury, titre dans un encadré ombré lavande. DNI : ajoute ministère + Université de Sousse, titre dans un encadré bordé bleu foncé avec barre (garde-titre=barre). Times 12, interligne simple, marges 2,5 cm, numérotation en bas à gauche à partir de l'introduction ; 1re page du rapport de plagiat signé jointe."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Computer Science and Communication Technologies of Sousse"
   },
   {
    "id": "isimm",
@@ -1058,7 +1107,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Computer Science and Mathematics of Monastir"
   },
   {
    "id": "isims",
@@ -1088,7 +1138,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Computer Science and Multimedia of Sfax"
   },
   {
    "id": "isimg",
@@ -1118,7 +1169,8 @@
    "regles": {
     "note": "Modèles par département (DII, DIM, DMW), versions Interne/Externe. AUCUN nom de jury sur l'exemplaire déposé. Dépôt : 1 exemplaire + CD."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "isigk",
@@ -1142,7 +1194,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "isikef",
@@ -1165,7 +1218,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "issat-sousse",
@@ -1190,7 +1244,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "issat-mateur",
@@ -1214,7 +1269,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "issat-gafsa",
@@ -1256,7 +1312,8 @@
     "code_format": "AAAA – <DISCIPLINE> (ex. 2025 – TIC)",
     "note": "Variantes Mastère de Recherche / Professionnel : type « MEMOIRE ». Badge ISO 9001:2015 sous le logo."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "issat-gabes",
@@ -1267,8 +1324,9 @@
    "categorie": "institut-universitaire",
    "ville": "Gabès",
    "prive": false,
-   "statut": "deduit",
+   "statut": "verifie",
    "sources": [
+    "https://issatgb.rnu.tn/documents/pfe (modèles .docx Licence et Mastère, 2026)",
     "https://issatgb.rnu.tn/fra/articles/1229/page-de-garde-memoire-pfe---em--"
    ],
    "site": "",
@@ -1276,13 +1334,28 @@
     "licence",
     "mastere"
    ],
-   "garde": {},
+   "garde": {
+    "garde-republique": "oui",
+    "type-document": "Rapport de stage de fin d'études",
+    "couleur": "C00000",
+    "presente-a": "Présenté à l'Institut Supérieur des Sciences Appliquées et de Technologie de Gabès",
+    "mention-diplome": "En vue de l'obtention de la",
+    "label-auteurs": "Préparé par",
+    "garde-encadrants": "liste",
+    "label-soutenu": "Soutenu le",
+    "label-jury": "devant le jury",
+    "jury-sur-garde": "oui",
+    "garde-blocs": "entete,type,presentea,diplome,specialite,auteurs,titre,encadrants,jury,annee"
+   },
    "mise_en_page": {},
    "liminaires": null,
    "biblio": null,
    "dos-ordre": null,
-   "regles": {},
-   "logos": {}
+   "regles": {
+    "note": "Jury : Président, Examinateur, Invité, Encadreur. Le modèle du département EM se télécharge depuis le compte ISSATG."
+   },
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "esshts",
@@ -1293,7 +1366,7 @@
    "categorie": "institut-universitaire",
    "ville": "Hammam Sousse",
    "prive": false,
-   "statut": "deduit",
+   "statut": "partiel",
    "sources": [
     "https://essths.rnu.tn/public/actualite/347"
    ],
@@ -1316,7 +1389,8 @@
    "regles": {
     "note": "Déclaration sur l'honneur observée dans un rapport ESSTHS 2016."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "fss",
@@ -1350,7 +1424,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Faculty of Sciences of Sfax"
   },
   {
    "id": "fsm",
@@ -1374,7 +1449,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Faculty of Sciences of Monastir"
   },
   {
    "id": "fsb",
@@ -1398,7 +1474,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "fsg",
@@ -1422,7 +1499,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "fsgf",
@@ -1451,7 +1529,8 @@
     "pages_corps": "≤ 60",
     "note": "Page de garde conforme au modèle DE-PFE-2023 du département."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "isbs",
@@ -1485,7 +1564,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "isbm",
@@ -1514,7 +1594,8 @@
    "regles": {
     "note": "Couverture cartonnée + plastique transparent ; résumé ou abstract ≤ 250 mots + 4–5 mots-clés au dos."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "istmt",
@@ -1525,8 +1606,10 @@
    "categorie": "institut-universitaire",
    "ville": "Tunis",
    "prive": false,
-   "statut": "deduit",
-   "sources": [],
+   "statut": "partiel",
+   "sources": [
+    "istmt.rnu.tn (modèle officiel existant, fichier non public)"
+   ],
    "site": "",
    "niveaux": [
     "licence",
@@ -1539,7 +1622,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "isams",
@@ -1576,7 +1660,8 @@
    "regles": {
     "note": "Couverture cartonnée blanche ; « Période du stage : du … au … » ; secteur d'activité de l'organisme. Arabe : Simplified Arabic 16."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "isg-tunis",
@@ -1605,7 +1690,8 @@
     "pages_corps": "≈ 30 (≤ 50 de l'introduction à la conclusion)",
     "biblio": "Harvard / APA"
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "ihec-carthage",
@@ -1634,7 +1720,8 @@
    "regles": {
     "note": "Charte d'intégrité académique / IA ; dépôt sur la plateforme + convention et cahier de stage."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "essect",
@@ -1661,7 +1748,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "fsegt",
@@ -1685,7 +1773,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "esct",
@@ -1696,8 +1785,9 @@
    "categorie": "gestion",
    "ville": "Manouba",
    "prive": false,
-   "statut": "deduit",
+   "statut": "partiel",
    "sources": [
+    "https://esct.rnu.tn (règle officielle : modèle de couverture obligatoire)",
     "https://esct.rnu.tn/fr/vie-estudiantine/informations-etudiants/memoires-pfe/guide-d-elaboration-de-pfe"
    ],
    "site": "",
@@ -1713,7 +1803,8 @@
    "regles": {
     "note": "Modèle de couverture obligatoire, conformité notée."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "iscae",
@@ -1737,7 +1828,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "isgis",
@@ -1779,7 +1871,8 @@
     "plagiat_max": "30 % licence / 20 % master",
     "note": "La page de garde complète est générée depuis le compte étudiant : utiliser page-de-garde=pdf. Titres Times 16/14/12 gras."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "ihec-sfax",
@@ -1790,8 +1883,9 @@
    "categorie": "gestion",
    "ville": "Sfax",
    "prive": false,
-   "statut": "deduit",
+   "statut": "partiel",
    "sources": [
+    "rapport 2007/08",
     "https://ihecsf.rnu.tn/fra/articles/3287 (Page de garde 3e LA, 2021)"
    ],
    "site": "",
@@ -1805,7 +1899,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "ihec-sousse",
@@ -1829,7 +1924,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "isg-sousse",
@@ -1840,8 +1936,9 @@
    "categorie": "gestion",
    "ville": "Sousse",
    "prive": false,
-   "statut": "deduit",
+   "statut": "partiel",
    "sources": [
+    "guide officiel ISG Sousse 2025/26 (éléments obligatoires de la couverture)",
     "http://www.isgs.rnu.tn"
    ],
    "site": "",
@@ -1857,7 +1954,8 @@
    "regles": {
     "note": "Dépôt en ligne PDF + Word en un fichier."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "fseg-sfax",
@@ -1881,7 +1979,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "fseg-sousse",
@@ -1892,20 +1991,31 @@
    "categorie": "gestion",
    "ville": "Sousse",
    "prive": false,
-   "statut": "deduit",
-   "sources": [],
+   "statut": "verifie",
+   "sources": [
+    "https://archive.org/download/MonPfe_201605/page%20de%20garde.pdf (2016)"
+   ],
    "site": "",
    "niveaux": [
     "licence",
     "mastere"
    ],
-   "garde": {},
+   "garde": {
+    "garde-cadre": "simple",
+    "garde-titre": "encadre",
+    "type-document": "Rapport de Stage",
+    "mention-diplome": "Pour l'obtention du diplôme de",
+    "label-auteurs": "Réalisé par",
+    "garde-encadrants": "liste",
+    "garde-blocs": "entete,type,diplome,specialite,auteurs,titre,encadrants,annee"
+   },
    "mise_en_page": {},
    "liminaires": null,
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "fseg-nabeul",
@@ -1929,7 +2039,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "esc-sfax",
@@ -1957,7 +2068,8 @@
    "regles": {
     "plagiat_max": "≤ 20 % (Turnitin)"
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "iseahz",
@@ -1988,7 +2100,8 @@
     "depot": "3 exemplaires + copie numérique",
     "note": "Annexes non paginées ; légende des tableaux au-dessus à gauche ; couverture blanche 250–300 g."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "iseahm",
@@ -2023,7 +2136,8 @@
     "depot": "4 exemplaires + PDF sur CD + autorisation + rapport de plagiat",
     "note": "Modèles de page de garde en arabe, français et anglais (annexes E, F, G) + modèle de 4e de couverture (H)."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "essts-sfax",
@@ -2053,7 +2167,8 @@
     "pages_corps": "≤ 20",
     "note": "En-tête : titre (≤ 40 caractères) + auteurs ; titres niveaux 1–2 : 24 pt avant / 12 pt après ; notes 10 pt."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "upsat",
@@ -2081,7 +2196,8 @@
     "pages_corps": "25–40 (IMRAD)",
     "note": "La page de garde est remise par l'établissement. Titre ≤ 15 mots. Infirmiers : page « Serment de Florence Nightingale » après la couverture."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "uvt",
@@ -2109,7 +2225,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "esprit",
@@ -2159,7 +2276,8 @@
     "plagiat_max": "< 18 % (rapport anti-plagiat exigé au dépôt)",
     "note": "Couverture = fond graphique officiel (PNG fourni par l'école) + champs à coordonnées fixes ; formulaire de validation du dépôt signé après la couverture ; 4e de couverture graphique avec adresse. Code uniquement en annexe. « Aucun chiffre inventé ». Résumé = abstract ≈ 10 lignes, abstract qui n'est pas une traduction mot à mot."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "esprim",
@@ -2188,7 +2306,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "polytech-sousse",
@@ -2231,7 +2350,8 @@
    },
    "logos": {
     "etablissement": "https://www.polytecsousse.tn/wp-content/uploads/2020/09/cropped-logo-polytech.png"
-   }
+   },
+   "nom_en": ""
   },
   {
    "id": "epi-sousse",
@@ -2263,7 +2383,8 @@
    "regles": {
     "note": "Résumé 150–250 mots, 5–7 mots-clés ; chaque chapitre commence par une page de titre ; intro et conclusion ≤ 2 p. ; pas de césure ; netographie séparée."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "esip",
@@ -2304,7 +2425,8 @@
     "pages_corps": "≤ 70",
     "code_format": "AAAA/N°…"
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "Private Higher School of Engineers of Gafsa"
   },
   {
    "id": "itbs",
@@ -2337,7 +2459,8 @@
    "biblio": "auteur-annee",
    "dos-ordre": "en,fr",
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "epmt",
@@ -2366,7 +2489,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "tekup",
@@ -2377,7 +2501,7 @@
    "categorie": "prive-ingenieur",
    "ville": "Ariana",
    "prive": true,
-   "statut": "deduit",
+   "statut": "partiel",
    "sources": [
     "https://tek-up.de"
    ],
@@ -2385,13 +2509,16 @@
    "niveaux": [
     "ingenieur"
    ],
-   "garde": {},
+   "garde": {
+    "agrement": "Établissement privé d'enseignement supérieur agréé sous le n° 2014-05"
+   },
    "mise_en_page": {},
    "liminaires": null,
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "TEK-UP University"
   },
   {
    "id": "sesame",
@@ -2415,7 +2542,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "polytech-intl",
@@ -2440,7 +2568,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "polytech-central",
@@ -2463,7 +2592,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "ult",
@@ -2488,7 +2618,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "medtech",
@@ -2499,22 +2630,37 @@
    "categorie": "prive-ingenieur",
    "ville": "Tunis",
    "prive": true,
-   "statut": "deduit",
-   "sources": [],
+   "statut": "verifie",
+   "sources": [
+    "https://www.overleaf.com/latex/templates/medtech-int101-slash-102-internship-report-template/nfthzgycqbxn (2023)"
+   ],
    "site": "",
    "niveaux": [
     "ingenieur"
    ],
-   "garde": {},
+   "garde": {
+    "garde-entete": "etablissement",
+    "garde-ministere": "non",
+    "garde-universite": "non",
+    "garde-republique": "non",
+    "type-document": "Engineering Program Report",
+    "label-auteurs": "By",
+    "label-enc-acad": "Academic Supervisor",
+    "label-enc-pro": "Institution Supervisor",
+    "label-annee": "Tunis",
+    "jury-sur-garde": "non",
+    "garde-blocs": "entete,type,titre,auteurs,encadrants,annee"
+   },
    "mise_en_page": {},
    "liminaires": null,
    "biblio": null,
    "dos-ordre": null,
    "regles": {
     "langue": "en",
-    "note": "Enseignement en anglais : « Capstone Project Report », sans lignes ministère."
+    "note": "Jury et approbations sur une page « APPROVAL » après la couverture (page de validation)."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "Mediterranean Institute of Technology"
   },
   {
    "id": "universite-centrale",
@@ -2525,8 +2671,10 @@
    "categorie": "prive-ingenieur",
    "ville": "Tunis",
    "prive": true,
-   "statut": "deduit",
-   "sources": [],
+   "statut": "partiel",
+   "sources": [
+    "rapport 2014/15, École Supérieure Centrale Privée de Droit et de Gestion"
+   ],
    "site": "",
    "niveaux": [
     "ingenieur",
@@ -2539,7 +2687,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": ""
   },
   {
    "id": "mit-polytech",
@@ -2550,7 +2699,7 @@
    "categorie": "prive-ingenieur",
    "ville": "Tunis",
    "prive": true,
-   "statut": "deduit",
+   "statut": "partiel",
    "sources": [
     "https://mit-polytech.tn/lutte-contre-le-plagiat/"
    ],
@@ -2558,15 +2707,20 @@
    "niveaux": [
     "ingenieur"
    ],
-   "garde": {},
+   "garde": {
+    "label-auteurs": "Par",
+    "label-organisme": "Réalisé au sein de"
+   },
    "mise_en_page": {},
    "liminaires": null,
    "biblio": null,
    "dos-ordre": null,
    "regles": {
-    "plagiat_max": "< 25 %"
+    "plagiat_max": "< 25 %",
+    "note": "MIT Polytech = École Polytechnique Méditerranéenne Privée de Tunis (même modèle qu'EPMT)."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "Mediterranean Private Polytechnic School"
   },
   {
    "id": "iset-rades",
@@ -2595,7 +2749,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Radès"
   },
   {
    "id": "iset-charguia",
@@ -2618,7 +2773,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Charguia"
   },
   {
    "id": "iset-nabeul",
@@ -2646,7 +2802,8 @@
     "pages_corps": "≤ 30, 2–3 chapitres",
     "note": "Marges 2 cm + 0,5 cm de reliure ; numéro en bas à droite ; titres Times 16/14/12 ; légende du tableau au-dessus, numéro à gauche ; références [1] dans l'ordre d'apparition ; annexes A, B, C à pagination locale."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Nabeul"
   },
   {
    "id": "iset-bizerte",
@@ -2678,7 +2835,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Bizerte"
   },
   {
    "id": "iset-sousse",
@@ -2703,7 +2861,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Sousse"
   },
   {
    "id": "iset-sfax",
@@ -2714,21 +2873,41 @@
    "categorie": "iset",
    "ville": "Sfax",
    "prive": false,
-   "statut": "deduit",
+   "statut": "verifie",
    "sources": [
+    "https://isetsf.rnu.tn/fr/vie-universitaire/stages/fin-detudes (modèles Word Licence et Mastère pro, 2026)",
     "scribd page de garde licence 702470603"
    ],
    "site": "",
    "niveaux": [
     "licence"
    ],
-   "garde": {},
+   "garde": {
+    "garde-republique": "oui",
+    "garde-dget": "oui",
+    "garde-cadre": "simple",
+    "label-auteurs": "Élaboré par",
+    "label-organisme": "",
+    "type-document": "Rapport de stage de fin d'études",
+    "mention-diplome": "En vue de l'obtention du Diplôme National de",
+    "diplome": "Licence",
+    "label-titre": "Intitulé",
+    "label-soutenu": "Présenté le",
+    "label-jury": "devant la commission de jury",
+    "jury-sur-garde": "oui",
+    "label-code": "Code",
+    "garde-code-position": "bas",
+    "garde-blocs": "entete,departement,organisme,type,diplome,specialite,titre,auteurs,jury,annee"
+   },
    "mise_en_page": {},
    "liminaires": null,
    "biblio": null,
    "dos-ordre": null,
-   "regles": {},
-   "logos": {}
+   "regles": {
+    "note": "Nom de la structure d'accueil en titre (sans libellé) au-dessus du type de document ; jury : Président, Rapporteur, Encadrant (ISET) ×2, Encadrant (Société) ×2 ; cadre de page 3 pt. Mastère pro : « MEMOIRE DE MASTERE PROFESSIONNEL » et résumé trilingue ملخّص / RESUME / SUMMARY au dos. 4e de couverture : résumé + coordonnées de la structure d'accueil."
+   },
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Sfax"
   },
   {
    "id": "iset-kairouan",
@@ -2765,7 +2944,8 @@
     "pages_corps": "50–80 (charte) ; titre ≤ 10 mots",
     "note": "Times New Roman 12, 1,5 ; marges 2 cm + 0,5 cm ; en-tête : titre du projet ; pied : ISET | page | entreprise ; légendes centrées en italique, sous les figures."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Kairouan"
   },
   {
    "id": "iset-gabes",
@@ -2788,7 +2968,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Gabès"
   },
   {
    "id": "iset-gafsa",
@@ -2811,7 +2992,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Gafsa"
   },
   {
    "id": "iset-djerba",
@@ -2840,7 +3022,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Djerba"
   },
   {
    "id": "iset-beja",
@@ -2865,7 +3048,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Béja"
   },
   {
    "id": "iset-jendouba",
@@ -2888,7 +3072,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Jendouba"
   },
   {
    "id": "iset-kef",
@@ -2913,7 +3098,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Le Kef"
   },
   {
    "id": "iset-siliana",
@@ -2936,7 +3122,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Siliana"
   },
   {
    "id": "iset-zaghouan",
@@ -2970,7 +3157,8 @@
    "regles": {
     "note": "Page de garde → page blanche → page de titre répétée ; 4e de couverture : résumés AR, FR, EN + mots-clés ; chapitres « Chapitre 2 / 2.1 » (jamais en chiffres romains) ; en-tête = titre du chapitre ; bibliographie AFNOR Z 44-005 alphabétique."
    },
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Zaghouan"
   },
   {
    "id": "iset-mahdia",
@@ -2993,7 +3181,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Mahdia"
   },
   {
    "id": "iset-ksar-hellal",
@@ -3016,7 +3205,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Ksar Hellal"
   },
   {
    "id": "iset-kasserine",
@@ -3039,7 +3229,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Kasserine"
   },
   {
    "id": "iset-sidi-bouzid",
@@ -3062,7 +3253,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Sidi Bouzid"
   },
   {
    "id": "iset-tozeur",
@@ -3085,7 +3277,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Tozeur"
   },
   {
    "id": "iset-kebili",
@@ -3108,7 +3301,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Kébili"
   },
   {
    "id": "iset-medenine",
@@ -3131,7 +3325,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Médenine"
   },
   {
    "id": "iset-tataouine",
@@ -3154,7 +3349,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Tataouine"
   },
   {
    "id": "iset-kelibia",
@@ -3177,7 +3373,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {},
-   "logos": {}
+   "logos": {},
+   "nom_en": "Higher Institute of Technological Studies of Kélibia"
   }
  ]
 }
