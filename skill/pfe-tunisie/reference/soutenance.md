@@ -6,7 +6,7 @@ Source: `sources/09-guides-communautaires.md` (grids [R] read in full; the URLs 
 | School | Breakdown |
 |---|---|
 | **ESIP** (engineering) | Final PFE grade = **0.3 rapporteur + 0.4 defence + 0.3 supervisors**. Defence /20: presentation 2, oral expression 2, **ability to engage in discussion 4**, context 2, problem statement 2, **solution design 4**, implementation and tests 2, mastery of theory 2 |
-| **ISGIS** (2026) | supervisor /5 (attendance, work done, autonomy) · rapporteur /5 (content, writing, contribution) · presentation /7 (talk, oral, relevance of answers) = /17. Above 17 only with proof: patent, full industrial deployment, or accepted paper |
+| **ISGIS** (fiche ID.FO19 v03, 04/09/2026) | encadrant /6 (assiduité, réalisation, autonomie) · rapporteur /6 (contenu, rédaction, apport) · présentation /8 (exposé, oral, pertinence des réponses) = /20 ; validation sous réserve de corrections en 15 jours ; le rapporteur peut refuser 48 h avant (rapport motivé) ; corps ≤ 60 pages |
 | **ISEAHM** (licence) | report 9 + oral and discussion 9 + communication with the supervisor 2 |
 | **SUP'COM** | report quality (structure, clarity, rigour) · oral (clarity, command of the subject, synthesis) · relevance of results, approach, prototype · answers · **consistency between objectives and results** |
 

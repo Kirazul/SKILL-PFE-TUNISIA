@@ -129,6 +129,9 @@ ordre, recompiler, regarder les pages modifiées.
 - `reference/pages-de-garde.md` — comment chaque école construit sa page de garde et comment la régler.
 - `reference/redaction.md` — voix, formulations réelles, liste noire anti-IA.
 - `reference/qualite.md` — check-list finale du jury.
+- `reference/excellence.md` — ce qui distingue un rapport noté Très Bien (2022–2026) : à viser systématiquement.
+- `reference/soutenance.md` — grilles officielles, format, plan des diapositives, questions du jury ;
+  `pfe.py soutenance rapport` génère les diapositives Beamer à partir des mêmes données que le rapport.
 - `reference/latex.md` — toutes les clés `\pfeset`, macros, tableaux et diagrammes de la classe tnpfe.
 - `reference/projet-schema.md` — champs de projet.json.
 - `reference/specialites/*.md` — un fichier par famille de spécialités.

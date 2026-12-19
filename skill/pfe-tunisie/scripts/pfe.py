@@ -10,6 +10,7 @@ Commandes (toutes en français, pensées pour un débutant) :
   lint  [dossier]              contrôle qualité : règles des jurys + anti-IA + cohérence
   manquants [dossier]          ce qui reste à fournir (figures, informations \\afaire)
   verifier [dossier]           audit complet avant dépôt (build + lint + manquants + pages)
+  soutenance [dossier]         diapositives Beamer de soutenance (mêmes données que le rapport)
   importer fichier.docx|.pdf   extrait le texte d'un ancien rapport pour le reprendre au bon format
   logos [dossier]              télécharge les logos publics connus (armoiries, dépôts publics)
 
@@ -248,13 +249,28 @@ def ecrire_chapitres(dossier: pathlib.Path, projet: dict):
         corps = [f"%% Chapitre {i} — plan « {plan_id} » ({plan['ref']})",
                  f"%% Consigne : {consigne}" if consigne else "%%",
                  rf"\chapter{{{t}}}\label{{chap:{i}}}", "", r"\introchapitre",
-                 rf"\afaire{{introduction du chapitre : 3 à 6 lignes annonçant, dans l'ordre, les sections ci-dessous}}", ""]
+                 rf"\afaire{{introduction du chapitre : 3 à 6 lignes annonçant, dans l'ordre, les sections du chapitre}}", ""]
         for s in sections:
             corps += [rf"\section{{{s}}}", rf"\afaire{{rédiger « {s} » à partir des faits du projet}}", ""]
         corps += [r"\conclusionchapitre",
                   r"\afaire{conclusion : bilan du chapitre en 3 à 5 lignes puis transition vers le chapitre suivant}", ""]
         (chap_dir / f).write_text("\n".join(corps), encoding="utf-8")
         entrees.append(rf"\input{{chapitres/{f[:-4]}}}")
+    (dossier / "bib" / "references.bib").write_text(
+        "% Bibliographie du rapport. Chaque entrée doit être citée dans le texte (\\cite{cle}).\n"
+        "% Ouvrages, articles, normes : @book @article @inproceedings @manual -> « Bibliographie »\n"
+        "% Sites web : @online avec urldate = {AAAA-MM-JJ} -> « Netographie » (consulté le …)\n"
+        "% Ne jamais inventer une référence : vérifier qu'elle existe (URL, DOI, ISBN).\n", encoding="utf-8")
+    (dossier / "annexes" / "annexes.tex").write_text(
+        "%% Annexes A, B, C… : chacune citée dans le texte (\\cref{annexe:x}). Pas de remplissage (≤ 1/3 du rapport).\n"
+        "\\chapter{Titre de l'annexe}\\label{annexe:a}\n\\afaire{contenu de l'annexe A, ou supprimer les annexes si inutiles}\n",
+        encoding="utf-8")
+    for f in ("introduction-generale.tex", "conclusion-generale.tex"):
+        (chap_dir / f).write_text(
+            "%% " + ("Introduction générale : contexte → problématique → objectifs → plan du rapport (1 à 2 pages, sans résultat). Écrite EN DERNIER."
+                     if f.startswith("intro") else
+                     "Conclusion générale : bilan objectif par objectif avec chiffres, difficultés, limites, perspectives.")
+            + "\n\\afaire{" + ("introduction générale" if f.startswith("intro") else "conclusion générale") + "}\n", encoding="utf-8")
     (chap_dir / "chapitres.tex").write_text(f"%% Plan : {plan_id} — {plan['nom']}\n" + "\n".join(entrees) + "\n",
                                             encoding="utf-8")
     paq = ["%% Paquets propres à la spécialité (GÉNÉRÉ)"] + [rf"\usepackage{p if p.startswith('[') else '{' + p + '}'}"
@@ -322,7 +338,14 @@ def cmd_build(args):
     else:
         cmd = [exe, "-interaction=nonstopmode", "main.tex"]
     print("Compilation :", " ".join(os.path.basename(c) if i == 0 else c for i, c in enumerate(cmd)))
-    r = subprocess.run(cmd, cwd=dossier, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    env = dict(os.environ)
+    for outil in ("~/tools/biber", "~/tools/tectonic"):   # outils locaux éventuels (biber pour le style APA)
+        d = os.path.expanduser(outil)
+        if os.path.isdir(d):
+            env["PATH"] = d + os.pathsep + env.get("PATH", "")
+    if "\\pfebiblio{apa}" in (dossier / "config" / "profil.tex").read_text(encoding="utf-8") and not shutil.which("biber", path=env["PATH"]):
+        print("⚠  Style APA : biber est nécessaire (inclus dans Overleaf, MiKTeX, TeX Live ; ou https://sourceforge.net/projects/biblatex-biber/).")
+    r = subprocess.run(cmd, cwd=dossier, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
     sortie = (r.stdout or "") + (r.stderr or "")
     erreurs = [l for l in sortie.splitlines() if re.search(r"^(error|!)|: error", l)]
     avert = [l for l in sortie.splitlines() if "Warning" in l and ("tnpfe" in l or "undefined" in l)]
@@ -452,7 +475,7 @@ def cmd_lint(args, quiet=False):
             refs.update(re.findall(r"\\(?:c|C)?ref\{([^}]+)\}", l))
             for c in re.findall(r"\\(?:text|paren|foot)?cite\{([^}]+)\}", l):
                 cites.update(x.strip() for x in c.split(","))
-            m = re.match(r"\s*\\(chapter|section)\{([^}]*)\}", l)
+            m = re.match(r"\s*\\(chapter)\{([^}]*)\}", l)
             if m and norm(m.group(2)) in {norm(t) for t in TITRES_GENERIQUES}:
                 problemes.append((f, n, f"titre générique « {m.group(2)} »", "personnaliser avec le nom du projet (critique INSAT)", brut.strip()))
         # structure de chapitre : intro + conclusion
@@ -567,9 +590,26 @@ def cmd_importer(args):
     out.write_text("\n".join(lignes), encoding="utf-8")
     print(f"✔ Texte extrait : {out}  ({len(lignes)} blocs). Le skill le restructure ensuite dans le bon plan.")
 
+# ============================================================================ soutenance
+def cmd_soutenance(args):
+    dossier = pathlib.Path(args[0] if args else ".").resolve()
+    sd = dossier / "soutenance"
+    if not sd.exists():
+        shutil.copytree(TEMPLATE / "soutenance", sd)
+        print(f"Diapositives créées : {sd / 'soutenance.tex'} (plan en 12 diapositives, à remplir depuis le rapport)")
+    moteur, exe = trouver_moteur()
+    if not moteur:
+        raise SystemExit("Aucun moteur LaTeX : voir pfe.py build.")
+    cmd = [exe, "-X", "compile", "soutenance.tex"] if moteur == "tectonic" else [exe, "-xelatex", "-interaction=nonstopmode", "soutenance.tex"] if moteur == "latexmk" else [exe, "-interaction=nonstopmode", "soutenance.tex"]
+    r = subprocess.run(cmd, cwd=sd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        print(((r.stdout or "") + (r.stderr or ""))[-4000:])
+        raise SystemExit("✘ Échec de la compilation des diapositives.")
+    print(f"✔ {sd / 'soutenance.pdf'}  ({nb_pages(sd / 'soutenance.pdf')} diapositives)")
+
 # ============================================================================ logos
 LOGOS_PUBLICS = {
-    "armoiries": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Coat_of_arms_of_Tunisia.svg/480px-Coat_of_arms_of_Tunisia.svg.png",
+    "armoiries": "https://commons.wikimedia.org/wiki/Special:FilePath/Coat_of_arms_of_Tunisia.svg?width=500",
 }
 def cmd_logos(args):
     dossier = pathlib.Path(args[0] if args else ".")
@@ -582,20 +622,27 @@ def cmd_logos(args):
         for k, u in (e.get("logos") or {}).items():
             urls["armoiries" if k == "republique" else k] = u
     for nom, url in urls.items():
-        cible = dest / (nom + pathlib.Path(url.split("?")[0]).suffix)
+        suffixe = pathlib.Path(url.split("?")[0]).suffix.lower()
+        cible = dest / (nom + (".png" if suffixe in (".svg", "") else suffixe))
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "pfe-tunisie-skill/1.0"})
             cible.write_bytes(urllib.request.urlopen(req, timeout=60).read())
             print(f"✔ {cible}")
         except Exception as ex:
-            print(f"✘ {nom} : {ex}")
+            curl = shutil.which("curl")
+            r = subprocess.run([curl, "-fsSL", "-A", "pfe-tunisie-skill/1.0", "-o", str(cible), url],
+                               capture_output=True, text=True) if curl else None
+            if r is not None and r.returncode == 0:
+                print(f"✔ {cible}")
+            else:
+                print(f"✘ {nom} : {ex}")
     print("Les logos de l'université, de l'établissement et de l'organisme d'accueil appartiennent à leurs propriétaires :"
           "\ndéposez les fichiers officiels (site de l'école, modèle du département) dans images/logos/ :"
           "\n  universite.png · etablissement.png · organisme.png")
 
 # ============================================================================
 COMMANDES = {"ecoles": cmd_ecoles, "plans": cmd_plans, "init": cmd_init, "build": cmd_build, "apercu": cmd_apercu,
-             "lint": cmd_lint, "manquants": cmd_manquants, "verifier": cmd_verifier, "importer": cmd_importer,
+             "lint": cmd_lint, "manquants": cmd_manquants, "soutenance": cmd_soutenance, "verifier": cmd_verifier, "importer": cmd_importer,
              "logos": cmd_logos}
 
 if __name__ == "__main__":

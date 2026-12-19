@@ -15,7 +15,9 @@ jobs:
         run: |
           pip install pymupdf
           curl -fsSL https://drop-sh.fullyjustified.net | sh && sudo mv tectonic /usr/local/bin/
-          sudo apt-get update -qq && sudo apt-get install -y -qq biber
+          # biber 2.17 = version attendue par le biblatex 3.17 de Tectonic (style APA)
+          curl -fsSL -o biber.tgz "https://sourceforge.net/projects/biblatex-biber/files/biblatex-biber/2.17/binaries/Linux/biber-linux_x86_64.tar.gz/download"
+          tar xzf biber.tgz && sudo mv biber /usr/local/bin/ && biber --version
       - name: Générer le rapport
         run: python skill/pfe-tunisie/scripts/pfe.py init exemples/${{ matrix.exemple }}.json rapport
       - name: Compiler

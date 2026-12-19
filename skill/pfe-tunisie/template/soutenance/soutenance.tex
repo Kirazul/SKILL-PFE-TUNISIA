@@ -1,0 +1,83 @@
+%% Soutenance — 15 à 20 diapositives (≈ 1 par minute). Mêmes titres, termes et chiffres que le rapport.
+%% Règles : une idée par diapositive, ≤ 6 lignes, figures plutôt que texte, pas de code source, pas de transition.
+%% Compiler : python scripts/pfe.py soutenance <dossier-du-rapport>
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{tnpfe-soutenance}
+\makeatletter\def\input@path{{../}}\makeatother
+\input{config/projet}
+\graphicspath{{../}{../images/}}
+\begin{document}
+\diapotitre
+
+\begin{frame}{Plan}
+  \tableofcontents
+\end{frame}
+
+\section{Contexte et organisme d'accueil}
+\begin{frame}{Contexte et organisme d'accueil}
+  \begin{itemize}
+    \item Organisme d'accueil : activité, secteur (1 ligne)
+    \item Contexte du projet (1 à 2 lignes)
+  \end{itemize}
+\end{frame}
+
+\section{Problématique et objectifs}
+\begin{frame}{Problématique}
+  \begin{itemize}
+    \item Situation actuelle et ses limites (chiffrées si possible)
+    \item La question centrale du projet
+  \end{itemize}
+\end{frame}
+\begin{frame}{Objectifs}
+  \begin{enumerate}
+    \item Objectif 1 (mesurable)
+    \item Objectif 2
+    \item Objectif 3
+  \end{enumerate}
+\end{frame}
+
+\section{Étude de l'existant et choix}
+\begin{frame}{Étude de l'existant et solution retenue}
+  Tableau comparatif repris du rapport (critères × solutions), choix justifié.
+\end{frame}
+
+\section{Méthodologie}
+\begin{frame}{Méthodologie}
+  Figure de la démarche (Scrum, CRISP-DM, DMAIC…) et planning.
+\end{frame}
+
+\section{Conception}
+\begin{frame}{Conception}
+  Diagramme principal (architecture, classes, GRAFCET, plan…), commenté oralement.
+\end{frame}
+
+\section{Réalisation et démonstration}
+\begin{frame}{Réalisation}
+  Captures selon un scénario ; démonstration en direct (vidéo de secours prête).
+\end{frame}
+
+\section{Tests et résultats}
+\begin{frame}{Tests et résultats}
+  Résultats chiffrés (tableau ou graphique) comparés aux objectifs.
+\end{frame}
+
+\section{Conclusion et perspectives}
+\begin{frame}{Conclusion et perspectives}
+  \begin{itemize}
+    \item Objectifs atteints (repris un à un)
+    \item Limites
+    \item Perspectives
+  \end{itemize}
+\end{frame}
+
+\diaporemerciements
+
+%% ---- diapositives de secours (après « Merci ») : réponses préparées aux questions probables
+\appendix
+\begin{frame}{Secours : pourquoi ces choix technologiques ?}
+  Tableau comparatif détaillé.
+\end{frame}
+\begin{frame}{Secours : limites et améliorations}
+  Ce que nous referions autrement, et pourquoi.
+\end{frame}
+\end{document}

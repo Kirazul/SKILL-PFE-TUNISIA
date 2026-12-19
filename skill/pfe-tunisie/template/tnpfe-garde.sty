@@ -124,7 +124,7 @@
     \begin{minipage}[c]{0.2\linewidth}\centering\pfe@logo{\@ld}{2.1cm}{Logo}\end{minipage}\par
   }}}}}%
   \pfeifempty{agrement}{}{\smallskip{\scriptsize\itshape\pfeval{agrement}}\par}%
-  \vspace{3pt}{\color{pfeaccent}\rule{\linewidth}{0.8pt}}\par}}
+  \vspace{3pt}\noindent{\color{pfeaccent}\rule{\linewidth}{0.8pt}}\par}}
 \newcommand\pfe@bloc@departement{\pfeifempty{departement}{}{{\normalsize\bfseries\pfeval{departement}}\par}%
   \pfeifempty{classe}{}{{\small\pfeval{classe}}\par}}
 \newcommand\pfe@bloc@type{{\fontsize{22}{27}\selectfont\bfseries\scshape\color{pfeaccent}\pfeval{type-document}}\par}
@@ -157,15 +157,15 @@
     \begin{tcolorbox}[colback=pfeaccent,colupper=white,boxrule=0pt,sharp corners,halign=center,
       left=10pt,right=10pt,top=10pt,bottom=10pt,width=\linewidth]\setstretch{1.1}\@corps\end{tcolorbox}%
   }{\ifdefstring\@tmpt{doublefilet}{%
-    {\color{pfeaccent}\rule{\linewidth}{1.6pt}\\[-0.6\baselineskip]\rule{\linewidth}{0.4pt}}\par\medskip
+    \noindent{\color{pfeaccent}\rule{\linewidth}{1.6pt}\\[-0.6\baselineskip]\rule{\linewidth}{0.4pt}}\par\medskip
     \begin{minipage}{0.94\linewidth}\centering\setstretch{1.1}\@corps\end{minipage}\par\medskip
-    {\color{pfeaccent}\rule{\linewidth}{0.4pt}\\[-0.6\baselineskip]\rule{\linewidth}{1.6pt}}\par
+    \noindent{\color{pfeaccent}\rule{\linewidth}{0.4pt}\\[-0.6\baselineskip]\rule{\linewidth}{1.6pt}}\par
   }{\ifdefstring\@tmpt{simple}{%
     \begin{minipage}{0.94\linewidth}\centering\setstretch{1.1}\@corps\end{minipage}\par
   }{% filets
-    {\color{pfeaccent}\rule{\linewidth}{1.2pt}}\par\medskip
+    \noindent{\color{pfeaccent}\rule{\linewidth}{1.2pt}}\par\medskip
     \begin{minipage}{0.94\linewidth}\centering\setstretch{1.1}\color{pfeaccent!70!black}\@corps\end{minipage}\par\medskip
-    {\color{pfeaccent}\rule{\linewidth}{1.2pt}}\par
+    \noindent{\color{pfeaccent}\rule{\linewidth}{1.2pt}}\par
   }}}}}}}
 \newcommand\pfe@bloc@auteurs{%
   {\small\itshape\pfeval{label-auteurs}\nobreakspace:}\par\smallskip
@@ -342,7 +342,7 @@
         \noindent\textbf{\pfe@resume@titre{#1}}\ifstrequal{#1}{fr}{\nobreakspace}{}: \csuse{pfe@resume@#1}\par\smallskip
         \noindent\textbf{\pfe@motscles@titre{#1}}\ifstrequal{#1}{fr}{\nobreakspace}{}: \csuse{pfe@motscles@#1}\par
       \end{otherlanguage}}%
-    \vspace{3pt}{\color{pfeaccent}\rule{\linewidth}{0.4pt}}\par\vspace{3pt}}{}}
+    \vspace{3pt}\noindent{\color{pfeaccent}\rule{\linewidth}{0.4pt}}\par\vspace{3pt}}{}}
 \newcommand\quatriemecouverture{%
   \clearpage\thispagestyle{empty}%
   \newgeometry{top=1.5cm,bottom=1.5cm,left=2cm,right=2cm}%

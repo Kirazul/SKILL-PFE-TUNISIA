@@ -184,6 +184,7 @@
   \geometry{top=\pfe@marge@haut,bottom=\pfe@marge@bas,left=\pfe@marge@gauche,
     right=\pfe@marge@droite,bindingoffset=\pfe@reliure,headheight=15pt,footskip=1.2cm}%
   \setstretch{\pfe@interligne}%
+  \setlength\emergencystretch{2.5em}% texte justifié français sans débordement
   \setlength\parskip{\pfe@espace@paragraphe}%
   \setlength\parindent{\pfe@alinea}%
   \pfe@appliquer@legendes
@@ -457,6 +458,7 @@
 \RequirePackage{tnpfe-garde}
 \RequirePackage{tnpfe-tableaux}
 \RequirePackage{tnpfe-diagrammes}
+\RequirePackage{xurl}% coupure des URL longues (bibliographie, netographie)
 \RequirePackage[hidelinks,unicode,bookmarksnumbered,pdfencoding=auto]{hyperref}
 \RequirePackage[nameinlink,noabbrev]{cleveref}
 \RequirePackage[acronym,nonumberlist,nopostdot,nogroupskip,toc]{glossaries}

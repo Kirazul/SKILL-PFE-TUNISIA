@@ -555,7 +555,8 @@
    "prive": false,
    "statut": "partiel",
    "sources": [
-    "pdfcoffee oumayma-pfe (2016)"
+    "pdfcoffee oumayma-pfe (2016)",
+    "https://ensit.rnu.tn (Régime des études 2025-2026)"
    ],
    "site": "ensit.rnu.tn",
    "niveaux": [
@@ -577,7 +578,8 @@
    "biblio": null,
    "dos-ordre": null,
    "regles": {
-    "code_format": "Ing-<DEPT>-<AAAA>-<NN> (ex. Ing-GI-2016-13)"
+    "code_format": "Ing-<DEPT>-<AAAA>-<NN> (ex. Ing-GI-2016-13)",
+    "analyse": "Tous les rapports (PFA, PFE, stage) sont analysés par des outils anti-plagiat et de détection d'IA (régime des études 2025-26) : texte original, concret, fondé sur le projet."
    },
    "logos": {}
   },
@@ -2154,6 +2156,7 @@
    "dos-ordre": null,
    "regles": {
     "pages_corps": "≈ 40 hors annexes ; annexes ≤ 1/3",
+    "plagiat_max": "< 18 % (rapport anti-plagiat exigé au dépôt)",
     "note": "Couverture = fond graphique officiel (PNG fourni par l'école) + champs à coordonnées fixes ; formulaire de validation du dépôt signé après la couverture ; 4e de couverture graphique avec adresse. Code uniquement en annexe. « Aucun chiffre inventé ». Résumé = abstract ≈ 10 lignes, abstract qui n'est pas une traduction mot à mot."
    },
    "logos": {}
@@ -2198,30 +2201,37 @@
    "prive": true,
    "statut": "partiel",
    "sources": [
-    "memoireonline génie civil 2012",
-    "CTI 2024 (diplômes d'ingénieur)"
+    "memoireonline génie civil 2012 (texte de la page de garde)",
+    "https://www.polytecsousse.tn (règlement intérieur 2026-2027)",
+    "https://www.cti-commission.fr/wp-content/uploads/2024/07/polytech_sousse_tunisie_rmad_202406.pdf"
    ],
-   "site": "",
+   "site": "polytecsousse.tn",
    "niveaux": [
     "ingenieur",
     "licence"
    ],
    "garde": {
-    "mention-diplome": "du",
-    "diplome": "Cycle d'ingénieur",
+    "type-document": "Rapport de Projet de Fin d'Études",
+    "label-encadres": "Encadré par",
     "label-enc-acad": "École",
     "label-enc-pro": "Professionnel",
     "label-organisme": "Travail proposé et réalisé en collaboration avec",
-    "jury-sur-garde": "non"
+    "jury-sur-garde": "non",
+    "garde-blocs": "entete,type,diplome,specialite,titre,auteurs,encadrants,organisme,jury,annee"
    },
    "mise_en_page": {},
    "liminaires": null,
    "biblio": null,
    "dos-ordre": null,
    "regles": {
-    "note": "Modèle actuel (2024+) non public : demander le modèle Word du département ; profil fondé sur un rapport 2012 + CTI."
+    "specialites": "Génie informatique (parcours Génie Logiciel, Business Intelligence, Data Science & AI, Cybersécurité, Internet des Objets) · Génie électromécanique (parcours Systèmes industriels et robotique, Mécatronique) · Génie électrique et automatique · Génie civil · Génie télécom et réseaux · Génie biotechnologique. Génie mécanique et mathématiques appliquées fermés depuis 2023-24.",
+    "pfe": "16 à 24 semaines, 30 ECTS, convention tripartite, au moins un encadrant de l'école ; jury d'enseignants et de professionnels ; pas de rattrapage (RI 2026-27 art. 17).",
+    "annee_format": "Année Universitaire : 2025/2026 (barre oblique)",
+    "note": "Aucun modèle de page de garde, guide ou seuil de plagiat public : demander le modèle Word au service des stages (stage@polytecsousse.tn). Programme : module « enjeux énergétiques et environnementaux » (un paragraphe ou une annexe de durabilité est bienvenu)."
    },
-   "logos": {}
+   "logos": {
+    "etablissement": "https://www.polytecsousse.tn/wp-content/uploads/2020/09/cropped-logo-polytech.png"
+   }
   },
   {
    "id": "epi-sousse",

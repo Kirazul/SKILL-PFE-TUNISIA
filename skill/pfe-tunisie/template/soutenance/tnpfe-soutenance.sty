@@ -1,0 +1,47 @@
+%% tnpfe-soutenance.sty — diapositives de soutenance (Beamer) qui relisent config/projet.tex du rapport
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tnpfe-soutenance}[2026/12/19 v1.0]
+\RequirePackage{etoolbox,pgfkeys,tikz,booktabs,fontspec}
+\RequirePackage[french]{babel}
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\definecolor{pfeaccent}{HTML}{1F3864}
+%% même interface que la classe du rapport : toute clé \pfeset est mémorisée
+\pgfkeys{/pfe/.unknown/.code={\expandafter\def\csname pfe@\pgfkeyscurrentname\endcsname{#1}},
+  /pfe/couleur/.code={\definecolor{pfeaccent}{HTML}{#1}}}
+\newcommand\pfeset[1]{\pgfkeys{/pfe/.cd,#1}}
+\newcommand\pfeval[1]{\ifcsname pfe@#1\endcsname\csname pfe@#1\endcsname\fi}
+\newcommand\pfeifempty[3]{\ifcsname pfe@#1\endcsname\expandafter\ifx\csname pfe@#1\endcsname\@empty#2\else#3\fi\else#2\fi}
+\def\pfe@auteurs{}\def\pfe@encacad{}\def\pfe@encpro{}\def\pfe@jury{}
+\newcommand\pfeauteur[2][]{\listgadd\pfe@auteurs{#2}}
+\newcommand\pfeencadrant[3][academique]{\ifstrequal{#1}{professionnel}{\listgadd\pfe@encpro{#2}}{\listgadd\pfe@encacad{#2}}}
+\newcommand\pfejury[2]{}
+\newcommand\pferesume[3]{}
+\newcommand\sigle[2]{}\newcommand\symbole[4]{}\newcommand\pfebiblio[2][]{}
+%% thème sobre : 2 à 3 couleurs, contraste fort, numéro x/N, pas de transitions
+\usetheme{default}
+\setbeamercolor{structure}{fg=pfeaccent}
+\setbeamercolor{frametitle}{fg=white,bg=pfeaccent}
+\setbeamercolor{title}{fg=pfeaccent}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{frametitle}{\nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=1em]{frametitle}%
+  \insertframetitle\end{beamercolorbox}}
+\setbeamertemplate{footline}{\hfill{\footnotesize\color{black!55}\pfeval{etablissement-court}\quad\insertframenumber/\inserttotalframenumber}\hspace{1em}\vspace{1ex}}
+\newcommand\pfe@liste[1]{\def\@sep{}\renewcommand*\do[1]{\@sep##1\def\@sep{, }}\dolistloop#1}
+\newcommand\pfe@logo[2]{\edef\@l{\pfeval{#1}}\IfFileExists{\@l}{\includegraphics[height=#2]{\@l}}{\rule{0pt}{#2}}}
+\newcommand\diapotitre{%
+  \begin{frame}[plain]
+    \pfe@logo{logo-universite}{1.3cm}\hfill\pfe@logo{logo-etablissement}{1.3cm}\par\vspace{2mm}
+    \centering{\small\pfeval{etablissement}}\par\vspace{4mm}
+    {\color{pfeaccent}\rule{\linewidth}{0.8pt}}\par\vspace{2mm}
+    {\Large\bfseries\color{pfeaccent}\pfeval{titre}\par}\vspace{2mm}
+    {\color{pfeaccent}\rule{\linewidth}{0.8pt}}\par\vspace{3mm}
+    {\normalsize\bfseries\pfe@liste\pfe@auteurs}\par\vspace{2mm}
+    {\footnotesize Encadrant(s)\,: \pfe@liste\pfe@encacad\ifdefempty\pfe@encpro{}{, \pfe@liste\pfe@encpro}}\par
+    \pfeifempty{organisme}{}{{\footnotesize Organisme d'accueil\,: \pfeval{organisme}}\par}\vspace{2mm}
+    {\footnotesize \pfeval{annee}}\par\vfill
+    \pfe@logo{logo-organisme}{0.9cm}
+  \end{frame}}
+\newcommand\diaporemerciements{\begin{frame}[plain]\centering\vfill{\huge\bfseries\color{pfeaccent}Merci pour votre attention}\par\vfill\end{frame}}
+\endinput
