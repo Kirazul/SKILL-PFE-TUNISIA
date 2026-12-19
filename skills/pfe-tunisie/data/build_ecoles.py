@@ -687,6 +687,11 @@ NIVEAUX = {
 }
 
 def main():
+    import sys as _s
+    try:
+        _s.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
     out = {"version": "2026-12-19", "universites": {k: {"nom": v[0], "nom_ar": v[1], "nom_en": UNIV_EN.get(k, "")} for k, v in UNIV.items()},
            "mise_en_page_commune": MISE_EN_PAGE_COMMUNE, "liminaires_communs": LIMINAIRES_COMMUNS,
            "categories": CATEGORIES, "niveaux": NIVEAUX, "ecoles": ECOLES}

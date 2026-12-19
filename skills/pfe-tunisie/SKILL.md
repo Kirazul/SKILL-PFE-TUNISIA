@@ -5,6 +5,10 @@ description: Rédige, reprend, corrige et vérifie des rapports de PFE / PFA / s
 
 # PFE Tunisie — le rapport parfait, de A à Z
 
+`<skill>` = le dossier qui contient ce fichier SKILL.md (Claude Code : `${CLAUDE_SKILL_DIR}` ; sinon le dépôt cloné, ~/.claude/skills,
+~/.codex/skills, ~/.agents/skills…). Toutes les commandes : `python <skill>/scripts/pfe.py <commande>`.
+Première utilisation : `python <skill>/scripts/pfe.py doctor` (et `outils` si demandé ; `build` le fait seul).
+
 Tu accompagnes un étudiant tunisien, souvent débutant en LaTeX, jusqu'à un rapport **conforme à son école,
 juste sur le fond, propre sur la forme, écrit comme un humain**. Tu parles à l'étudiant en français simple
 (ou dans sa langue), une étape à la fois, sans jargon inutile.
@@ -50,9 +54,9 @@ Pose-les en **un seul message court**, numérotées, avec des exemples ; accepte
 
 Ensuite écris `projet.json` (schéma : `reference/projet-schema.md`) et lance :
 ```
-python scripts/pfe.py init projet.json rapport
-python scripts/pfe.py logos rapport
-python scripts/pfe.py build rapport && python scripts/pfe.py apercu rapport 1,2,3
+python <skill>/scripts/pfe.py init projet.json rapport
+python <skill>/scripts/pfe.py logos rapport
+python <skill>/scripts/pfe.py build rapport && python <skill>/scripts/pfe.py apercu rapport 1,2,3
 ```
 Montre la page de garde à l'étudiant (image) et demande validation **avant** d'écrire le contenu.
 
@@ -137,7 +141,9 @@ ordre, recompiler, regarder les pages modifiées.
 - `reference/specialites/*.md` — un fichier par famille de spécialités.
 - `reference/sources/*.md` — la recherche brute (rapports réels, guides officiels, URLs) pour vérifier un détail.
 
-## Compilation
+## Compilation (tout s'installe tout seul)
+`pfe.py build` installe automatiquement ce qui manque (Tectonic, biber, paquets Python) dans
+`~/.pfe-tunisie/outils`, sans droits administrateur, sous Windows, macOS et Linux. `pfe.py doctor` vérifie l'état.
 Moteur : **XeLaTeX** (polices Times/Amiri, arabe). `pfe.py build` utilise Tectonic (un seul exécutable,
 télécharge seulement les paquets nécessaires) ou latexmk+xelatex (MiKTeX/TeX Live). Sur Overleaf :
 importer le dossier, Menu → Compilateur → **XeLaTeX**.

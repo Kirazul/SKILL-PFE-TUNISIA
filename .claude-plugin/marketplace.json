@@ -1,0 +1,13 @@
+{
+  "name": "skill-pfe-tunisia",
+  "owner": { "name": "Kirazul" },
+  "metadata": { "description": "Rapports de PFE tunisiens en LaTeX : 299 établissements, pages de garde, plans, vérification." },
+  "plugins": [
+    {
+      "name": "pfe-tunisie",
+      "source": "./",
+      "description": "Rédige, reprend, corrige et vérifie les rapports de PFE / stage / mémoire de tous les établissements tunisiens (LaTeX, FR/EN).",
+      "version": "1.0.0"
+    }
+  ]
+}

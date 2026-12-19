@@ -2,6 +2,8 @@
 """pfe.py — l'outil en ligne de commande du skill « PFE Tunisie ».
 
 Commandes (toutes en français, pensées pour un débutant) :
+  doctor                       vérifie que tout est prêt (Python, LaTeX, biber…)
+  outils                       installe Tectonic + biber (Windows, macOS, Linux) et les paquets Python
   ecoles [mot]                 liste / recherche des 299 établissements (statut de vérification inclus)
   plans                        liste des plans de chapitres par spécialité
   init  projet.json  dossier   crée le rapport complet (profil de l'école, page de garde, chapitres)
@@ -327,10 +329,83 @@ def cmd_init(args):
         print(f"   • {k} : {v}")
     print("Étape suivante : python scripts/pfe.py build " + str(dossier))
 
+# ============================================================================ outils (installation automatique)
+OUTILS = pathlib.Path.home() / ".pfe-tunisie" / "outils"
+# Tectonic 0.17 embarque biblatex 3.17 : biber doit être en 2.17 (sinon erreur de version pour le style APA)
+TECTONIC = "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/"
+BIBER = "https://sourceforge.net/projects/biblatex-biber/files/biblatex-biber/2.17/binaries/"
+def _plateforme():
+    import platform
+    m = platform.machine().lower()
+    if sys.platform.startswith("win"):
+        return ("windows", TECTONIC + "tectonic-0.17.0-x86_64-pc-windows-msvc.zip", BIBER + "Windows/biber-MSWIN64.zip/download")
+    if sys.platform == "darwin":
+        arch = "aarch64" if m in ("arm64", "aarch64") else "x86_64"
+        return ("macos", TECTONIC + f"tectonic-0.17.0-{arch}-apple-darwin.tar.gz", BIBER + "MacOS/biber-darwin_universal.tar.gz/download")
+    return ("linux", TECTONIC + "tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz", BIBER + "Linux/biber-linux_x86_64.tar.gz/download")
+
+def _telecharger(url, cible):
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "pfe-tunisie-skill/1.0"})
+        cible.write_bytes(urllib.request.urlopen(req, timeout=600).read())
+        return True
+    except Exception:
+        curl = shutil.which("curl")
+        return bool(curl) and subprocess.run([curl, "-fsSL", "-o", str(cible), url]).returncode == 0
+
+def _extraire(archive, dossier):
+    import tarfile, zipfile
+    if zipfile.is_zipfile(archive):
+        zipfile.ZipFile(archive).extractall(dossier)
+    else:
+        with tarfile.open(archive) as t:
+            t.extractall(dossier)
+    for f in dossier.iterdir():
+        if f.is_file() and not f.suffix and sys.platform != "win32":
+            f.chmod(0o755)
+
+def cmd_outils(args):
+    """Installe Tectonic + biber (versions appariées) et les paquets Python optionnels."""
+    systeme, url_t, url_b = _plateforme()
+    OUTILS.mkdir(parents=True, exist_ok=True)
+    for nom, url in (("tectonic", url_t), ("biber", url_b)):
+        exe = OUTILS / (nom + (".exe" if systeme == "windows" else ""))
+        if exe.exists():
+            print(f"✔ {nom} déjà installé : {exe}")
+            continue
+        print(f"Téléchargement de {nom} ({systeme})… (peut prendre quelques minutes)")
+        archive = OUTILS / (nom + "-archive")
+        if _telecharger(url, archive):
+            _extraire(archive, OUTILS)
+            archive.unlink(missing_ok=True)
+            print(f"✔ {nom} installé dans {OUTILS}" if exe.exists() else f"✘ {nom} : archive extraite mais exécutable introuvable")
+        else:
+            print(f"✘ {nom} : échec du téléchargement ({url})")
+    r = subprocess.run([sys.executable, "-m", "pip", "install", "--user", "-q", "pymupdf", "python-docx"])
+    print("✔ paquets Python (aperçus PNG, import Word)" if r.returncode == 0 else "⚠ pip : installez « pymupdf python-docx » à la main (optionnel)")
+    print("Ensuite : python scripts/pfe.py doctor")
+
+def cmd_doctor(_):
+    """Vérifie que tout est prêt et dit quoi faire sinon."""
+    ok = True
+    print(f"Python {sys.version.split()[0]} ✔" if sys.version_info >= (3, 9) else "✘ Python 3.9+ requis")
+    moteur, exe = trouver_moteur()
+    print(f"Moteur LaTeX : {moteur} ✔ ({exe})" if moteur else "✘ Aucun moteur LaTeX → python scripts/pfe.py outils (ou Overleaf : Compilateur XeLaTeX)")
+    ok &= bool(moteur)
+    chemin = os.pathsep.join([str(OUTILS), os.path.expanduser("~/tools/biber"), os.environ.get("PATH", "")])
+    print("biber ✔ (style APA)" if shutil.which("biber", path=chemin) else "○ biber absent : nécessaire seulement pour le style APA (gestion, humanités) → pfe.py outils")
+    for mod, usage in (("fitz", "aperçus PNG des pages"), ("docx", "import d'un ancien rapport Word")):
+        try:
+            __import__(mod); print(f"{mod} ✔ ({usage})")
+        except ImportError:
+            print(f"○ {mod} absent ({usage}) → pip install {'pymupdf' if mod == 'fitz' else 'python-docx'}")
+    print(f"Registre : {len(charger_registre()['ecoles'])} établissements ✔")
+    print("\n✔ Prêt." if ok else "\n→ Lancez : python scripts/pfe.py outils")
+
 # ============================================================================ build / apercu
 def trouver_moteur():
-    for cand in (shutil.which("tectonic"), os.path.expanduser("~/tools/tectonic/tectonic.exe"),
-                 os.path.expanduser("~/tools/tectonic/tectonic")):
+    for cand in (shutil.which("tectonic"), str(OUTILS / "tectonic.exe"), str(OUTILS / "tectonic"),
+                 os.path.expanduser("~/tools/tectonic/tectonic.exe"), os.path.expanduser("~/tools/tectonic/tectonic")):
         if cand and os.path.exists(cand):
             return ("tectonic", cand)
     if shutil.which("latexmk") and shutil.which("xelatex"):
@@ -343,8 +418,12 @@ def cmd_build(args):
     dossier = pathlib.Path(args[0] if args else ".").resolve()
     moteur, exe = trouver_moteur()
     if not moteur:
-        raise SystemExit("Aucun moteur LaTeX trouvé. Installez Tectonic (un seul fichier, ~30 Mo) : "
-                         "https://tectonic-typesetting.github.io  — ou compilez sur Overleaf (Compilateur : XeLaTeX).")
+        print("Aucun moteur LaTeX trouvé : installation automatique de Tectonic et biber…")
+        cmd_outils([])
+        moteur, exe = trouver_moteur()
+    if not moteur:
+        raise SystemExit("Installation impossible (réseau ?). Relancez « pfe.py outils », ou compilez sur Overleaf "
+                         "(Compilateur : XeLaTeX).")
     if moteur == "tectonic":
         cmd = [exe, "-X", "compile", "--keep-logs", "--keep-intermediates", "main.tex"]
     elif moteur == "latexmk":
@@ -353,12 +432,14 @@ def cmd_build(args):
         cmd = [exe, "-interaction=nonstopmode", "main.tex"]
     print("Compilation :", " ".join(os.path.basename(c) if i == 0 else c for i, c in enumerate(cmd)))
     env = dict(os.environ)
-    for outil in ("~/tools/biber", "~/tools/tectonic"):   # outils locaux éventuels (biber pour le style APA)
+    for outil in (str(OUTILS), "~/tools/biber", "~/tools/tectonic"):   # outils locaux (biber pour le style APA)
         d = os.path.expanduser(outil)
         if os.path.isdir(d):
             env["PATH"] = d + os.pathsep + env.get("PATH", "")
     if "\\pfebiblio{apa}" in (dossier / "config" / "profil.tex").read_text(encoding="utf-8") and not shutil.which("biber", path=env["PATH"]):
-        print("⚠  Style APA : biber est nécessaire (inclus dans Overleaf, MiKTeX, TeX Live ; ou https://sourceforge.net/projects/biblatex-biber/).")
+        print("Style APA : biber manquant, installation automatique…")
+        cmd_outils([])
+        env["PATH"] = str(OUTILS) + os.pathsep + env["PATH"]
     r = subprocess.run(cmd, cwd=dossier, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
     sortie = (r.stdout or "") + (r.stderr or "")
     erreurs = [l for l in sortie.splitlines() if re.search(r"^(error|!)|: error", l)]
@@ -382,10 +463,22 @@ def nb_pages(pdf: pathlib.Path) -> int:
         data = pdf.read_bytes()
         return len(re.findall(rb"/Type\s*/Page[^s]", data))
 
+def module(nom_import, paquet):
+    """Importe un module Python ; l'installe automatiquement (pip --user) s'il manque."""
+    try:
+        return __import__(nom_import)
+    except ImportError:
+        print(f"Installation de {paquet}…")
+        subprocess.run([sys.executable, "-m", "pip", "install", "--user", "-q", paquet])
+        import importlib, site
+        importlib.invalidate_caches()
+        sys.path.append(site.getusersitepackages())
+        return __import__(nom_import)
+
 def cmd_apercu(args):
     dossier = pathlib.Path(args[0] if args else ".")
     pages = [int(p) for p in args[1].split(",")] if len(args) > 1 else [1]
-    import fitz  # PyMuPDF
+    fitz = module("fitz", "pymupdf")
     out = dossier / "apercu"
     out.mkdir(exist_ok=True)
     with fitz.open(dossier / "main.pdf") as d:
@@ -574,7 +667,7 @@ def cmd_importer(args):
     out = pathlib.Path(args[1]) if len(args) > 1 else src.with_suffix(".extrait.md")
     lignes = []
     if src.suffix.lower() == ".docx":
-        import docx
+        docx = module("docx", "python-docx")
         d = docx.Document(src)
         for p in d.paragraphs:
             st = (p.style.name or "").lower()
@@ -593,7 +686,7 @@ def cmd_importer(args):
             (img / f"image{i}{pathlib.Path(rel.target_ref).suffix}").write_bytes(rel.target_part.blob)
         lignes.append(f"\n<!-- images extraites dans {img} -->")
     elif src.suffix.lower() == ".pdf":
-        import fitz
+        fitz = module("fitz", "pymupdf")
         with fitz.open(src) as d:
             for i, p in enumerate(d, 1):
                 lignes.append(f"\n<!-- page {i} -->\n" + p.get_text())
@@ -613,7 +706,10 @@ def cmd_soutenance(args):
         print(f"Diapositives créées : {sd / 'soutenance.tex'} (plan en 12 diapositives, à remplir depuis le rapport)")
     moteur, exe = trouver_moteur()
     if not moteur:
-        raise SystemExit("Aucun moteur LaTeX : voir pfe.py build.")
+        cmd_outils([])
+        moteur, exe = trouver_moteur()
+    if not moteur:
+        raise SystemExit("Aucun moteur LaTeX : relancez « pfe.py outils » ou utilisez Overleaf (XeLaTeX).")
     cmd = [exe, "-X", "compile", "soutenance.tex"] if moteur == "tectonic" else [exe, "-xelatex", "-interaction=nonstopmode", "soutenance.tex"] if moteur == "latexmk" else [exe, "-interaction=nonstopmode", "soutenance.tex"]
     r = subprocess.run(cmd, cwd=sd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
@@ -656,7 +752,7 @@ def cmd_logos(args):
 
 # ============================================================================
 COMMANDES = {"ecoles": cmd_ecoles, "plans": cmd_plans, "init": cmd_init, "build": cmd_build, "apercu": cmd_apercu,
-             "lint": cmd_lint, "manquants": cmd_manquants, "soutenance": cmd_soutenance, "verifier": cmd_verifier, "importer": cmd_importer,
+             "lint": cmd_lint, "outils": cmd_outils, "doctor": cmd_doctor, "manquants": cmd_manquants, "soutenance": cmd_soutenance, "verifier": cmd_verifier, "importer": cmd_importer,
              "logos": cmd_logos}
 
 if __name__ == "__main__":

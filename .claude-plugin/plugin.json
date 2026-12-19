@@ -1,0 +1,8 @@
+{
+  "name": "pfe-tunisie",
+  "version": "1.0.0",
+  "description": "Rapports de PFE tunisiens en LaTeX : 299 établissements publics et privés, pages de garde officielles, plans par spécialité, règles des jurys, vérification automatique, diapositives de soutenance.",
+  "author": { "name": "Kirazul" },
+  "repository": "https://github.com/Kirazul/SKILL-PFE-TUNISIA",
+  "keywords": ["pfe", "tunisie", "latex", "rapport", "memoire", "page-de-garde"]
+}

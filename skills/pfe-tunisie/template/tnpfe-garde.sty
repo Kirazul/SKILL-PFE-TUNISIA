@@ -122,7 +122,8 @@
   }{% logos (défaut)
     \edef\@tmpinv{\pfeval{garde-logos-inverses}}%
     \ifdefstring\@tmpinv{oui}{\def\@lg{logo-etablissement}\def\@ld{logo-universite}}{\def\@lg{logo-universite}\def\@ld{logo-etablissement}}%
-    \pfeifempty{universite}{\ifdefstring\@lg{logo-universite}{\def\@lg{}}{}\ifdefstring\@ld{logo-universite}{\def\@ld{}}{}}{}%
+    \pfeifempty{universite}{\edef\@lu{\pfeval{logo-universite}}\IfFileExists{\@lu}{}{%
+      \ifdefstring\@lg{logo-universite}{\def\@lg{}}{}\ifdefstring\@ld{logo-universite}{\def\@ld{}}{}}}{}%
     \noindent\begin{minipage}[c]{0.2\linewidth}\centering\ifx\@lg\@empty\else\pfe@logo{\@lg}{2.1cm}{Logo}\fi\end{minipage}%
     \hfill\begin{minipage}[c]{0.56\linewidth}\centering\footnotesize\setstretch{1.05}\pfe@officielFR\end{minipage}\hfill
     \begin{minipage}[c]{0.2\linewidth}\centering\ifx\@ld\@empty\else\pfe@logo{\@ld}{2.1cm}{Logo}\fi\end{minipage}\par

@@ -2,19 +2,34 @@
 """Installe le skill « pfe-tunisie » pour tous les agents IA présents sur la machine.
 
 Le format SKILL.md est ouvert : Claude Code, Codex CLI, Gemini CLI, opencode, Cursor, Antigravity, etc.
-lisent un dossier contenant SKILL.md. Ce script copie skill/pfe-tunisie dans le dossier de skills de chaque
+lisent un dossier contenant SKILL.md. Ce script copie skills/pfe-tunisie dans le dossier de skills de chaque
 agent (global : ~/.<agent>/skills, ou projet : ./.<agent>/skills avec --projet).
 
   python install.py            # installation globale pour tous les agents détectés
   python install.py --projet   # dans le dossier courant (pour un seul rapport)
+  python install.py --desinstaller   # retire le skill de tous les agents
+Variable PFE_INSTALL_HOME : remplace le dossier personnel (tests).
 """
 import pathlib, shutil, sys
 
-SRC = pathlib.Path(__file__).resolve().parent / "skill" / "pfe-tunisie"
+SRC = pathlib.Path(__file__).resolve().parent / "skills" / "pfe-tunisie"
 AGENTS = [".claude", ".codex", ".gemini", ".opencode", ".agents", ".cursor", ".antigravity", ".qoder", ".kiro"]
 
 def main():
-    base = pathlib.Path.cwd() if "--projet" in sys.argv else pathlib.Path.home()
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+    import os
+    maison = pathlib.Path(os.environ.get("PFE_INSTALL_HOME") or pathlib.Path.home())
+    base = pathlib.Path.cwd() if "--projet" in sys.argv else maison
+    if "--desinstaller" in sys.argv:
+        for a in AGENTS:
+            cible = base / a / "skills" / "pfe-tunisie"
+            if cible.exists():
+                shutil.rmtree(cible)
+                print("Retiré :", cible)
+        return
     faits = []
     for a in AGENTS:
         racine = base / a

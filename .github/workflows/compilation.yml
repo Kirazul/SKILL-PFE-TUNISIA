@@ -6,23 +6,48 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        exemple: [insat-ingenieur, iset-rades-licence, esprit-ingenieur, enis-english, enim-mecanique, isitcom-licence, iseahz-humanites]
+        exemple: [insat-ingenieur, iset-rades-licence, esprit-ingenieur, enis-english, enim-mecanique, isitcom-licence, iseahz-humanites, ensi-ingenieur, iset-sfax-licence]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Outils
-        run: |
-          pip install pymupdf
-          curl -fsSL https://drop-sh.fullyjustified.net | sh && sudo mv tectonic /usr/local/bin/
-          # biber 2.17 = version attendue par le biblatex 3.17 de Tectonic (style APA)
-          curl -fsSL -o biber.tgz "https://sourceforge.net/projects/biblatex-biber/files/biblatex-biber/2.17/binaries/Linux/biber-linux_x86_64.tar.gz/download"
-          tar xzf biber.tgz && sudo mv biber /usr/local/bin/ && biber --version
+      - name: Installer les outils (pfe.py outils)
+        run: python skills/pfe-tunisie/scripts/pfe.py outils && python skills/pfe-tunisie/scripts/pfe.py doctor
       - name: Générer le rapport
-        run: python skill/pfe-tunisie/scripts/pfe.py init exemples/${{ matrix.exemple }}.json rapport
+        run: python skills/pfe-tunisie/scripts/pfe.py init exemples/${{ matrix.exemple }}.json rapport
       - name: Compiler
-        run: python skill/pfe-tunisie/scripts/pfe.py build rapport
-      - name: Lint
-        run: python skill/pfe-tunisie/scripts/pfe.py lint skill/pfe-tunisie/template
+        run: python skills/pfe-tunisie/scripts/pfe.py build rapport
+      - name: Diapositives de soutenance
+        run: python skills/pfe-tunisie/scripts/pfe.py soutenance rapport
       - uses: actions/upload-artifact@v4
-        with: { name: "${{ matrix.exemple }}", path: rapport/main.pdf }
+        with: { name: "${{ matrix.exemple }}", path: "rapport/main.pdf" }
+
+  systemes:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Outils + vérification
+        run: |
+          python skills/pfe-tunisie/scripts/pfe.py outils
+          python skills/pfe-tunisie/scripts/pfe.py doctor
+      - name: Rapport type
+        run: |
+          python skills/pfe-tunisie/scripts/pfe.py init exemples/insat-ingenieur.json rapport
+          python skills/pfe-tunisie/scripts/pfe.py build rapport
+
+  verifications:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Lint du modèle
+        run: python skills/pfe-tunisie/scripts/pfe.py lint skills/pfe-tunisie/template
+      - name: Registre à jour
+        run: python skills/pfe-tunisie/data/build_ecoles.py && git diff --exit-code skills/pfe-tunisie/data/ecoles.json
