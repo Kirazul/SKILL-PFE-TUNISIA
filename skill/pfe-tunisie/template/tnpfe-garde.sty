@@ -23,7 +23,8 @@
 \pfe@defkey{garde-police-titre}{20}
 \pfe@defkey{garde-majuscules-entete}{non}
 \pfe@defkey{garde-universite}{oui}
-\pfe@defkey{garde-nom-ar}{oui}   % nom arabe de l'établissement dans l'en-tête « etablissement »
+\pfe@defkey{garde-nom-ar}{oui}
+\pfe@defkey{garde-encadres-titre}{non} % oui = « Encadré par : » au-dessus des colonnes académique/professionnel   % nom arabe de l'établissement dans l'en-tête « etablissement »
 \pfe@defkey{garde-logos-inverses}{non} % oui = logo établissement à gauche, université à droite (INSAT)
 \pfe@defkey{garde-republique}{oui}   % afficher « République Tunisienne »
 \pfe@defkey{garde-ministere}{oui}
@@ -121,9 +122,10 @@
   }{% logos (défaut)
     \edef\@tmpinv{\pfeval{garde-logos-inverses}}%
     \ifdefstring\@tmpinv{oui}{\def\@lg{logo-etablissement}\def\@ld{logo-universite}}{\def\@lg{logo-universite}\def\@ld{logo-etablissement}}%
-    \noindent\begin{minipage}[c]{0.2\linewidth}\centering\pfe@logo{\@lg}{2.1cm}{Logo}\end{minipage}%
+    \pfeifempty{universite}{\ifdefstring\@lg{logo-universite}{\def\@lg{}}{}\ifdefstring\@ld{logo-universite}{\def\@ld{}}{}}{}%
+    \noindent\begin{minipage}[c]{0.2\linewidth}\centering\ifx\@lg\@empty\else\pfe@logo{\@lg}{2.1cm}{Logo}\fi\end{minipage}%
     \hfill\begin{minipage}[c]{0.56\linewidth}\centering\footnotesize\setstretch{1.05}\pfe@officielFR\end{minipage}\hfill
-    \begin{minipage}[c]{0.2\linewidth}\centering\pfe@logo{\@ld}{2.1cm}{Logo}\end{minipage}\par
+    \begin{minipage}[c]{0.2\linewidth}\centering\ifx\@ld\@empty\else\pfe@logo{\@ld}{2.1cm}{Logo}\fi\end{minipage}\par
   }}}}}%
   \pfeifempty{agrement}{}{\smallskip{\scriptsize\itshape\pfeval{agrement}}\par}%
   \vspace{3pt}\noindent{\color{pfeaccent}\rule{\linewidth}{0.8pt}}\par}}
@@ -189,6 +191,7 @@
     \ifdefempty\pfe@encpro{}{{\small\pfeval{label-enc-pro}\nobreakspace:}~%
       {\renewcommand*\do[1]{\pfe@encshort##1}\dolistloop\pfe@encpro}}\par
   }{% colonnes
+    \pfe@si{garde-encadres-titre}{{\small\itshape\pfeval{label-encadres}\nobreakspace:}\par\smallskip}%
     \noindent
     \ifdefempty\pfe@encacad{}{\begin{minipage}[t]{0.48\linewidth}\centering
       {\small\itshape\pfeval{label-enc-acad}}\par\smallskip

@@ -420,6 +420,7 @@ ECOLES = [
                             "https://www.cti-commission.fr/wp-content/uploads/2024/07/polytech_sousse_tunisie_rmad_202406.pdf"],
       prive=True, site="polytecsousse.tn", niveaux=["ingenieur", "licence"],
       garde={"type-document": "Rapport de Projet de Fin d'Études", "label-encadres": "Encadré par",
+             "garde-encadres-titre": "oui", "garde-logos-inverses": "oui",
              "label-enc-acad": "École", "label-enc-pro": "Professionnel",
              "label-organisme": "Travail proposé et réalisé en collaboration avec", "jury-sur-garde": "non",
              "garde-blocs": "entete,type,diplome,specialite,titre,auteurs,encadrants,organisme,jury,annee"},

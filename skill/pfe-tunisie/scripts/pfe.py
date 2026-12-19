@@ -296,6 +296,15 @@ def cmd_init(args):
         for f in ("tnpfe.cls", "tnpfe-garde.sty", "tnpfe-tableaux.sty", "tnpfe-diagrammes.sty"):
             shutil.copy2(TEMPLATE / f, dossier / f)
     mep, garde, biblio, dos, lim = fusion_profil(reg, ecole, projet)
+    # logo de l'université (ou de la DGET pour les ISET), fourni avec le skill
+    dest_logos = dossier / "images" / "logos"
+    dest_logos.mkdir(parents=True, exist_ok=True)
+    uid = ecole.get("universite_id") or ""
+    for ext in (".png", ".jpg"):
+        src = RACINE / "logos" / "universites" / (uid + ext)
+        if uid and src.exists() and not (dest_logos / ("universite" + ext)).exists():
+            shutil.copy2(src, dest_logos / ("universite" + ext))
+            projet.setdefault("logos", {}).setdefault("universite", f"images/logos/universite{ext}")
     ecrire_profil(dossier, ecole, mep, garde, biblio)
     ecrire_projet(dossier, reg, ecole, projet, garde)
     ecrire_liminaires(dossier, lim, dos)
